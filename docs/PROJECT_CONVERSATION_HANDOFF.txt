@@ -2207,3 +2207,6 @@ HISTORICAL HANDOFF STATUS (SUPERSEDED BY THE 2026-10-30 SNAPSHOT ABOVE)
 - The initial handoff creation started from a clean git status. Later updates
   revise this file; they make no changes to planner code and run no experiments.
 - Documentation-only work; no commit or push was performed.
+
+2026-12-18 — 3R equal joint-failure-probability benchmark handoff
+See docs/PLANAR3R_EQUAL_FAILURE_HANDOFF.md for the frozen 30 scenes, equal-failure settings, shared geometry cache, bounded recovery fallback, Docker/MOSEK requirements, launch/resume commands, and interpretation.

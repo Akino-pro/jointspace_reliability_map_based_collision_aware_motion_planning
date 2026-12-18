@@ -117,7 +117,8 @@ def solve_to_any_goal(regions, edges, start, goals, source_indices, goal_indices
 
 
 def plan_after_failure(q_failure, failed_joint, goal_point,
-                       checkpoint_path='data/iris/planar3R_iris_regions.npz', periodic=False):
+                       checkpoint_path='data/iris/planar3R_iris_regions.npz', periodic=False,
+                       region_source="slice"):
     started = time.perf_counter()
     q_failure = np.asarray(q_failure, dtype=float)
     goal = np.asarray(goal_point, dtype=float)
@@ -170,7 +171,15 @@ def plan_after_failure(q_failure, failed_joint, goal_point,
     report["collision_free_ik_solutions"] = [(q + winding_offsets).tolist() for q in safe_goals]
     if not safe_goals:
         return finish("all_goals_in_collision", "All goal IK solutions are in collision; planning stopped.")
-    regions = slice_regions(originals, failed_joint, angle)
+    report["region_source"] = region_source
+    if region_source == "slice":
+        regions = slice_regions(originals, failed_joint, angle)
+    elif region_source == "fresh_iris":
+        from scripts.planar3R_locked_iris import generate_locked_regions
+        regions, diagnostics = generate_locked_regions(q_failure, safe_goals, failed_joint, angle, model)
+        report["iris_regeneration"] = diagnostics
+    else:
+        raise ValueError(f"Unknown recovery region source: {region_source}")
     adjacency_statistics = {}
     edges = polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics)
     report.update(periodic_connections=periodic, adjacency_statistics=adjacency_statistics)
@@ -188,6 +197,8 @@ def plan_after_failure(q_failure, failed_joint, goal_point,
             connected_goals.append(q)
             goal_indices.append(indices)
     report.update(slice_region_count=len(regions), connected_goal_count=len(connected_goals))
+    if not connected_goals and region_source == "fresh_iris":
+        return finish("no_path_in_regenerated_iris", "No reachable safe target in the newly inflated locked-space regions.")
     if not connected_goals:
         return finish("no_path_in_iris_coverage", "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.")
     keep = sorted(reachable)
@@ -232,6 +243,7 @@ def main():
     parser.add_argument("--gx", type=float)
     parser.add_argument("--gy", type=float)
     parser.add_argument("--iris-regions", default='data/iris/planar3R_iris_regions.npz')
+    parser.add_argument("--region-source", choices=["slice", "fresh_iris"], default="slice")
     parser.add_argument("--periodic", action="store_true", help="Optional active-joint chart connections")
     parser.add_argument("--output", default='results/planar3r/post_failure_path.json')
     args = parser.parse_args()
@@ -248,7 +260,7 @@ def main():
             q, target = source["waypoints"][args.waypoint_index], source["goal_point"]
         if args.gx is not None:
             target = [args.gx, args.gy]
-        report = plan_after_failure(q, args.failed_joint, target, args.iris_regions, periodic=args.periodic)
+        report = plan_after_failure(q, args.failed_joint, target, args.iris_regions, periodic=args.periodic, region_source=args.region_source)
     except (ValueError, KeyError, OSError) as exc:
         report = {"success": False, "status": "invalid_input", "message": str(exc), "gcs_solve_calls": 0}
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

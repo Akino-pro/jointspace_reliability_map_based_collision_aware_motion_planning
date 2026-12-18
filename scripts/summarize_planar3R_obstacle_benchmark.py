@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 from statistics import mean
 
@@ -18,7 +19,8 @@ def main():
         if isinstance(value, dict) and "methods" in value:
             scenes.append(value)
     complete = [scene for scene in scenes
-                if all("recovery" in scene["methods"].get(name, {}) for name in methods)]
+                if (scene.get("complete", False) if "recovery_trials_planned" in scene
+                    else all("recovery" in scene["methods"].get(name, {}) for name in methods))]
     paired_success = [scene for scene in complete
                       if all(scene["methods"][name]["success"] for name in methods)]
     outcomes = {key: 0 for key in ("both_success", "reliability_only", "length_only", "both_fail")}
@@ -35,6 +37,7 @@ def main():
                              status=item.get("status"), length=item.get("path_length"),
                              mean_reliability=item.get("mean_path_reliability"),
                              seconds=item.get("total_seconds"),
+                             recovery_scheduled=scene.get("recovery_trials_planned", 9),
                              recovery_attempts=len(item["recovery"]),
                              recovery_success=sum(trial["success"] for trial in item["recovery"])))
     print(f"Completed scenes: {len(complete)}; nominal records: "
@@ -44,14 +47,26 @@ def main():
         success = sum(row["recovery_success"] for row in items)
         print(f"{name}: nominal {sum(row['nominal_success'] for row in items)}/{len(items)}, "
               f"recovery {success}/{sum(row['recovery_attempts'] for row in items)} attempted, "
-              f"end-to-end {success}/{9 * len(items)} scheduled")
+              f"end-to-end {success}/{sum(row["recovery_scheduled"] for row in items)} scheduled")
         paired = [scene["methods"][name] for scene in paired_success]
         if paired:
             print(f"  jointly successful n={len(paired)}; "
                   f"mean length={mean(item['path_length'] for item in paired):.6f}; "
                   f"mean reliability={mean(item['mean_path_reliability'] for item in paired):.6f}; "
                   f"paired recovery={sum(t['success'] for item in paired for t in item['recovery'])}"
-                  f"/{9 * len(paired)}")
+                  f"/{sum(scene.get("recovery_trials_planned", 9) for scene in paired_success)}")
+    for name in methods:
+        paired_trials = [trial for scene in paired_success
+                         for trial in scene["methods"][name]["recovery"]
+                         if "slice_success" in trial]
+        if not paired_trials:
+            continue
+        online = sorted(trial["total_online_seconds"] for trial in paired_trials)
+        fallback = [trial for trial in paired_trials if "fallback_seconds" in trial]
+        print(f"{name}: slice-only {sum(t['slice_success'] for t in paired_trials)}/{len(paired_trials)}; "
+              f"fallback rescued {sum(t['fallback_status'] == 'success' for t in fallback)}/{len(fallback)}; "
+              f"timeouts {sum(t['fallback_status'] == 'time_budget_exceeded' for t in fallback)}; "
+              f"online p95={online[math.ceil(.95 * len(online)) - 1]:.3f}s; max={online[-1]:.3f}s")
     if args.write_csv and rows:
         with (args.directory / "summary.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=rows[0])

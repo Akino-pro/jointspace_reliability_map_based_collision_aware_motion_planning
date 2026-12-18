@@ -18,11 +18,11 @@ RELIABILITY_EPSILON = 0.01
 OBSTACLES = [{"type": "circle", "center": (0.75, 0.75), "radius": 0.15}]
 
 
-def reliability_region_sets_for_workspace_point(x, y, seed=0):
+def reliability_region_sets_for_workspace_point(x, y, seed=0, joint_reliabilities=(R1, R2, R3)):
     ssms = compute_ssms_for_target(x, y, seed=seed)
     if not ssms:
         raise ValueError(f"No SSM branch found for workspace point ({x}, {y}).")
-    lookup = build_reliability_lookup(R1, R2, R3)
+    lookup = build_reliability_lookup(*joint_reliabilities)
     raw_regions = partition_multiple_branches([branch_bounding_box(ssm) for ssm in ssms], lookup)
     regions = merge_equal_reliability_boxes(raw_regions)
     return [{"label": "branch 1" if len(ssms) == 1 else "combined branch recovery sets (union)",
@@ -42,11 +42,12 @@ def ssm_candidate_points(x, y, obstacles, max_candidates=30, seed=0):
     return candidates
 
 
-def reliability_region_sets_from_source(reliability_source, start_point, goal_point, seed):
+def reliability_region_sets_from_source(reliability_source, start_point, goal_point, seed, joint_reliabilities=None):
+    settings = {} if joint_reliabilities is None else {"joint_reliabilities": joint_reliabilities}
     if reliability_source == "start":
-        return reliability_region_sets_for_workspace_point(*start_point, seed=seed)
+        return reliability_region_sets_for_workspace_point(*start_point, seed=seed, **settings)
     if reliability_source == "goal":
-        return reliability_region_sets_for_workspace_point(*goal_point, seed=seed + 1)
+        return reliability_region_sets_for_workspace_point(*goal_point, seed=seed + 1, **settings)
     if reliability_source == "none":
         return [{"label": "no reliability partition", "regions": None, "ssm": None}]
     raise ValueError("reliability_source must be 'start', 'goal', or 'none'.")

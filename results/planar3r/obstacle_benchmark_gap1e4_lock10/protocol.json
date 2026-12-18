@@ -1,0 +1,59 @@
+{
+  "source": "results/planar3r/obstacle_benchmark",
+  "scenes": [
+    "circle_direct_01",
+    "circle_direct_02",
+    "circle_direct_03",
+    "circle_direct_04",
+    "circle_direct_05",
+    "circle_offset_01",
+    "circle_offset_02",
+    "circle_offset_03",
+    "circle_offset_04",
+    "circle_offset_05",
+    "circle_passage_01",
+    "circle_passage_02",
+    "circle_passage_03",
+    "circle_passage_04",
+    "circle_passage_05",
+    "rectangle_direct_01",
+    "rectangle_direct_02",
+    "rectangle_direct_03",
+    "rectangle_direct_04",
+    "rectangle_direct_05",
+    "rectangle_offset_01",
+    "rectangle_offset_02",
+    "rectangle_offset_03",
+    "rectangle_offset_04",
+    "rectangle_offset_05",
+    "rectangle_passage_01",
+    "rectangle_passage_02",
+    "rectangle_passage_03",
+    "rectangle_passage_04",
+    "rectangle_passage_05"
+  ],
+  "solver": "MOSEK",
+  "relative_conic_gap_tolerance": 0.0001,
+  "stage_budgets": [
+    100,
+    150
+  ],
+  "failure_progress_fractions": [
+    0.09090909090909091,
+    0.18181818181818182,
+    0.2727272727272727,
+    0.36363636363636365,
+    0.45454545454545453,
+    0.5454545454545454,
+    0.6363636363636364,
+    0.7272727272727273,
+    0.8181818181818182,
+    0.9090909090909091
+  ],
+  "failure_joint_ids": [
+    1,
+    2,
+    3
+  ],
+  "planned_recovery_trials_per_method_scene": 30
+}

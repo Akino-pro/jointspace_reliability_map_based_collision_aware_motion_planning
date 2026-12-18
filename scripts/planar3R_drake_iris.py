@@ -94,7 +94,7 @@ def make_planar3r_urdf(link_lengths, obstacle, link_radius=0.02):
 """
 
 
-def build_drake_plant(link_lengths, obstacle, link_radius=0.02):
+def build_drake_plant(link_lengths, obstacle, link_radius=0.02, locked_joint=None):
     from pydrake.geometry import CollisionFilterDeclaration, GeometrySet
     from pydrake.multibody.parsing import Parser
     from pydrake.multibody.plant import AddMultibodyPlantSceneGraph
@@ -105,6 +105,18 @@ def build_drake_plant(link_lengths, obstacle, link_radius=0.02):
     parser = Parser(plant)
 
     urdf_text = make_planar3r_urdf(link_lengths, obstacle, link_radius)
+    if locked_joint is not None:
+        from xml.etree import ElementTree
+        joint_number, angle = locked_joint
+        root = ElementTree.fromstring(urdf_text)
+        joint = root.find(f"./joint[@name='joint{joint_number}']")
+        if joint is None:
+            raise ValueError("Invalid locked joint")
+        joint.set("type", "fixed")
+        joint.find("origin").set("rpy", f"0 0 {angle}")
+        for tag in ("axis", "limit"):
+            joint.remove(joint.find(tag))
+        urdf_text = ElementTree.tostring(root, encoding="unicode")
     with tempfile.NamedTemporaryFile("w", suffix=".urdf", delete=False) as urdf_file:
         urdf_file.write(urdf_text)
         urdf_path = urdf_file.name
@@ -116,9 +128,9 @@ def build_drake_plant(link_lengths, obstacle, link_radius=0.02):
         raise
     plant.WeldFrames(plant.world_frame(), plant.GetFrameByName("base", model))
     plant.Finalize()
-    if plant.num_positions() != 3:
+    if plant.num_positions() != (3 if locked_joint is None else 2):
         Path(urdf_path).unlink(missing_ok=True)
-        raise RuntimeError("The planar 3R model must have exactly three joint positions.")
+        raise RuntimeError("The planar 3R model has an unexpected number of active joint positions.")
     # The existing analytic collision checker checks arm-obstacle collisions,
     # not arm self-collision. Match that choice explicitly in Drake.
     arm_ids = []

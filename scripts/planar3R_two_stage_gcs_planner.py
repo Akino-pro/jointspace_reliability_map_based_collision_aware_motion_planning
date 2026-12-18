@@ -285,7 +285,7 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
                    stage2_max_rounding_trials=STAGE2_MAX_ROUNDING_TRIALS,
                    geometry_only=False, ssm_arc_spacing=SSM_ARC_SPACING, periodic=False,
                    compare_union_hulls=False, compare_nonlinear_goal=False, nonlinear_solver="snopt",
-                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False):
+                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False, joint_reliabilities=None, geometry_cache=None):
     started = time.perf_counter()
     supplied = np.asarray(start, dtype=float)
     goal = np.asarray(goal, dtype=float)
@@ -364,56 +364,72 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
     from scripts.planar3R_two_point_ssm_views import compute_ssms_for_target, refine_ik_configuration
 
     setup_started = time.perf_counter()
-    partition_sets = reliability_region_sets_from_source(
-        reliability_source, link_points(start)[-1], goal, seed)
-    if not 0 <= reliability_branch < len(partition_sets):
-        raise ValueError("Only reliability_branch=0 is supported; all SSM branches share one combined map")
-    partition = partition_sets[reliability_branch]
-    report["reliability_branch"] = partition["label"]
-    report["reliability_branch_count"] = partition.get("branch_count", 0)
-    report["reliability_rule"] = partition.get("reliability_rule", "no_reliability_partition")
-    report["reliability_partition_count"] = len(partition["regions"] or [])
-    report["unmerged_reliability_partition_count"] = partition.get(
-        "unmerged_partition_count", report["reliability_partition_count"])
-    regions = split_iris_regions(original, partition["regions"], min_reliability)
-    graph = nx.Graph()
-    graph.add_nodes_from(range(len(regions)))
-    adjacency_statistics = {}
-    edges = polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics)
-    report.update(periodic_connections=periodic, adjacency_statistics=adjacency_statistics)
-    graph.add_edges_from(edges)
-    sources = [i for i, region in enumerate(regions) if region.contains(start)]
-    if not sources:
-        return finish("no_path_in_iris_coverage", "Fixed start lacks coverage in the selected partition.")
-    keep = sorted(set().union(*(nx.node_connected_component(graph, i) for i in sources)))
-    mapping = {old: new for new, old in enumerate(keep)}
-    edges = remap_edges(edges, mapping)
-    regions = [regions[i] for i in keep]
+    cache_key = (str(checkpoint_path), tuple(start), tuple(goal), reliability_source,
+                 reliability_branch, seed, min_reliability, periodic, geometric_epsilon,
+                 samples_per_branch, ssm_arc_spacing,
+                 tuple(joint_reliabilities) if joint_reliabilities is not None else None)
+    if geometry_cache is not None and cache_key in geometry_cache:
+        regions, edges, envelopes, targets, geometry_fields = geometry_cache[cache_key]
+        report.update(geometry_fields)
+        report["geometry_cache_hit"] = True
+    else:
+        previous_fields = set(report)
+        partition_sets = reliability_region_sets_from_source(
+            reliability_source, link_points(start)[-1], goal, seed,
+            joint_reliabilities=joint_reliabilities)
+        if not 0 <= reliability_branch < len(partition_sets):
+            raise ValueError("Only reliability_branch=0 is supported; all SSM branches share one combined map")
+        partition = partition_sets[reliability_branch]
+        report["reliability_branch"] = partition["label"]
+        report["reliability_branch_count"] = partition.get("branch_count", 0)
+        report["reliability_rule"] = partition.get("reliability_rule", "no_reliability_partition")
+        report["reliability_partition_count"] = len(partition["regions"] or [])
+        report["unmerged_reliability_partition_count"] = partition.get(
+            "unmerged_partition_count", report["reliability_partition_count"])
+        regions = split_iris_regions(original, partition["regions"], min_reliability)
+        graph = nx.Graph()
+        graph.add_nodes_from(range(len(regions)))
+        adjacency_statistics = {}
+        edges = polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics)
+        report.update(periodic_connections=periodic, adjacency_statistics=adjacency_statistics)
+        graph.add_edges_from(edges)
+        sources = [i for i, region in enumerate(regions) if region.contains(start)]
+        if not sources:
+            return finish("no_path_in_iris_coverage", "Fixed start lacks coverage in the selected partition.")
+        keep = sorted(set().union(*(nx.node_connected_component(graph, i) for i in sources)))
+        mapping = {old: new for new, old in enumerate(keep)}
+        edges = remap_edges(edges, mapping)
+        regions = [regions[i] for i in keep]
+        branches = (partition["ssms"] if reliability_source == "goal" else
+                    compute_ssms_for_target(*goal, seed=seed + 1))
+        if not branches:
+            return finish("ssm_sampling_failed", "No traced SSM found; this does not prove unreachability.")
+        # Refine drift without deleting samples and joining previously separate portions.
+        refined_branches = []
+        for branch in branches:
+            piece = []
+            for q in branch:
+                refined = refine_ik_configuration(q, *goal)
+                if refined is None:
+                    if piece:
+                        refined_branches.append(np.asarray(piece))
+                        piece = []
+                else:
+                    piece.append(refined)
+            if piece:
+                refined_branches.append(np.asarray(piece))
+        envelopes = build_envelopes(
+            refined_branches, geometric_epsilon, samples_per_branch, arc_spacing=ssm_arc_spacing,
+            refine_sample=(lambda q: refine_ik_configuration(q, *goal)) if samples_per_branch is None else None,
+            sampling_report=report)
+        targets = intersect_envelopes(envelopes, regions)
+        if geometry_cache is not None:
+            fields = {key: value for key, value in report.items() if key not in previous_fields}
+            geometry_cache[cache_key] = (regions, edges, envelopes, targets, fields)
+        report["geometry_cache_hit"] = False
     weights = ([1.0] * len(regions) if length_only else
                [reliability_cost_weight(r.reliability, reliability_epsilon) for r in regions])
     report["objective"] = "length_only" if length_only else "reliability_weighted"
-    branches = compute_ssms_for_target(*goal, seed=seed + 1)
-    if not branches:
-        return finish("ssm_sampling_failed", "No traced SSM found; this does not prove unreachability.")
-    # Refine drift without deleting samples and joining previously separate portions.
-    refined_branches = []
-    for branch in branches:
-        piece = []
-        for q in branch:
-            refined = refine_ik_configuration(q, *goal)
-            if refined is None:
-                if piece:
-                    refined_branches.append(np.asarray(piece))
-                    piece = []
-            else:
-                piece.append(refined)
-        if piece:
-            refined_branches.append(np.asarray(piece))
-    envelopes = build_envelopes(
-        refined_branches, geometric_epsilon, samples_per_branch, arc_spacing=ssm_arc_spacing,
-        refine_sample=(lambda q: refine_ik_configuration(q, *goal)) if samples_per_branch is None else None,
-        sampling_report=report)
-    targets = intersect_envelopes(envelopes, regions)
     report.update(graph_task_sha256=graph_task_fingerprint(
         regions, edges, start, weights, dict(type="position_2D", goal=goal.tolist())),
         hull_targets_sha256=hull_targets_fingerprint(targets))

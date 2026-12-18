@@ -1,0 +1,68 @@
+{
+  "scenes": 30,
+  "assuming_no_periodic_connections": true,
+  "grid_sizes": [
+    121,
+    301
+  ],
+  "totals": {
+    "reliability": {
+      "tested": 349,
+      "witnesses": 191
+    },
+    "length_only": {
+      "tested": 261,
+      "witnesses": 123
+    }
+  },
+  "categorized": [
+    {
+      "method": "length_only",
+      "coverage": "covered_endpoints_disconnected",
+      "witness": false,
+      "count": 133
+    },
+    {
+      "method": "length_only",
+      "coverage": "covered_endpoints_disconnected",
+      "witness": true,
+      "count": 105
+    },
+    {
+      "method": "length_only",
+      "coverage": "no_safe_goal_covered",
+      "witness": false,
+      "count": 5
+    },
+    {
+      "method": "length_only",
+      "coverage": "no_safe_goal_covered",
+      "witness": true,
+      "count": 18
+    },
+    {
+      "method": "reliability",
+      "coverage": "covered_endpoints_disconnected",
+      "witness": false,
+      "count": 138
+    },
+    {
+      "method": "reliability",
+      "coverage": "covered_endpoints_disconnected",
+      "witness": true,
+      "count": 137
+    },
+    {
+      "method": "reliability",
+      "coverage": "no_safe_goal_covered",
+      "witness": false,
+      "count": 20
+    },
+    {
+      "method": "reliability",
+      "coverage": "no_safe_goal_covered",
+      "witness": true,
+      "count": 54
+    }
+  ]
+}
