@@ -75,11 +75,11 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 
 | 目录 | 用途 |
 | --- | --- |
-| results/planar3r/obstacle_benchmark/ | 初版 30 组。等概率实验从这里读取各场景的原始三维 IRIS NPZ。不要把这里的首轮求解失败当作场景无解。 |
+| results/planar3r/obstacle_benchmark/ | 保留 30 份原始三维 IRIS NPZ，供等概率实验复跑。初版逐组结果和日志已移至 archive/planar3r_superseded_20261218/obstacle_benchmark/。 |
 | results/planar3r/obstacle_benchmark_gap1e4_lock10/ | 旧概率、统一 MOSEK 容差、每路径 30 次锁定的完整批次。新实验从这里读取场景和起终点，重新求名义路径。 |
 | results/planar3r/recovery_coverage_audit/ | 对上面 610 次切片失败的独立网格复查。314 个路径见证用于解释覆盖问题，不参加等概率正式统计。 |
-| results/planar3r/equal_failure_smoke/ | 等概率入口本机单组验收。两法都规划成功，切片恢复 10/30 与 11/30，后备分别尝试 12 和 10 次，本场景无新增成功。长度基线命中共享几何缓存。 |
-| results/planar3r/obstacle_benchmark_fresh_locked_iris/ | 已人工停止的在线重算二维 IRIS 尝试。可能有未完成场景，不能作为 30 组结果。 |
+| archive/planar3r_superseded_20261218/equal_failure_smoke/ | 等概率入口本机单组验收。两法都规划成功，切片恢复 10/30 与 11/30，后备分别尝试 12 和 10 次，本场景无新增成功。长度基线命中共享几何缓存。 |
+| archive/planar3r_superseded_20261218/obstacle_benchmark_fresh_locked_iris/ | 已人工停止的在线重算二维 IRIS 尝试。可能有未完成场景，不能作为 30 组结果。 |
 
 ### 从输入到结果的入口
 
@@ -103,4 +103,5 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 - 辅助读图：output/ssm_reliability/ 下有总框架、SSM 分区和求交细节图；论文草稿在 overleaf paper/main.tex。3R 工作流见 docs/IRIS_WORKFLOW.md 和 docs/POST_FAILURE_WORKFLOW.md。把本交接方案移植到 4R/7R 时，任务约束与切片维度不同，3R 的二维网格后备不能直接照搬。7R 的已知内存诊断见 docs/SPATIAL7R_WORKFLOW.md。
 
 建议接手当天先完成一组验收，再开完整批次。完整运行后检查退出码为 0、汇总为 30 个完成场景，再比较方法；若中断，先保留日志并用同一协议续跑。
+
 
