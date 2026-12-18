@@ -21,8 +21,29 @@ def make_planar3r_urdf(link_lengths, obstacle, link_radius=0.02):
     # adds a small conservative margin without shortening either end of a link.
     link_width = 0.002
     link_height = 0.002
-    obstacle_radius = obstacle["radius"] + link_radius
-    obstacle_x, obstacle_y = obstacle["center"]
+    obstacles = [obstacle] if isinstance(obstacle, dict) else obstacle
+    obstacle_xml = []
+    for index, item in enumerate(obstacles):
+        x, y = item["center"]
+        angle = item.get("angle", 0)
+        if item.get("type", "circle") == "circle":
+            geometry = f'<cylinder radius="{item["radius"] + link_radius}" length="1.0"/>'
+        elif item["type"] == "rectangle":
+            width, height = np.asarray(item["size"]) + 2 * link_radius
+            geometry = f'<box size="{width} {height} 1.0"/>'
+        else:
+            raise ValueError(f"Unsupported IRIS obstacle: {item['type']}")
+        name = f"obstacle_{index}"
+        obstacle_xml.append(f"""
+  <link name="{name}">
+    <collision><geometry>{geometry}</geometry></collision>
+    <visual><geometry>{geometry}</geometry></visual>
+  </link>
+  <joint name="{name}_fixed" type="fixed">
+    <parent link="base"/>
+    <child link="{name}"/>
+    <origin xyz="{x} {y} 0" rpy="0 0 {angle}"/>
+  </joint>""")
 
     link_xml = []
     joint_xml = []
@@ -67,26 +88,8 @@ def make_planar3r_urdf(link_lengths, obstacle, link_radius=0.02):
 <robot name="planar3r">
   <link name="base"/>
   {''.join(link_xml)}
-  <link name="obstacle">
-    <collision>
-      <origin xyz="0 0 0"/>
-      <geometry>
-        <cylinder radius="{obstacle_radius}" length="1.0"/>
-      </geometry>
-    </collision>
-    <visual>
-      <origin xyz="0 0 0"/>
-      <geometry>
-        <cylinder radius="{obstacle_radius}" length="1.0"/>
-      </geometry>
-    </visual>
-  </link>
+  {''.join(obstacle_xml)}
   {''.join(joint_xml)}
-  <joint name="obstacle_fixed" type="fixed">
-    <parent link="base"/>
-    <child link="obstacle"/>
-    <origin xyz="{obstacle_x} {obstacle_y} 0" rpy="0 0 0"/>
-  </joint>
 </robot>
 """
 
@@ -128,7 +131,7 @@ def build_drake_plant(link_lengths, obstacle, link_radius=0.02):
     return diagram, plant, scene_graph, Path(urdf_path)
 
 
-def candidate_iris_seeds(max_per_point=5, link_radius=0.02):
+def candidate_iris_seeds(max_per_point=5, link_radius=0.02, obstacles=OBSTACLES):
     # Include the most recent GCS waypoints as useful corridor seeds.
     corridor_waypoints = [
         [-2.9730, -2.2695, -1.2364],
@@ -153,7 +156,7 @@ def candidate_iris_seeds(max_per_point=5, link_radius=0.02):
 
     unique = []
     for q in seeds:
-        if not is_collision_free(q, OBSTACLES, link_radius=link_radius):
+        if not is_collision_free(q, obstacles, link_radius=link_radius):
             continue
         if not any(np.linalg.norm(q - old_q) < 1e-3 for old_q in unique):
             unique.append(q)
@@ -161,7 +164,7 @@ def candidate_iris_seeds(max_per_point=5, link_radius=0.02):
 
 
 def generate_iris_regions(max_regions, output_path, resume=False, iteration_limit=5, link_radius=0.02,
-                          collision_samples=100, configuration_margin=0.02):
+                          collision_samples=100, configuration_margin=0.02, obstacles=OBSTACLES):
     from pydrake.geometry.optimization import IrisOptions
     try:
         from pydrake.geometry.optimization import IrisInConfigurationSpace as inflate_region
@@ -171,12 +174,9 @@ def generate_iris_regions(max_regions, output_path, resume=False, iteration_limi
 
     if max_regions < 1 or iteration_limit < 1 or link_radius < 0 or collision_samples < 1 or configuration_margin < 0:
         raise ValueError("Region/iteration limits must be positive and link radius nonnegative.")
-    if len(OBSTACLES) != 1 or OBSTACLES[0].get("type", "circle") != "circle":
-        raise ValueError("The current IRIS URDF supports exactly one circular obstacle.")
     model = {
         "link_lengths": list(L), "link_radius": link_radius,
-        "obstacles": [{"type": "circle", "center": list(OBSTACLES[0]["center"]),
-                       "radius": OBSTACLES[0]["radius"]}],
+        "obstacles": json.loads(json.dumps(obstacles)),
         "geometry_version": 2, "self_collision": False,
     }
     regions = []
@@ -191,7 +191,7 @@ def generate_iris_regions(max_regions, output_path, resume=False, iteration_limi
         regions, metadata = load_iris_checkpoint(output_path, allow_empty=True)
         if metadata.get("model") != model or metadata.get("options") != generation_options:
             raise ValueError("Checkpoint model/options differ; choose a new output path.")
-    seeds = candidate_iris_seeds(link_radius=link_radius)
+    seeds = candidate_iris_seeds(link_radius=link_radius, obstacles=obstacles)
     seed_signature = json.dumps([q.tolist() for q in seeds])
     if resume and metadata.get("seed_signature", seed_signature) != seed_signature:
         raise ValueError("Checkpoint seed sequence differs; choose a new output path.")
@@ -199,7 +199,7 @@ def generate_iris_regions(max_regions, output_path, resume=False, iteration_limi
     print(f"candidate seeds: {len(seeds)}, cached regions: {len(regions)}", flush=True)
     if len(regions) >= max_regions:
         return regions
-    diagram, plant, _, urdf_path = build_drake_plant(L, OBSTACLES[0], link_radius)
+    diagram, plant, _, urdf_path = build_drake_plant(L, obstacles, link_radius)
     context = diagram.CreateDefaultContext()
     plant_context = plant.GetMyMutableContextFromRoot(context)
 

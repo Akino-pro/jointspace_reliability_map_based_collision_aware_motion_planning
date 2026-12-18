@@ -1,0 +1,141 @@
+﻿%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+\usepackage{graphicx}
+\usepackage{subfigure}
+%\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{balance}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{arydshln}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage[table]{xcolor}
+\usepackage{todonotes}
+\usepackage{comment}
+\usepackage{hyperref}
+
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{subfigure}{Fig.}{Figs.}
+\Crefname{subfigure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+%\usepackage{subcaption} 
+
+%\usepackage{ulem}
+\graphicspath{{./figures/}} % this places all graphics in the figures subdirectory
+
+%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+% The following packages can be found on http:\\www.ctan.org
+%\usepackage{graphics} % for pdf, bitmapped graphics files
+%\usepackage{epsfig} % for postscript graphics files
+%\usepackage{mathptmx} % assumes new font selection scheme installed
+%\usepackage{times} % assumes new font selection scheme installed
+%\usepackage{amsmath} % assumes amsmath package installed
+%\usepackage{amssymb}  % assumes amsmath package installed
+
+
+\title{\LARGE \bf
+Reliability-Aware Motion Planning for Redundant Manipulators under Joint-Locking Failures}
+
+% TODO: Add the author list and affiliations before submission.
+\author{}
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+\begin{abstract}
+We study collision-free motion planning for task-redundant manipulators subject to a single locked-joint failure. The framework uses the goal self-motion manifold to construct a joint-space reliability map and intersects its cells with collision-free convex regions. The resulting regions support reliability-aware planning before a failure, while the original collision-free regions are reused for replanning in the locked-joint subspace. % TODO: Add the benchmark findings once the formal runs are complete.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+Locked-joint failure tolerance for redundant manipulators has been studied from a kinematic perspective~\cite{paredis1994kinematic}.
+% TODO: Motivate joint locking, introduce the problem, and state the contributions.
+
+\section{Background and Problem Formulation}
+\label{sec:background}
+% TODO: Define task redundancy, goal SSMs, the single-joint failure model, and the planning objectives.
+
+\section{Reliability-Aware Motion Planning}
+\label{sec:method}
+\subsection{Joint-Space Reliability Map}
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{goal_ssm_to_reliability_map.pdf}
+    \caption{Goal SSM and its bounding box for the planar 3R example, with a reliability map at \(q_3=0\). The black curve on the map is the SSM projection.}
+    \label{fig:reliability-map}
+\end{figure}
+% TODO: Explain the bounding-box partition and reliability calculation.
+
+\subsection{Intersection with Collision-Free Regions}
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{planar3r_intersection_detail.pdf}
+    \caption{Intersection of the collision-free regions and reliability cells in the planar 3R example. Each nonempty intersection inherits the reliability of its map cell.}
+    \label{fig:intersection}
+\end{figure*}
+% TODO: Define the intersection and connectivity graph.
+
+\subsection{Pre-Failure Trajectory Optimization}
+% TODO: Define the reliability-weighted GCS objective and terminal constraints.
+
+\subsection{Post-Failure Replanning}
+% TODO: Describe slicing at the locked angle and optimizing in the active joint coordinates.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+\subsection{Robots, Tasks, and Obstacle Scenarios}
+% TODO: Add the 3R, 4R, and 7R models and the paired scene matrix.
+\subsection{Baseline and Evaluation Metrics}
+% TODO: Specify length-only GCS, nominal and recovery success, arc-length-weighted reliability, and path length.
+\subsection{Results}
+% TODO: Add the formal 30-pair results per robot after the benchmark is run.
+
+\section{Conclusions}
+\label{sec:conclusions}
+% TODO: Summarize supported findings and current limitations.
+
+% The template bibliography is available in references.bib. Add citations as sections are drafted.
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
+
+
+

@@ -1,0 +1,7 @@
+﻿Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/results/planar3r/obstacle_failure_diagnostics/replay.py", line 22, in <module>
+    solve_graph = planner.LinearGCS.solveGCS
+                  ^^^^^^^^^^^^^^^^^
+AttributeError: module 'scripts.planar3R_two_stage_gcs_planner' has no attribute 'LinearGCS'

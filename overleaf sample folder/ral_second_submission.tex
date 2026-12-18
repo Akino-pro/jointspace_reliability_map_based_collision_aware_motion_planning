@@ -1,0 +1,1115 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+\usepackage{graphicx}
+\usepackage{subfigure}
+%\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{balance}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{arydshln}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{todonotes}
+\usepackage{comment}
+\usepackage{hyperref}
+
+\usepackage{makecell}
+\usepackage{arydshln}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{todonotes}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{subfigure}{Fig.}{Figs.}
+\Crefname{subfigure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+%\usepackage{subcaption} 
+
+%\usepackage{ulem}
+\graphicspath{{./figures/}} % this places all graphics in the figures subdirectory
+
+%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if 
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+% See the \addtolength command later in the file to balance the column lengths
+% on the last page of the document
+
+% The following packages can be found on http:\\www.ctan.org
+%\usepackage{graphics} % for pdf, bitmapped graphics files
+%\usepackage{epsfig} % for postscript graphics files
+%\usepackage{mathptmx} % assumes new font selection scheme installed
+%\usepackage{times} % assumes new font selection scheme installed
+%\usepackage{amsmath} % assumes amsmath package installed
+%\usepackage{amssymb}  % assumes amsmath package installed
+
+\title{\LARGE \bf
+Optimal Kinematic Design of Failure-Tolerant Robots via Reliability Map Optimization}
+
+
+
+
+\begin{document}
+
+
+\bstctlcite{IEEEexample:BSTcontrol}
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+
+The failure-tolerant workspace represents the region that remains reachable both before and after an arbitrary locked-joint failure. Conventional optimal kinematic design of failure-tolerant robots typically focuses on maximizing the size of this workspace. However, maximizing its size alone neglects the reliability of the remaining workspace and the geometric connectivity of high-reliability regions, limiting the ability of the resulting robot designs to accommodate end-effector trajectories with diverse geometries and spatial extents. To address these limitations, this paper develops a novel kinematic design approach that jointly considers the reliability, spatial extent, and connectivity of different regions in a reliability map. A multiscale connectivity measure based on morphological erosion and dilation is introduced to quantify the connectivity of regions at different reliability levels. A reliability-map quality metric integrating reliability, spatial extent, and connectivity is then used to optimize the artificial joint limits of a given robot and its complete set of kinematic parameters. Evaluations on planar 3R and spatial 4R robots show that the proposed designs better accommodate diverse end-effector trajectories and consistently achieve high task completion ratios compared with designs obtained by maximizing failure-tolerant workspace size. Physical experiments using circular and square plotting tasks further validate the effectiveness of the proposed method.
+
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\newcounter{phase}
+
+Robots are well suited for operation in hazardous, remote, and difficult-to-access environments, such as in-orbit servicing \cite{d2024redundant}, underwater facility maintenance  \cite{sun2025robust}, and inspection or assisted flaw detection in nuclear fusion reactors\cite{qin2023variable}.
+However, in such environments, robots are often exposed to harsh conditions, such as extreme temperatures, high pressure, and intense radiation, which can damage multiple components, including structural elements and actuated joints. Among these components, joints are particularly vulnerable because they integrate motors, transmissions, sensors, and embedded electronics into compact assemblies\cite{zhang2025fault}. Among the various joint failure modes, locked-joint failures are the most frequently encountered \cite{ben2013kinematic,chen2018failure}. Many joint malfunctions naturally appear in this form, while others, such as free-swinging failures, can be transformed into locked-joint failures through fail-safe braking mechanisms. 
+
+To tolerate such failures, existing studies have investigated failure tolerance from three main perspectives: motion planning, control, and kinematic design. Failure-tolerant motion planning focuses on determining robot trajectories or configurations before and after joint failures to preserve the feasibility of the assigned task \cite{li2019fault,clark2025learning}. Failure-tolerant control aims to maintain system stability and task performance in the presence of faults through robust fault diagnosis, fault compensation, controller reconfiguration, or task reallocation \cite{van2018adaptive,kamel2017fault}. In contrast, failure-tolerant kinematic design seeks to improve the inherent failure tolerance capability of a robot before task execution by designing or optimizing its kinematic structure to preserve mobility \cite{hijikata2023omni}, locomotion \cite{kikuzumi2025automatic}, or manipulability \cite{hassan2007optimizing} after failures.
+
+Existing studies on the kinematic design of failure-tolerant robots can be broadly classified into two categories based on their optimization objectives: post-failure dexterity and post-failure reachability. Post-failure dexterity can be quantified using properties of the post-failure Jacobian, such as the minimum singular value, determinant, or condition number. Based on these measures, optimally failure-tolerant Jacobians are computed by maximizing the worst-case residual dexterity over all possible single locked-joint failures, and then the kinematic structure parameters of failure-tolerant robots are identified from these computed Jacobians \cite{ben2013kinematic,ben2015kinematic}. However, the optimally failure-tolerant Jacobian is defined only at a single robot configuration and therefore provides only local information about the robot's failure tolerance capability. A robot with high post-failure dexterity at a particular configuration may still have limited ability to complete spatially extended tasks after a joint failure. Therefore, the computed robot designs are further evaluated based on their global pre- and post-failure dexterity to select the optimal design \cite{xie2017structure}.
+
+For other tasks where reachability is prioritized over dexterity, failure-tolerant robots are designed by optimizing the failure-tolerant workspace. It is defined as the region that remains reachable both before and after an arbitrary locked-joint failure \cite{paredis1994kinematic}, which provides a robot's global failure tolerance properties. If a desired task is placed entirely within this failure-tolerant workspace, task completion can be guaranteed after an arbitrary failure \cite{jamisola2006failure}. Therefore, the robot's kinematic parameters are optimized by maximizing the size of the failure-tolerant workspace to accommodate a wide range of end-effector trajectories. Some studies optimized the artificial joint limits of a given robot by maximizing the area or volume of its failure-tolerant workspace \cite{jamisola2010optimization,bader2020hybrid}. These studies showed that the optimal artificial joint limits of planar 3R and 4R robots are symmetric about zero. Other studies optimized the complete set of Denavit--Hartenberg parameters of different robots to maximize failure-tolerant workspace size using gradient-based methods \cite{bader2020maximizing} or genetic algorithms \cite{bader2022kinematic}. The results indicate that the kinematic structures of the optimized failure-tolerant robots differ significantly from those of traditional industrial robots and human-like robots, which demonstrates the importance of kinematic design of failure-tolerant robots.
+
+
+Moreover, the results reveal that the size of the failure-tolerant workspace could still be relatively small even for optimally designed robots, as all failure scenarios must be satisfied. Therefore, optimizing only the failure-tolerant workspace while ignoring the robot's failure tolerance performance at other workspace locations is not an ideal strategy for robot design. \textcolor{red} {When a task allows a minimum reliability below one, workspace locations outside the failure-tolerant workspace can also contribute to the design if they meet the prescribed threshold.} A recent study extended the concept of failure-tolerant workspace to reliability maps, which represent the reliability distribution over the robot workspace under arbitrary locked-joint failures, rather than only the regions that are guaranteed to be reachable after failures \cite{11417392}. However, these computed reliability maps have been used only for task placement optimization, rather than for robot kinematic design. Another limitation of existing studies is that only the size of the failure-tolerant workspace is considered in kinematic design. Size information can only characterize the spatial extent of a workspace region, without the geometric and morphological properties essential to accommodate various end-effector trajectories with different shapes. Consider two robot designs with failure-tolerant workspaces of similar size. One has a failure-tolerant workspace fragmented into several small regions connected by narrow passages, whereas the other has a more uniform and well-connected workspace. As a result, long and curved end-effector trajectories can be accommodated only within the latter workspace. 
+
+To address these two limitations, this study aims to optimally design failure-tolerant robots by optimizing reliability maps considering both size and connectivity, \textcolor{red}{with an emphasis on high-reliability regions}.
+The main contributions of this work are as follows. First, a method is developed to quantify the morphological connectivity of reliability maps using morphological erosion and dilation operations. Second, a novel robot kinematic design metric is proposed that jointly considers the reliability, size, and connectivity of %all regions 
+\textcolor{red}{high-reliability regions} within the reliability map. Third, two methods are developed to optimize the artificial joint limits for a given robot and the complete set of kinematic parameters of a robot, separately.
+
+
+\section{Background of Reliability Maps}
+\label{Background of Reliability Maps}
+A reliability map is defined as a region-wise representation of the probability that each workspace region remains reachable both before and after an arbitrary locked-joint failure, based on a specified set of joint failure probabilities \cite{11417392}. Let $\mathbf{P} = [p_1, p_2, \cdots, p_n]$ denote the failure probabilities of all joints, where the failures are assumed to be mutually independent. The reliability of joint $i$ is defined as $r_i = 1 - p_i$. When $r_i = 1$, joint $i$ is assumed to be failure-free throughout the task. To ensure that the failed robot still retains sufficient degrees of freedom to complete the assigned task, it is assumed that the number of locked joints does not exceed the degree of redundancy. Furthermore, to account for all possible failure cases, every joint is assumed to be subject to failure. Let Event A denote the set of locked-joint failure events that satisfy these two assumptions. The probability of Event A is then given by
+\begin{equation}
+P(A)=\sum_{k=0}^{n-m} \sum_{\substack{S \subset \{1, 2, ..., n\} \\ |S|=k }}   (\prod_{i \in S}(1-r_i)  \prod_{j\notin S}r_j),
+\end{equation}
+where $n$ is the number of joints, $m$ is the workspace dimension, and $n-m$ is the degree of redundancy.
+
+For an arbitrary location in the workspace, its reliability is defined as the conditional probability that this location can be reached both before and after an arbitrary joint failure, under the two assumptions stated above. If a workspace location $\boldsymbol{x}$ belongs to the failure-tolerant workspace, meaning that it remains reachable for any admissible set of locked joints, then its reliability is equal to one. In contrast, if a workspace location is unreachable even in the absence of failures, that is, if it lies outside the pre-failure workspace, then its reliability is zero. To incorporate all possible failure cases, let $F \subset \{1,2,\ldots,n\}$ denote the set of joints such that, when any of them are locked, the workspace location remains guaranteed to be reachable. For a robot with $n$ joints, there are a total of $2^n$ cases of $F$. The reliability of a workspace location is then defined as the conditional probability that failures occur only in joints belonging to $F$, under the two assumptions, and is given by
+\begin{equation}
+\begin{split}
+P(B \mid A) & = \frac{P(B \cap A)}{P(A)}
+= \frac{P(A \mid B)P(B)}{P(A)} 
+= \frac{P(B )}{P(A)} \\
+& = \frac{\sum_{k=0}^{n-m} \sum_{\substack{S \subset F \\ |S|=k }}   (\prod_{i \in S}(1-r_i)  \prod_{j\notin S}r_j)}{\sum_{k=0}^{n-m} \sum_{\substack{S \subset \{1, 2, ..., n\} \\ |S|=k }}   (\prod_{i \in S}(1-r_i)  \prod_{j\notin S}r_j)},
+\end{split}
+\label{reliability_computation}
+\end{equation}
+where $B$ is the locked-joint failure event that satisfies the two assumptions, with the locked joints belonging to set $F$.
+
+% \begin{figure}[!htbp]
+%     \centering
+%     \subfigure[]{
+%         \includegraphics[width=3.8cm]{figures/reliability_maps_3r.png}
+%         \label{fig:3r_reliability_example}
+%     }
+%     \centering
+%     \subfigure[]{
+%         \includegraphics[width=3.5cm]{figures/spatial4rglobal.png}
+%         \label{fig:4r_reliability_example}
+%     }
+%     \includegraphics[width=0.55cm]{figures/spectrum.png}
+%     \caption{Two examples of computed reliability maps of a planar 3R and a spatial 4R robot are shown. In (a),  the planar 3R robot has joint failure probabilities of $[1/3, 1/3, 1/3]$ and artificial joint limits of $[(-18^\circ, 18^\circ), (-111^\circ, 111^\circ), (-111^\circ, 111^\circ)]$. In (b),  the spatial 4R robot has joint failure probabilities of $[0.1, 0.1, 0.1, 0.1]$ and artificial joint limits of XXX.}
+%     \label{fig:reliability maps examples}
+% \end{figure}
+
+A representative reliability map for a planar 3R robot with equal link lengths of $1~\mathrm{m}$ and joint failure probabilities of $[1/3, 1/3, 1/3]$ is shown in \cref{fig:rdemo2d}. For this planar 3R robot, there are a total of $2^3=8$ different joint failure cases $F$. Because all joints have the same failure probability, the reliabilities computed for each $F$ using \cref{reliability_computation} take five distinct values, $\{0.0, 0.4, 0.6, 0.8, 1\}$, indicated by different colors. The green region has the highest reliability of one, and the red region has the lowest reliability of zero.
+
+
+\section{Connectivity of Reliability Maps}
+\label{3}
+To evaluate the connectivity of a reliability map $R$, it is first partitioned into a series of nested regions, where each region contains all points whose reliability is greater than or equal to a distinct reliability level $r_i$. The reliability levels are computed using \cref{reliability_computation} for a given set of joint failure probabilities by considering all joint failure cases $F$. \cref{fig:rdemo3d} shows an example of the five nested regions for the planar 3R reliability map in \cref{fig:rdemo2d}. The connectivity of each region $X_{r_i}$ is evaluated independently and denoted by $C(X_{r_i})$. The connectivity of the entire reliability map, $C(\mathcal{R})$, is then characterized by the set of connectivity measures of all regions, i.e.,
+\begin{equation}
+\mathcal{C}(\mathcal{R})
+=
+\left\{
+C(X_{r_1}),
+C(X_{r_2}),
+\ldots,
+C(X_{r_N})
+\right\}.
+\label{eq:reliability_map_connectivity}
+\end{equation}
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{
+        \includegraphics[width=4cm]{figures/reliability_maps_demo2d.png}
+        \label{fig:rdemo2d}
+    }
+    \subfigure[]{
+        \includegraphics[width=3cm]{figures/five_distinct_regions.png}
+        \label{fig:rdemo3d}
+    }
+    \includegraphics[width=0.55cm]{figures/spectrum.png}
+    
+    \caption{An example of the computed reliability map for a planar 3R robot with equal link lengths of 1m  and joint failure probabilities of $[1/3, 1/3, 1/3]$ is shown in (a). The reliability at each workspace location is represented by a color scale. For this robot, there are eight possible joint failure scenarios, and the corresponding post-failure reachable regions and their associated reliabilities are shown in (b).}
+    \label{fig:relationship between reliability and regions}
+\end{figure}
+
+% \begin{figure}[!htbp]
+%     \centering
+%     \subfigure[]{
+%         \includegraphics[width=4.4cm]{figures/five_distinct_regions.png}
+%         \label{fig:3d_distinct_regions}
+%     }
+
+%     \caption{The reliability map of the planar 3R robot shown in \cref{fig:relationship between reliability and regions} is partitioned into a series of five nested regions based on the five reliability levels, i.e., $r \geq 0$, $r \geq 0.4$, $r \geq 0.6$, $r \geq 0.8$, and $r=1$.}
+%     \label{fig:5_level_example}
+% \end{figure}
+
+The connectivity of each region is evaluated using morphological erosion and dilation operations, \textcolor{red}{following the framework of}~\cite{tzafestas2002shape}. The original region $X_{r_i}$ is first eroded using a convex structuring element, such as a circle or a square. During the erosion process, a point is removed if the structuring element centered at that point is not completely contained within $X_{r_i}$. The resulting eroded region is then iteratively dilated by adding points whose centered structuring elements overlap the current dilated region. The dilation process %continues 
+\textcolor{red}{uses the intersection of the dilated region and the original region as the input to each subsequent
+step} until the intersection %of the dilated region and the original region
+reconnects if $X_{r_i}$ is connected, or \textcolor{red}{proceeds without this restriction} until all disconnected components of the dilated region merge into a single connected region if $X_{r_i}$ is disconnected. Let $\gamma(X_{r_i},1)$ denote the number of dilation operations required after the first erosion operation. The connectivity of region $X_{r_i}$ after one erosion operation is then defined as
+\begin{equation}
+\mu(X_{r_i},1)
+=
+e^{-\lambda \gamma(X_{r_i},1)},
+\label{eq:workspace_scale_connectivity}
+\end{equation}
+where the parameter $\lambda>0$ controls the sensitivity of connectivity to the number of required dilation operations.
+
+The same procedure is repeated after each erosion operation until the entire region disappears. Let $s_{\max}$ denote the total number of erosion operations required for the region to vanish, and let $\gamma(X_{r_i},s)$ denote the number of dilation operations required to restore connectivity after the $s$th erosion operation. The connectivity of region $X_{r_i}$ is then defined as the average connectivity over all erosion levels:
+\begin{equation}
+\begin{aligned}
+C(X_{r_i})
+&=
+\frac{1}{s_{\max}}
+\int_{0}^{s_{\max}}
+\mu(X_{r_i},s)\,ds. \\
+% &=
+% \frac{1}{s_{\max}}
+% \sum_{s=0}^{s_{\max}-1}
+% \mu(X_{r_i},s).
+\end{aligned}
+\label{eq:connectivity}
+\end{equation}
+Because the exponential function $\mu(X_{r_i},s)$ is bounded by $0<\mu(X_{r_i},s)\leq 1$, the connectivity of region $X_{r_i}$, defined as the average value of $\mu(X_{r_i},s)$, is likewise bounded by $0<C(X_{r_i})\leq 1$. Circular and annular regions typically achieve the maximum connectivity of 1 because they exhibit uniform boundary curvature and local width in all directions.
+
+\Cref{fig:connectivity} illustrates the effect of morphological erosion and dilation on two initially connected regions, $X_{0.4}$ and $X_{1}$, extracted from the planar 3R robot reliability map, i.e., the orange and green regions in \cref{fig:rdemo3d}. These regions correspond to workspace locations with reliability greater than or equal to 0.4 and 1, respectively. The original region $X_{0.4}$ is shown in Fig.~\ref{fig:original}. It is iteratively eroded using a $3\times3$ circular structuring element. After 50 erosion operations, the narrow passage connecting its two major components is removed, resulting in the disconnected regions shown in Fig.~\ref{fig:erosion}. The eroded region is then iteratively dilated, and after each dilation, its intersection with the original region is computed. This process continues until the two major components reconnect, as illustrated in \cref{fig:reconnection}.
+The same procedure is applied to the region $X_{1}$ shown in Fig.~\ref{fig:original1}. After 30 erosion operations, the narrow passage connecting its two major components is eliminated, producing the disconnected regions shown in Fig.~\ref{fig:erosion1}. Reconnection is achieved after 130 dilation operations, as shown in Fig.~\ref{fig:reconnection1}.
+
+The computed connectivity values of the two regions are 0.55 and 0.11, respectively, which are consistent with visual observations. As shown in \cref{fig:original1}, the two major components of the green region are connected by an extremely narrow passage.
+Consequently, % this region can only accommodate thin end-effector trajectories, such as line segments, while trajectories with larger spatial extent, such as circles or squares, cannot be placed entirely within the region.
+\textcolor{red}{a task spanning both components can fit entirely within the region only if its width at the crossing does not
+exceed the available passage width. For example, a line segment
+aligned with the passage may pass through the narrow opening.} In contrast, the two major components of the orange region in \cref{fig:original} are connected by a much wider passage, resulting in a more compact and rounded shape. As a result, %this region can accommodate a significantly wider variety of end-effector trajectories.
+\textcolor{red}{the wider passage imposes a less restrictive width constraint on tasks spanning both components. For example, a filled rectangular strip that is too wide to pass through the narrow opening may pass through the wider one
+when aligned with it.}
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r>=0.4_original.png}
+        \label{fig:original}
+    }
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r>=0.4_eroded50.png}
+        \label{fig:erosion}
+    }
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r>=0.4_restored.png}
+        \label{fig:reconnection}
+    }
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r=1_original.png}
+        \label{fig:original1}
+    }
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r=1_eroded30.png}
+        \label{fig:erosion1}
+    }
+    \subfigure[]{
+        \includegraphics[width=2.4cm]{figures/r=1_restored.png}
+        \label{fig:reconnection1}
+    }
+    \caption{Examples of applying morphological erosion and dilation operations to two regions in \cref{fig:rdemo3d}, using a $3\times3$ circular structuring element:
+    (a) shows the original region $X_{0.4}$, whose reliability is larger than or equal to 0.4;
+    (b) shows the remaining region after 50 erosion operations;
+    (c) shows the reconnected region obtained after 25 iterative dilation operations;
+    (d) shows the original region $X_1$, whose reliability is equal to 1;
+    (e) shows the remaining region after 30 erosion operations; and
+    (f) shows the reconnected region obtained after 130 iterative dilation operations.}
+    \label{fig:connectivity}
+\end{figure}
+
+
+
+
+
+\section{Kinematic Design Optimization of Failure-Tolerant Robots}
+\label{4}
+Based on the above connectivity metric developed for reliability maps, this section presents a kinematic design method for failure-tolerant robots by optimizing the quality of their reliability maps. During the kinematic design stage, the end-effector tasks are typically unknown. Therefore, to  %maximize the likelihood of successfully executing 
+\textcolor{red}{increase the probability of successfully reaching locations along} %of
+future tasks with varying %sizes and shapes 
+\textcolor{red}{spatial extents} under locked-joint failures, the reliability level, size, and connectivity of the %reliability map
+\textcolor{red}{high-reliability regions} should be jointly considered.
+
+For a workspace location $x$ within the reliability map, its failure tolerance capability is quantified by its \emph{connectivity-weighted reliability}, defined as the product of its reliability $r(x)$ and the connectivity of the corresponding reliability region $X_{r(x)}$, which consists of all workspace locations with reliability greater than or equal to $r(x)$. \textcolor{red}{For a prescribed minimum acceptable reliability
+$\tau$, let $X_\tau=\{x\in\mathcal{R}:r(x)\geq\tau\}$.} The quality of the reliability map is then evaluated by integrating the connectivity-weighted reliability over
+\textcolor{red}{the region $X_\tau$}: %the entire reliability map $\mathcal{R}$:
+%\begin{equation}
+%Q
+%=
+%\int_{\mathcal{R}}
+%C\left(X_{r(x)}\right)\,
+%r(x)
+%\,\mathrm{d}x.
+%\label{eq:proposed_metric}
+%\end{equation}
+\begin{equation}
+Q\textcolor{red}{(\tau)}
+=
+\int_{\textcolor{red}{X_\tau}}
+C\left(X_{r(x)}\right)\,
+r(x)
+\,\mathrm{d}x.
+\label{eq:proposed_metric}
+\end{equation}
+The proposed metric jointly captures the reliability, spatial extent, and connectivity of % all reliability regions. By integrating the connectivity-weighted reliability over the entire workspace, it assigns higher values to reliability maps containing large, highly connected, and highly reliable regions, which are more capable of accommodating diverse end-effector trajectories.
+\textcolor{red}{the regions meeting the prescribed threshold. Larger regions with higher reliability provide more space for placing tasks at locations that are likely to be reachable both
+before and after an arbitrary locked-joint failure. Connectivity
+matters for placement because narrow passages can limit the spatial
+extent of tasks that fit entirely within these regions.}
+
+Based on this proposed reliability-map metric, two optimization problems are formulated. The first optimizes the artificial joint limits $\boldsymbol{\mathcal{C}}_A$ for a given robot, whose other kinematic parameters, including the link lengths $\mathbf{l}$, link offsets $\mathbf{d}$, and link twists $\boldsymbol{\alpha}$, are fixed. Artificial joint limits are software-defined constraints that restrict a robot joint's allowable range of motion to a subset of its physical joint limits. Before a locked-joint failure occurs, the motion of each joint is constrained by its corresponding artificial joint limits to reserve sufficient joint redundancy and thereby improve post-failure reachability. After a failure, the artificial joint limits of the remaining healthy joints are released, allowing them to utilize their full physical ranges of motion to compensate for the locked joint.
+
+The selection of artificial joint limits involves a tradeoff. If the allowable joint ranges are too large, the regions with high reliability levels become too small to accommodate large end-effector tasks. Conversely, if the allowable joint ranges are too restrictive, the reachable workspace before a failure is significantly reduced, limiting the robot's operational capability during normal operation. Therefore, the optimal artificial joint limits are determined by maximizing the proposed reliability-map quality metric, leading to the following optimization problem:
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\mathcal{C}}_A^{*}
+&=
+\operatorname*{arg\,max}_{\boldsymbol{\mathcal{C}}_A} \
+Q(\mathbf{l},\mathbf{d},\boldsymbol{\alpha},
+\boldsymbol{\mathcal{C}}_A\textcolor{red}{;\tau}) \\
+\text{s.t.}\quad
+&{a}_i^{\min}
+\leq
+\underline{a}_i
+\leq
+\overline{a}_i
+\leq
+{a}_i^{\max},
+\qquad i=1,2,\ldots,n.
+\end{aligned}
+\label{eq:joint_limit_optimization}
+\end{equation}
+where ${a}_i^{\min}$ and ${a}_i^{\max}$ are the physical joint limits of joint $i$.
+
+A more general robot design problem is to optimize the entire set of kinematic parameters, including the link lengths $\mathbf{l}$, link offsets $\mathbf{d}$, link twists $\boldsymbol{\alpha}$, and artificial joint limits $\boldsymbol{\mathcal{C}}_A$. The corresponding optimization problem is formulated as
+\begin{equation} 
+\begin{aligned} 
+(\mathbf{l}^{*},\mathbf{d}^{*},
+\boldsymbol{\alpha}^{*},
+\boldsymbol{\mathcal{C}}_A^{*}) &= 
+\operatorname*{arg\,max}_{\mathbf{l},\,\mathbf{d},\,
+\boldsymbol{\alpha},\,\boldsymbol{\mathcal{C}}_A} \
+Q(\mathbf{l},\mathbf{d},\boldsymbol{\alpha},
+\boldsymbol{\mathcal{C}}_A\textcolor{red}{;\tau}) \\
+\text{s.t.}\quad &l_i^{\min} \leq l_i \leq l_i^{\max}, \qquad i=1,2,\ldots,n, \\ &d_i^{\min} \leq d_i \leq d_i^{\max}, \qquad i=1,2,\ldots,n, \\ &\alpha_i^{\min} \leq \alpha_i \leq \alpha_i^{\max}, \qquad i=1,2,\ldots,n, \\ 
+&{a}_i^{\min} \leq \underline{a}_i \leq \overline{a}_i \leq {a}_i^{\max}, \qquad i=1,2,\ldots,n. 
+\end{aligned} 
+\label{eq:robot_design_optimization} 
+\end{equation}
+where $l_i^{\min}$ and $l_i^{\max}$, $d_i^{\min}$ and $d_i^{\max}$, $\alpha_i^{\min}$ and $\alpha_i^{\max}$, and $a_i^{\min}$ and $a_i^{\max}$ denote the prescribed lower and upper bounds on the corresponding design variables, respectively.
+
+
+
+
+
+
+\begin{comment}
+\subsection{Task Placement Optimization Using Reliability Maps}
+
+The computed reliability map provides a quantitative description of how reliability is distributed throughout the robot workspace. Based on this information, it can be used to identify task placements that maximize the probability of successful task execution after arbitrary joint failures. For point-to-point motions, this placement problem is relatively straightforward, since the target points can simply be chosen from the region with the highest reliability. For path-following tasks, however, the problem becomes more involved because candidate paths may differ in both geometry and length. In this section, a framework is developed to determine the optimal placement of end-effector paths using the precomputed reliability map.
+
+Given a task specification, a canonical end-effector path is first defined as an ideal geometric curve that is independent of the robot workspace coordinates, such as a 10 cm straight-line weld or a circular arc with radius 10 cm. Once this canonical path is embedded into the workspace, the resulting path $\Gamma$ is completely characterized by two variables: the position of the center of its bounding box, denoted by $\mathbf{P} \in \mathbb{R}^m$, and the orientation of that bounding box, denoted by $\mathbf{O} \in SO(m)$. The pair $(\mathbf{P},\mathbf{O})$ uniquely determines the placement of $\Gamma$ in the workspace and therefore specifies the location of every point along the path. After $\Gamma(\mathbf{P},\mathbf{O})$ has been placed, the reliability value associated with each point on the path can be directly queried from the reliability map.
+
+The reliability of a path is defined as
+\begin{equation}
+R=\frac{1}{L}\int_{0}^{L} r(s)\,ds,
+\end{equation}
+where $L$ denotes the total path length and $r(s)$ represents the reliability at the point corresponding to arc-length parameter $s$. This metric can be interpreted as the average reliability along the path weighted by arc length, and it represents the expected proportion of the path that remains executable after an arbitrary joint failure. In practice, when the path is discretized at sampled points $s_1,s_2,\ldots,s_N$, the path reliability can be approximated as
+\begin{equation}
+R \approx \frac{\sum_{i=1}^{N} r_i \,\Delta s_i}{\sum_{i=1}^{N} \Delta s_i},
+\end{equation}
+where $r_i$ is the reliability associated with the sampled point $s_i$. If the path samples are uniformly spaced, this expression reduces to
+\begin{equation}
+R \approx \frac{\sum_{i=1}^{N} r_i}{N}.
+\end{equation}
+
+Accordingly, the task placement problem is formulated as the search for the optimal path position $\mathbf{P}^{*}$ and orientation $\mathbf{O}^{*}$ that maximize the reliability of the embedded path:
+\begin{equation}
+(\mathbf{P}^{*},\mathbf{O}^{*})=\arg\max R(\Gamma(\mathbf{P},\mathbf{O})),
+\quad
+\text{s.t. }\Gamma(\mathbf{P},\mathbf{O})\in \boldsymbol{\mathcal{W}}.
+\label{eq:task_placement}
+\end{equation}
+This optimization can be solved efficiently by evolutionary optimization methods, including genetic algorithms and other evolutionary strategies.
+\end{comment}
+
+
+\begin{comment}
+For a planar 3R robot, two optimization settings are considered. First, if only the artificial joint limits are optimized, the design variables are
+$\mathbf{z}=\boldsymbol{\mathcal{C}}_A$, where
+$\boldsymbol{\mathcal{C}}_A=A_1\times A_2\times A_3$ and
+$A_i=[\underline{a}_i,\overline{a}_i]$. The optimization problem is
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\mathcal{C}}_A^{*}
+&= \arg\max_{\boldsymbol{\mathcal{C}}_A}
+\sum_{p \in \boldsymbol{\mathcal{W}}} r(p)\,C\left(\boldsymbol{\mathcal{W}}_{F(p)}\right) \\
+\text{s.t.}\quad
+&-\pi \le \underline{a}_i \le \overline{a}_i \le \pi,\; i=1,2,3.
+\end{aligned}
+\label{eq:3R_CA_only}
+\end{equation}
+Second, if the planar 3R robot is globally optimized, the design variables become
+$\mathbf{z}=(\mathbf{l},\boldsymbol{\mathcal{C}}_A)$, where
+$\mathbf{l}=[l_1,l_2,l_3]$. Since the planar 3R robot does not involve the kinematic parameters $\mathbf{d}$ and $\boldsymbol{\alpha}$, these variables are not included. The optimization problem is
+\begin{equation}
+\begin{aligned}
+(\mathbf{l}^{*},\boldsymbol{\mathcal{C}}_A^{*})
+&= \arg\max_{\mathbf{l},\,\boldsymbol{\mathcal{C}}_A}
+\sum_{p \in \boldsymbol{\mathcal{W}}} r(p)\,C\left(\boldsymbol{\mathcal{W}}_{F(p)}\right) \\
+\text{s.t.}\quad
+&-\pi \le \underline{a}_i \le \overline{a}_i \le \pi,\; i=1,2,3, \\
+&l_i>0,\; i=1,2,3, \\
+&l_1+l_2+l_3=3.
+\end{aligned}
+\label{eq:3R_global}
+\end{equation}
+
+For a spatial 4R robot, two optimization settings are also considered. First, if only the artificial joint limits are optimized, the design variables are
+$\mathbf{z}=\boldsymbol{\mathcal{C}}_A$, where
+$\boldsymbol{\mathcal{C}}_A=A_1\times A_2\times A_3\times A_4$ and
+$A_i=[\underline{a}_i,\overline{a}_i]$. In this case, the kinematic parameters are fixed, and the optimization problem is
+\begin{equation}
+\begin{aligned}
+\boldsymbol{\mathcal{C}}_A^{*}
+&= \arg\max_{\boldsymbol{\mathcal{C}}_A}
+\sum_{p \in \boldsymbol{\mathcal{W}}} r(p)\,C\left(\boldsymbol{\mathcal{W}}_{F(p)}\right) \\
+\text{s.t.}\quad
+&-\pi \le \underline{a}_i \le \overline{a}_i \le \pi,\; i=1,2,3,4.
+\end{aligned}
+\label{eq:4R_CA_only}
+\end{equation}
+Second, if the spatial 4R robot is globally optimized, the design variables become
+$\mathbf{z}=(\mathbf{l},\mathbf{d},\boldsymbol{\alpha},\boldsymbol{\mathcal{C}}_A)$, where
+$\mathbf{l}=[l_1,l_2,l_3,l_4]$,
+$\mathbf{d}=[d_1,d_2,d_3,d_4]$, and
+$\boldsymbol{\alpha}=[\alpha_1,\alpha_2,\alpha_3,\alpha_4]$.
+The optimization problem is
+\begin{equation}
+\begin{aligned}
+(\mathbf{l}^{*},\mathbf{d}^{*},\boldsymbol{\alpha}^{*},\boldsymbol{\mathcal{C}}_A^{*})
+&= \arg\max_{\mathbf{l},\,\mathbf{d},\,\boldsymbol{\alpha},\,\boldsymbol{\mathcal{C}}_A}
+\sum_{p \in \boldsymbol{\mathcal{W}}} r(p)\,C\left(\boldsymbol{\mathcal{W}}_{F(p)}\right) \\
+\text{s.t.}\quad
+&-\pi \le \underline{a}_i \le \overline{a}_i \le \pi,\; i=1,2,3,4, \\
+&-\frac{\pi}{2} \le \alpha_i \le \frac{\pi}{2},\; i=1,2,3,4, \\
+&0 \le l_i \le 1,\; i=1,2,3,4, \\
+&-1 \le d_i \le 1,\; i=1,2,3,4.
+\end{aligned}
+\label{eq:4R_global}
+\end{equation}
+
+All of the above optimization problems can be solved using evolutionary strategies such as genetic algorithms.
+\end{comment}
+
+
+
+\section{Results}
+\label{5}
+The developed methods are first used to optimize the artificial joint limits of a planar 3R robot and then the complete set of kinematic parameters of planar 3R and spatial 4R robots. To validate the effectiveness of the proposed approach, the resulting designs are compared with those obtained by maximizing %the size of the failure-tolerant workspace.
+\textcolor{red}{reliability-weighted workspace size without connectivity
+weighting at the same reliability threshold. At a threshold of one,
+this baseline maximizes the size of the failure-tolerant workspace.
+The global planar 3R comparison is conducted at this threshold.}
+%Finally, physical experiments are conducted on a Kinova robot to validate the computed optimal artificial joint limits through circle- and square-plotting tasks.
+Finally, physical experiments \textcolor{red}{will be} conducted on
+a Kinova robot \textcolor{red}{using a two-color tracing procedure.
+The robot first traces the complete task path in blue without a
+joint lock. It then repeats the task in yellow, with a joint locked
+at a prescribed point along the path. The fraction of the total
+path length traced in the joint-lock trial is compared across the
+joint-limit designs.}
+
+All the optimization problems are solved using a genetic algorithm \textcolor{red}{followed by a higher-resolution local refinement}. The population consists of 128 individuals for planar 3R robots and 120 individuals for spatial 4R robots. In each generation, the top $5\%$ of the population is retained through elitism, while the remaining
+individuals are generated using tournament selection with a tournament
+size of three and BLX-$\alpha$ crossover with $\alpha=0.3$. The
+mutation rate is initialized at 0.15 and adaptively adjusted between
+0.05 and 0.35 according to the improvement in the best objective value.
+In addition, random immigrants corresponding to $5\%$ of the offspring
+population are introduced in each generation to maintain population
+diversity. After crossover and mutation, infeasible offspring are adjusted to satisfy the corresponding design constraints. \textcolor{red}{The genetic search stops when the relative improvement in the best objective value over 10 generations is below $0.1\%$. The planar 3R search uses 128 sampling rings in the genetic stage and 1024 in local refinement, while the spatial 4R search uses 162 and 512 rings, respectively. Local refinement stops when the relative improvement in 1 round is below $0.001\%$ at the finest step size.}
+
+To compare %the proposed design methods with the conventional approach of maximizing the failure-tolerant workspace size,
+\textcolor{red}{the designs obtained under the different optimization
+objectives,} the corresponding reliability map of each robot design is first computed. The optimal placement (position and orientation) of various trajectories with different geometries within the reliability map is then determined. The reliability of the optimally placed trajectory is evaluated as the average reliability of all points along the path \cite{11417392}:
+\begin{equation}
+R=\frac{1}{L}\int_{0}^{L} r(s)\,ds,
+\label{path_reliability}
+\end{equation}
+where $L$ is the total path length and $r(s)$ is the reliability at the point corresponding to the arc-length parameter $s$. The trajectory reliability $R$ represents the expected task completion ratio after an arbitrary joint becomes locked at an arbitrary position within its artificial joint limits. Therefore, a desirable kinematic design should achieve high trajectory reliability for a diverse set of end-effector tasks with different geometric characteristics.
+
+\subsection{Planar 3R Robot Results}
+\label{sec:joint_limit_results}
+
+This subsection presents the results of optimizing artificial joint limits for a given planar 3R robot and the complete set of kinematic parameters. To compute the reliability maps, the joint failure probabilities are set to % $[0.1,0.1,0.5]$.
+\textcolor{red}{$[0.7,0.3,0.5]$}. When computing the connectivity of the reliability maps, a $7\times7$ approximately
+circular structuring element is used for erosion and dilation operations, and the decay-rate parameter is set to
+$\lambda=0.5$.
+
+\subsubsection{Optimizing Artificial Joint Limits}
+
+
+
+For a given planar 3R robot whose link lengths are fixed at
+$l_1=l_2=l_3=1~\mathrm{m}$, the artificial limits of the three revolute joints are first optimized. The artificial joint
+limits are constrained by
+$-\pi\leq\underline{a}_i\leq\overline{a}_i\leq\pi$ for
+$i=1,2,3$. 
+\textcolor{red}{At each reliability threshold, $\tau=1$ and $\tau=0.8$,
+we compare the proposed design with a baseline that omits the
+connectivity weight.}
+The optimal artificial joint limits %computed by maximizing the failure-tolerant workspace size and by using the proposed method are summarized in \cref{tab:3r_local_table}. Their corresponding reliability maps are shown in \cref{fig:3rlocaloptimaldesign}.
+\textcolor{red}{for the four designs} are summarized in
+\cref{tab:3r_local_table}. Their corresponding reliability maps
+are shown in \cref{fig:3rlocaloptimaldesign}.
+
+
+\begin{table}[!htbp]
+    \caption{The optimal artificial joint limits of a planar 3R robot}
+    \label{tab:3r_local_table}
+    \centering
+    \begin{tabular}{cccccc}
+        \toprule
+        \multirow{2}{*}{\textcolor{red}{$\tau$}} &
+        \multirow{2}{*}{Link} &
+        \multicolumn{2}{c}{\textcolor{red}{Baseline}} &
+        \multicolumn{2}{c}{\textcolor{red}{Proposed}} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        & & $\underline{a}_i$ & $\overline{a}_i$
+          & $\underline{a}_i$ & $\overline{a}_i$ \\
+        \midrule
+        \multirow{3}{*}{\textcolor{red}{1}}
+        & 1 & $-18.21^\circ$ & $18.21^\circ$
+            & \textcolor{red}{$-53.78^\circ$} & \textcolor{red}{$53.78^\circ$} \\
+        & 2 & $-111.34^\circ$ & $111.34^\circ$
+            & \textcolor{red}{$-85.82^\circ$} & \textcolor{red}{$88.77^\circ$} \\
+        & 3 & $-111.34^\circ$ & $111.34^\circ$
+            & \textcolor{red}{$-102.17^\circ$} & \textcolor{red}{$102.18^\circ$} \\
+        \midrule
+        \multirow{3}{*}{\textcolor{red}{0.8}}
+        & \textcolor{red}{1}
+            & \textcolor{red}{$-33.87^\circ$} & \textcolor{red}{$33.87^\circ$}
+            & \textcolor{red}{$-57.21^\circ$} & \textcolor{red}{$57.21^\circ$} \\
+        & \textcolor{red}{2}
+            & \textcolor{red}{$-180.00^\circ$} & \textcolor{red}{$179.89^\circ$}
+            & \textcolor{red}{$-180.00^\circ$} & \textcolor{red}{$179.92^\circ$} \\
+        & \textcolor{red}{3}
+            & \textcolor{red}{$74.84^\circ$} & \textcolor{red}{$115.88^\circ$}
+            & \textcolor{red}{$102.74^\circ$} & \textcolor{red}{$130.51^\circ$} \\
+        \bottomrule
+    \end{tabular}
+    \vspace{1mm}
+    % WS: maximizing the failure-tolerant workspace size; PM: proposed method.
+    \parbox{\columnwidth}{\footnotesize}
+\end{table}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/p070305_R_eq_1_reliability_maps_j1_shift_Q0.png}
+        \label{3a}
+    }
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/p070305_R_eq_1_reliability_maps_j1_shift_Q.png}
+        \label{3b}
+    }
+    
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/p070305_R_ge_08_reliability_maps_j1_shift_Q0.png}
+        \label{3c}
+    }
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/p070305_R_ge_08_reliability_maps_j1_shift_Q.png}
+        \label{3d}
+    }
+    \includegraphics[width=0.45cm]{figures/spectrum.png}
+
+\caption{The reliability maps of a planar 3R robot
+\textcolor{red}{with optimized artificial joint limits. (a) and (b) show the designs for $\tau=1$. (c) and (d) show the designs for $\tau=0.8$.
+For each threshold, the left figure shows the baseline design and the right figure shows the design obtained using the proposed method.}}
+
+    \label{fig:3rlocaloptimaldesign}
+\end{figure}
+
+As shown in \cref{3a}, maximizing only the size of the failure-tolerant workspace produces a %relatively large failure-tolerant workspace. However, because the connectivity of the failure-tolerant workspace is not considered, this workspace consists of two major components connected by an extremely narrow passage. Consequently, it can accommodate only a limited class of end-effector trajectories. Furthermore, since the optimization focuses exclusively on the failure-tolerant workspace, the reliability of the remaining workspace is relatively low.
+\textcolor{red}{failure-tolerant workspace of $3.57~\mathrm{m}^2$}. \textcolor{red}{At the same threshold ($\tau=1$), the proposed method yields a smaller failure-tolerant workspace of $2.67~\mathrm{m}^2$ (\cref{3b}), with a wider passage between its upper and lower portions. The narrow passage in the baseline design limits the width available to end-effector trajectories that span both portions while remaining entirely within the failure-tolerant workspace.}
+
+
+%In contrast, although the reliability map produced by the proposed method does not contain a failure-tolerant workspace with the maximum reliability of 1, it features a much larger, more uniform ring-shaped region with a reliability larger than 0.9, only slightly lower than the maximum possible value. This result demonstrates that a small reduction in the maximum reliability level can lead to a substantial increase in both the spatial extent and the connectivity of the high-reliability region, thereby enabling a much wider range of end-effector trajectories to be accommodated.
+
+\textcolor{red}{At $\tau=0.8$, the regions meeting the reliability threshold have nearly identical areas for the baseline and proposed designs, at $4.73~\mathrm{m}^2$ and $4.72~\mathrm{m}^2$, respectively (\cref{3c,3d}). In the baseline design, the upper and lower portions are connected by narrow passages around a large interior region below the threshold. The proposed design leaves a much smaller interior region below the threshold and provides a broader connection between the upper and lower portions. The placement experiments below evaluate how these differences affect individual tasks.}
+
+
+These \textcolor{red}{four} reliability maps are further evaluated using six representative end-effector \textcolor{red}{tasks} with different geometries: a sinusoidal curve, \textcolor{red}{a solid equilateral triangle, a solid disk, a solid square, a solid $1{:}2$ rectangle,} and a randomly generated curve, each optimally placed to maximize \textcolor{red}{its mean reliability}. To compare the performance of the optimally placed \textcolor{red}{tasks for the baseline and proposed designs at each threshold}, \cref{tab:path_performance} summarizes the corresponding evaluation results, including the \textcolor{red}{mean task reliability} $R$, the minimum and maximum pointwise reliabilities \textcolor{red}{over the task}, denoted by $r_{\min}$ and $r_{\max}$, respectively, and the percentages of \textcolor{red}{the task attaining these values}, denoted by $r_{\min}\%$ and $r_{\max}\%$. 
+
+
+\begin{comment}
+\begin{table}[!hbtp]
+\caption{Performance of the six end-effector paths using artificial joint limits optimized by different methods}
+\label{tab:path_performance}
+\centering
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{0.95}
+\footnotesize
+\begin{tabular}{c c c c c c c}
+\hline
+Path & Method & $R$ & $r_{\min}$ & $r_{\max}$ 
+& $r_{\min}\%$ & $r_{\max}\%$ \\
+\hline
+
+\multirow{2}{*}{Sin curve}
+& WS & 0.64 & 0   & 1    & 25.11 & 32.35 \\
+& PM & 0.91 & 0.9 & 0.95 & 86.86 & 13.14 \\
+
+
+\multirow{2}{*}{Triangle}
+& WS & 0.78 & 0 & 1    & 7.56  & 59.76 \\
+& PM & 0.80 & 0 & 0.95 & 13.81 & 57.62 \\
+
+
+\multirow{2}{*}{Line}
+& WS & 0.82 & 0   & 1    & 6.51  & 58.58 \\
+& PM & 0.92 & 0.9 & 0.95 & 50.29 & 49.71 \\
+
+
+\multirow{2}{*}{Circle}
+& WS & 0.51 & 0   & 1    & 47.76 & 31.47 \\
+& PM & 0.91 & 0.9 & 0.95 & 79.23 & 20.77 \\
+
+
+\multirow{2}{*}{Rectangle}
+& WS & 0.69 & 0 & 1   & 8.78 & 31.22 \\
+& PM & 0.85 & 0 & 0.9 & 7.62 & 45.69 \\
+
+
+\multirow{2}{*}{Random curve}
+& WS & 0.87 & 0   & 1    & 6.38  & 79.57 \\
+& PM & 0.94 & 0.9 & 0.95 & 27.39 & 72.61 \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize
+WS: maximizing the failure-tolerant
+workspace size; PM: proposed method.}
+\end{table}
+
+\end{comment}
+
+\begin{table}[!hbtp]
+    \caption{\textcolor{red}{Placement performance of six end-effector tasks for the optimized artificial joint limits}}
+    \label{tab:path_performance}
+    \centering
+    \setlength{\tabcolsep}{2.5pt}
+    \renewcommand{\arraystretch}{0.95}
+    \footnotesize
+    {\color{red}
+    \begin{tabular}{c l c c c c c c}
+        \toprule
+        $\tau$ & Task & Method & $R$ & $r_{\min}$ & $r_{\max}$
+        & $r_{\min}\%$ & $r_{\max}\%$ \\
+        \midrule
+        \multirow{12}{*}{1}
+        & \multirow{2}{*}{Sin curve}
+        & Base. & 0.88 & 0 & 1 & 2.18 & 72.86 \\
+        & & Prop. & 0.86 & 0 & 1 & 3.35 & 74.21 \\
+        & \multirow{2}{*}{Solid eq. triangle}
+        & Base. & 0.76 & 0 & 1 & 6.27 & 55.83 \\
+        & & Prop. & 0.80 & 0 & 1 & 10.69 & 74.71 \\
+        & \multirow{2}{*}{Solid disk}
+        & Base. & 0.51 & 0 & 1 & 28.93 & 31.34 \\
+        & & Prop. & 0.59 & 0 & 1 & 28.71 & 46.07 \\
+        & \multirow{2}{*}{Solid square}
+        & Base. & 0.62 & 0 & 1 & 22.39 & 41.97 \\
+        & & Prop. & 0.69 & 0 & 1 & 19.24 & 58.73 \\
+        & \multirow{2}{*}{Solid $1{:}2$ rectangle}
+        & Base. & 0.78 & 0 & 1 & 5.12 & 58.45 \\
+        & & Prop. & 0.80 & 0 & 1 & 9.02 & 67.10 \\
+        & \multirow{2}{*}{Random curve}
+        & Base. & 1 & 1 & 1 & 100 & 100 \\
+        & & Prop. & 1 & 1 & 1 & 100 & 100 \\
+        \midrule
+        \multirow{12}{*}{0.8}
+        & \multirow{2}{*}{Sin curve}
+        & Base. & 0.90 & 0.42 & 0.91 & 1.11 & 98.45 \\
+        & & Prop. & 0.91 & 0.91 & 0.91 & 100 & 100 \\
+        & \multirow{2}{*}{Solid eq. triangle}
+        & Base. & 0.81 & 0 & 0.91 & 0.43 & 80.09 \\
+        & & Prop. & 0.91 & 0.70 & 0.91 & 0.11 & 99.89 \\
+        & \multirow{2}{*}{Solid disk}
+        & Base. & 0.65 & 0 & 0.91 & 22.24 & 49.52 \\
+        & & Prop. & 0.90 & 0.70 & 0.91 & 5.13 & 94.87 \\
+        & \multirow{2}{*}{Solid square}
+        & Base. & 0.73 & 0 & 0.91 & 7.52 & 57.76 \\
+        & & Prop. & 0.91 & 0.21 & 0.91 & 0.01 & 98.92 \\
+        & \multirow{2}{*}{Solid $1{:}2$ rectangle}
+        & Base. & 0.85 & 0 & 0.91 & 1.42 & 87.52 \\
+        & & Prop. & 0.91 & 0.91 & 0.91 & 100 & 100 \\
+        & \multirow{2}{*}{Random curve}
+        & Base. & 0.91 & 0.91 & 0.91 & 100 & 100 \\
+        & & Prop. & 0.91 & 0.91 & 0.91 & 100 & 100 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{1mm}
+    \parbox{\columnwidth}{\footnotesize
+    \textcolor{red}{Base.\ and Prop.\ denote the baseline and proposed
+    designs, respectively.  }}
+\end{table}
+
+
+
+
+\textcolor{red}{At both thresholds, the proposed method yields higher mean task reliability than the baseline for all four solid tasks, with the largest gain observed for the solid disk. For the two curves, the differences between the designs are small.}
+
+
+
+
+\textcolor{red}{At $\tau=1$, the proposed design places a larger fraction of each solid task within the failure-tolerant workspace than the baseline design. At $\tau=0.8$, this difference is most pronounced for the solid disk. Although the two designs have nearly identical workspace areas meeting the threshold, the fraction of the disk meeting the threshold increases from 49.52\% to 94.87\%. This example illustrates how the shape of the high-reliability region affects task placement.}
+
+\subsubsection{Optimizing the Complete Set of Kinematic Parameters}
+
+
+To optimize the complete set of kinematic parameters, the three link lengths and the lower and upper artificial limits of all joints are treated as design variables. Because planar robots do not involve link offsets or link twists, $\mathbf d$ and $\boldsymbol{\alpha}$ are not included in this optimization. The artificial joint limits satisfy $-\pi\leq\underline{a}_i\leq\overline{a}_i\leq\pi$ for $i=1,2,3$. Additionally, to prevent an increase in workspace size from being achieved simply by increasing the overall dimensions of the robot, the total link length is fixed to $l_1+l_2+l_3=3~\mathrm{m}$. 
+\textcolor{red}{For both the baseline and proposed designs, each link length satisfies $l_i\geq 0.15~\mathrm{m}$.}
+
+
+
+The resulting optimal link lengths and artificial joint limits obtained by maximizing only the failure-tolerant workspace size and by using the proposed method \textcolor{red}{at $\tau=1$} are summarized in \cref{tab:3r_global_table}. Their corresponding reliability maps are shown in \cref{4a} and \cref{4b}, respectively. The design obtained by maximizing the failure-tolerant workspace size yields an annular failure-tolerant workspace
+% with both reliability and connectivity equal to one.
+\textcolor{red}{with an area of $9.42~\mathrm{m}^2$ and a connectivity of $0.94$.}
+% However, the reliability of the remaining workspace is zero.
+% In contrast, the design obtained using the proposed method also produces an annular region with a reliability of $0.95$, only marginally lower than one, while spanning nearly the entire robot workspace.
+% Consequently, the proposed method trades a small portion of the perfectly reliable ($r=1$) region for a substantially larger region whose reliability remains close to one.
+\textcolor{red}{The proposed design yields a slightly smaller failure-tolerant workspace of $9.23~\mathrm{m}^2$ with a higher connectivity of $0.98$. }
+
+
+
+\begin{table}[!htbp]
+    \caption{The optimal kinematic design of the planar 3R robot
+    \textcolor{red}{at $\tau=1$}}
+    \label{tab:3r_global_table}
+    \centering
+    \begin{tabular}{ccccccc}
+        \toprule
+        \multirow{2}{*}{Link} &
+        % \multicolumn{3}{c}{$\theta_i$ (WS)} &
+        % \multicolumn{3}{c}{$\theta_i$ (PM)} \\
+        \multicolumn{3}{c}{\textcolor{red}{Baseline}} &
+        \multicolumn{3}{c}{\textcolor{red}{Proposed}} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+        & $l_i$ \textcolor{red}{(m)} & $\underline{a}_i$ & $\overline{a}_i$
+        & $l_i$ \textcolor{red}{(m)} & $\underline{a}_i$ & $\overline{a}_i$ \\
+        \midrule
+        % 1 & 0.5  & -180$^{\circ}$  & 180$^{\circ}$    & 1.473 & -167.49$^{\circ}$ & 167.49$^{\circ}$ \\
+        % 2 & 1.25 & -53.13$^{\circ}$ & 126.87$^{\circ}$ & 0.001 & -129.46$^{\circ}$ & 141.67$^{\circ}$ \\
+        % 3 & 1.25 & 106.26$^{\circ}$ & 106.26$^{\circ}$ & 1.526 & -11.38$^{\circ}$  & 130.27$^{\circ}$ \\
+        1 & $0.5$  & $-180^\circ$ & $180^\circ$
+          & \textcolor{red}{$0.541$} & \textcolor{red}{$-179.72^\circ$} & \textcolor{red}{$179.72^\circ$} \\
+        2 & $1.25$ & $-53.13^\circ$ & $126.87^\circ$
+          & \textcolor{red}{$1.135$} & \textcolor{red}{$-59.10^\circ$} & \textcolor{red}{$105.86^\circ$} \\
+        3 & $1.25$ & $106.26^\circ$ & $106.26^\circ$
+          & \textcolor{red}{$1.323$} & \textcolor{red}{$111.26^\circ$} & \textcolor{red}{$112.63^\circ$} \\
+        \bottomrule
+    \end{tabular}
+    % \vspace{1mm}
+    % \parbox{\columnwidth}{\footnotesize
+    % WS: maximizing the failure-tolerant
+    % workspace size; PM: proposed method.}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/planar3r_global_R_eq_1_reliability_map_j1_shift_Q0.png}
+        \label{4a}
+    }
+    \subfigure[]{
+        \includegraphics[width=3.61cm]{figures/planar3r_global_R_eq_1_reliability_map_j1_shift_Q.png}
+        \label{4b}
+    }
+    \includegraphics[width=0.45cm]{figures/spectrum.png}
+  
+\caption{The reliability maps of the planar 3R robots
+% computed based on the kinematic parameters obtained by maximizing the failure-tolerant workspace size and by the proposed method are shown in (a) and (b), respectively.
+\textcolor{red}{with optimized link lengths and artificial joint limits at $\tau=1$. (a) shows the baseline design that maximizes the failure-tolerant workspace area. (b) shows the proposed design that maximizes the connectivity-weighted area.}}
+
+    \label{fig:3rglobaloptimaldesign}
+\end{figure}
+
+
+
+% The same six end-effector trajectories are optimally placed in the two
+% reliability maps, and their performance is summarized in
+% \cref{tab:kinematic_path_performance}. For the robot design obtained by
+% maximizing the failure-tolerant workspace size, the optimal path reliability
+% ranges from $0.46$ to $0.86$. Although most portions of the triangular,
+% linear, rectangular, and random paths can be placed within the
+% failure-tolerant workspace, substantial portions of the sinusoidal and
+% circular paths lie in regions with zero reliability, as shown in \cref{4a}.
+% In contrast, for the robot design obtained using the proposed method, all
+% six paths can be placed entirely within the region with a reliability of
+% $0.95$. An illustrative example of the optimally placed sinusoidal curve
+% is shown in \cref{4b}. Consequently, the reliability of each path, as well
+% as the reliability of every point along each path, is uniformly equal to
+% $0.95$. These results demonstrate that the large, well-connected
+% high-reliability region produced by the proposed method can accommodate a
+% much wider variety of end-effector trajectories than the failure-tolerant
+% workspace optimized solely for maximum size. Furthermore, the comparison
+% between \cref{fig:3rlocaloptimaldesign,fig:3rglobaloptimaldesign}
+% highlights the additional advantage of optimizing the complete set of
+% kinematic parameters, which produces larger and better-connected
+% high-reliability regions than optimizing only artificial joint limits.
+
+
+\subsection{Spatial 4R Robot Results}
+\label{sec:global_design_results}
+
+\begin{comment}
+\begin{table}[t]
+\caption{Performance of the six end-effector paths using kinematic parameters optimized by different methods}
+\label{tab:kinematic_path_performance}
+\centering
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.95}
+\footnotesize
+\begin{tabular}{c c c c c c c}
+\hline
+Path & Method & $R$ & $r_{\min}$ & $r_{\max}$
+& $r_{\min}\%$ & $r_{\max}\%$ \\
+\hline
+
+\multirow{2}{*}{Sin curve}
+& WS & 0.71 & 0    & 1    & 28.99 & 70.86 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Triangle}
+& WS & 0.83 & 0    & 1    & 16.24 & 82.59 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Line}
+& WS & 0.85 & 0    & 1    & 15.43 & 84.57 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Circle}
+& WS & 0.46 & 0    & 1    & 54.11 & 45.89 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Rectangle}
+& WS & 0.84 & 0    & 1    & 15.43 & 84.37 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Random curve}
+& WS & 0.86 & 0    & 1    & 13.47 & 86.23 \\
+& PM & 0.95 & 0.95 & 0.95 & 100   & 100   \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize
+WS: maximizing the failure-tolerant
+workspace size; PM: proposed method.}
+\end{table}
+
+\end{comment}
+
+
+
+This subsection presents the results of applying the developed method to optimize the complete set of kinematic parameters of a spatial 4R robot. To compute the reliability maps, the joint failure probabilities are set to $[0.1,0.3,0.5,0.7]$. When computing the connectivity of the reliability maps, a $3\times3\times3$ approximately ball-shaped structuring element is used for erosion and dilation operations, and the decay-rate parameter is set to $\lambda=0.5$.
+
+
+
+
+
+
+To optimize the complete set of kinematic parameters of a spatial 4R robot, the link lengths
+$\mathbf l$, link offsets $\mathbf d$, link twists
+$\boldsymbol{\alpha}$, and artificial joint limits
+$\boldsymbol{\mathcal C}_A$ are all treated as design variables.
+% These design variables should satisfy the following constraints:
+\textcolor{red}{The same constraints apply to the baseline and proposed designs:}
+$-\pi\leq\underline{a}_i\leq\overline{a}_i\leq\pi$,
+% $-\pi/2\leq\alpha_i\leq\pi/2$ for $i=1,2,3,4$,
+$-\pi/2\leq\alpha_i\leq\pi/2$,
+$0\leq l_i\leq1~\mathrm{m}$, and
+$-1~\mathrm{m}\leq d_i\leq1~\mathrm{m}$ \textcolor{red}{for $i=1,2,3,4$}.
+The optimal kinematic parameters of the spatial 4R robot
+% computed by maximizing the size of the failure-tolerant workspace and by using the proposed method
+\textcolor{red}{obtained with and without connectivity weighting at $\tau=1$ and $\tau=0.9$}
+are summarized in \cref{tab:optimal_kinematic_design}.
+Their corresponding reliability maps are presented in \cref{fig:4roptimaldesign} using orthogonal cross sections to reveal more interior structure.
+% The design obtained by maximizing the failure-tolerant workspace size yields an approximately shell-shaped failure-tolerant workspace with a reliability of one and connectivity close to one.
+% However, even after optimization, the failure-tolerant workspace remains relatively small, while the reliability of the remaining workspace regions is extremely low.
+% In contrast, the design obtained using the proposed method also produces an approximately shell-shaped region with a reliability of $0.89$, but with a substantially larger size.
+% Consequently, the proposed method trades a small portion of the perfectly reliable region ($r=1$) for a substantially larger region whose reliability remains relatively high.
+\textcolor{red}{At $\tau=1$, the failure-tolerant workspace volumes are $15.84~\mathrm{m}^3$ for the baseline design and $18.50~\mathrm{m}^3$ for the proposed design. At $\tau=0.9$, the regions meeting the reliability threshold occupy $21.00~\mathrm{m}^3$ and $22.52~\mathrm{m}^3$, respectively.}
+
+
+
+
+
+
+\begin{table}[t]
+\caption{Optimal kinematic designs of the spatial 4R robot obtained by different methods}
+\label{tab:optimal_kinematic_design}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.95}
+\footnotesize
+\begin{tabular}{c c c c c c c}
+\hline
+Link & Method & $\alpha_i$ & $l_i$ & $d_i$
+& $\underline{a}_i$ & $\overline{a}_i$ \\
+\hline
+
+\multirow{2}{*}{1}
+& WS & $85^\circ$    & 0.50  & $-0.29$  & $-146^\circ$    & $146^\circ$    \\
+& PM & $66.46^\circ$ & 0.047 & $-0.002$ & $-159.7^\circ$  & $179.7^\circ$  \\[1pt]
+
+\multirow{2}{*}{2}
+& WS & $-53^\circ$    & 0.48  & 0        & $-234^\circ$    & $10^\circ$     \\
+& PM & $-29.54^\circ$ & 0.850 & $-0.124$ & $-141.16^\circ$ & $122.38^\circ$ \\[1pt]
+
+\multirow{2}{*}{3}
+& WS & $-89^\circ$  & 0.76  & 0.05  & $-115^\circ$   & $132^\circ$    \\
+& PM & $2.16^\circ$ & 0.002 & 0.003 & $-104.81^\circ$ & $116.54^\circ$ \\[1pt]
+
+\multirow{2}{*}{4}
+& WS & $68^\circ$    & 0.95  & 1     & $-101^\circ$   & $118^\circ$   \\
+& PM & $30.74^\circ$ & 0.850 & 0.045 & $-92.49^\circ$ & $97.71^\circ$ \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize
+WS: maximizing the failure-tolerant
+workspace size; PM: proposed method.}
+\end{table}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{\includegraphics[width=3.67cm]{figures/spatial4R_ftwmax_3D.png}
+    \label{fig:spatial4rglobalftw}
+    }
+    \subfigure[]{\includegraphics[width=3.67cm]{figures/spatial4R_rcmax_3D.png}
+        \label{fig:spatial4rglobalrc}
+    }
+    \includegraphics[width=0.5cm]{figures/spectrum.png}
+    \caption{The reliability maps of the spatial 4R robots computed based on the kinematic parameters obtained by maximizing the failure-tolerant workspace size and by using the proposed method are shown in (a) and (b), respectively.}
+    \label{fig:4roptimaldesign}
+\end{figure}
+
+Three random end-effector trajectories are generated by superposing multiple sine and cosine components with different frequencies, amplitudes, and phase shifts.
+These trajectories are optimally placed within the two reliability maps, and their performance is shown in \cref{tab:random_path_performance}. It shows that approximately half of the points along the three trajectories can be placed within the optimized failure-tolerant workspace, where the reliability is equal to one. However, a small portion of each trajectory extends into regions with extremely low reliability. As a result, the path reliability of all three trajectories is 0.77. In contrast, although the robot design obtained using the proposed method does not possess a failure-tolerant workspace with reliability equal to one, it produces a large region with a reliability of 0.89, only slightly lower than one. Consequently, almost the entire trajectory can be placed within this high-reliability region. This substantially increases the minimum reliability of the points along two of the trajectories and improves the path reliability of all three trajectories from 0.77 to 0.89, corresponding to a 15.58\% improvement.
+
+\begin{table}[t]
+\caption{Performance of the three random end-effector paths using kinematic parameters optimized by different
+methods}
+\label{tab:random_path_performance}
+\centering
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{0.95}
+\footnotesize
+\begin{tabular}{c c c c c c c}
+\hline
+Path & Method & $R$ & $r_{\min}$ & $r_{\max}$
+& $r_{\min}\%$ & $r_{\max}\%$ \\
+\hline
+
+\multirow{2}{*}{Random curve 1}
+& WS & 0.77 & 0    & 1    & 2.94  & 58.00 \\
+& PM & 0.89 & 0.89 & 0.89 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Random curve 2}
+& WS & 0.77 & 0.21 & 1    & 18.00 & 54.19 \\
+& PM & 0.89 & 0.89 & 0.89 & 100   & 100   \\[1pt]
+
+\multirow{2}{*}{Random curve 3}
+& WS & 0.77 & 0    & 1    & 2.25  & 54.25 \\
+& PM & 0.89 & 0    & 0.89 & 0.38  & 99.62 \\
+\hline
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize
+WS: maximizing the failure-tolerant
+workspace size; PM: proposed method.}
+\end{table}
+
+\subsection{Physical Experiments}
+Physical experiments are conducted on a planar 3R robot with link lengths of $[0.4454 \mathrm{m}, 0.3143 \mathrm{m}, 0.2553 \mathrm{m}]$. Each joint is assigned an independent failure probability of \(1/3\). The optimal artificial joint limits of the planar 3R robot obtained by maximizing the size of the failure-tolerant workspace are $[(-16.37^\circ,16.37^\circ)$, $(-75.20^\circ,67.09^\circ)$, $(-111.66^\circ,111.64^\circ)]$. The optimal artificial joint limits obtained using the proposed method are $[(-177.37^\circ, 177.37^\circ)$, $(-17.91^\circ, 77.42^\circ)$, $(-30.14^\circ, 93.73^\circ)]$. The robot performs two tasks, plotting a circle with a radius of $0.5 \ \mathrm{m}$ and a square with a side length of $1.06 \ \mathrm{m}$. These tasks are placed at the optimal locations within the two computed reliability maps to maximize the task completion ratio.
+
+Failures are introduced to each of the three joints, with each joint locked at three different time instants: $1/4$, $2/4$, and $3/4$ of the total task execution time. This results in 18 joint-failure scenarios across the two tasks. After a joint is locked, the kinematic parameters of the resulting reduced robot are determined based on the corresponding locked joint angle. The reduced robot continues to track the desired path using the damped least-squares algorithm until it either successfully completes the task or reaches the boundary of its post-failure workspace, which is considered a failure.
+
+
+
+With the artificial joint limits optimized by the proposed method, the robot successfully completes the circle and square plotting tasks in 12 of the 18 joint-failure scenarios. In contrast, with the joint limits optimized by maximizing failure-tolerant workspace size, the robot successfully completes the tasks in only 4 of the 18 scenarios. These results demonstrate that the artificial joint limits optimized by the proposed method substantially improve the robot's ability to complete the desired tasks following joint failures. Two representative successful executions using the artificial joint limits optimized by the proposed method are shown in Fig.~\ref{fig:physical_screenshoots_succeed}. In the circular-task experiment, joint 3 is locked at an angle of $36.63^\circ$ after $1/4$ of the path has been completed, as shown in Fig.~\ref{fig:phy_circle_success_lock}. The reduced robot then successfully continues along the desired path and completes the task, as shown in Fig.~\ref{fig:phy_circle_success_complete}. In the square-task experiment, joint 2 is locked at an angle of $61.73^\circ$ after $1/4$ of the path has been completed, as shown in Fig.~\ref{fig:phy_square_success_lock}. The reduced robot again successfully continues along the desired path and completes the task, as shown in Fig.~\ref{fig:phy_square_success_complete}. Videos of these two successful executions and two representative failed executions using the artificial joint limits computed by maximizing the failure-tolerant workspace size are available on YouTube at \url{https://youtu.be/85axUolIjN0}.
+
+\begin{comment}
+In comparison, two representative failed executions using the artificial joint limits optimized by maximizing the failure-tolerant workspace size are shown in Fig.~\ref{fig:physical_screenshoots_failed}. In the circular-task experiment, joint 3 is locked at an angle of $-120.16^\circ$ after $1/4$ of the path has been completed, as shown in \cref{fig:phy_circle_fail_lock}. The resulting reduced robot subsequently reaches a singular configuration at the boundary of its post-failure workspace and is unable to proceed further. Consequently, the robot completes only $89.05\%$ of the desired path, as shown in Fig.~\ref{fig:phy_circle_fail_fail}. In the square-task experiment, joint 2 is locked at an angle of $103.07^\circ$ after $1/4$ of the path has been completed, as shown in \cref{fig:phy_square_fail_lock}. The resulting reduced robot likewise reaches a singular configuration at the boundary of its post-failure workspace, preventing any further motion. Consequently, the robot completes only $48.83\%$ of the desired path, as shown in Fig.~\ref{fig:phy_square_fail_fail}.
+\end{comment}
+
+
+% \begin{table}[!htbp]
+% \caption{Success and failure results for circular and square paths using robot designs obtained by different methods}
+% \centering
+% \begingroup
+% \begin{tabular}{c c c c c}
+% \hline
+% Path &
+% \multicolumn{2}{c}{Circle} &
+% \multicolumn{2}{c}{Square} \\
+% \hline
+% Method &
+% \makecell{WS} &
+% \makecell{PM} &
+% \makecell{WS} &
+% \makecell{PM} \\
+% \hline
+% Success & 2 & 6 & 2 & 6 \\
+% \hline
+% Failure & 7 & 3 & 7 & 3 \\
+% \hline
+% \end{tabular}
+% \endgroup
+% \label{tab:success_failure_comparison}
+% \vspace{1mm}
+% \parbox{\columnwidth}{\footnotesize
+% WS: maximizing the failure-tolerant
+% workspace size; PM: proposed method.}
+% \end{table}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \subfigure[]{
+        \includegraphics[height=2.5cm]{figures/f2.png}
+        \label{fig:phy_circle_success_lock}
+    }
+    \hfill
+    \subfigure[]{
+        \includegraphics[height=2.5cm]{figures/circle success complete.png}
+        \label{fig:phy_circle_success_complete}
+    }
+
+    \subfigure[]{
+        \includegraphics[height=2.6cm]{figures/square success lock.png}
+        \label{fig:phy_square_success_lock}
+    }
+    \hfill
+    \subfigure[]{
+        \includegraphics[height=2.6cm]{figures/square success complete.png}
+        \label{fig:phy_square_success_complete}
+    }
+    
+    \caption{Two representative successful executions using the artificial joint limits optimized by the proposed method are shown. For the circular task, joint 3 is locked at $36.63^\circ$, as shown in (a), and the robot successfully completes the entire task despite the joint failure, as shown in (b). Similarly, for the square task, joint 2 is locked at $61.73^\circ$, as shown in (c), and the robot successfully completes the entire task, as shown in (d).}
+    \label{fig:physical_screenshoots_succeed}
+\end{figure}
+
+
+
+
+\section{Conclusions}
+\label{6}
+
+This paper studies the optimal kinematic design of failure-tolerant robots by optimizing the reliability, connectivity, and size of their reliability maps to improve post-failure completion of various end-effector paths. The proposed method was evaluated on planar 3R and spatial 4R robots and compared with the conventional approach of maximizing the failure-tolerant workspace size. For the planar 3R robot, optimizing the artificial joint limits and complete set of kinematic parameters using the proposed method increased the average reliability of six trajectories by $27.77\%$ and $31.68\%$, respectively. For the spatial 4R robot, the proposed design increased the reliability of three randomly generated trajectories from $0.77$ to $0.89$, an improvement of $15.58\%$. Finally, physical experiments with circular and square plotting tasks under locked-joint failures further validated the effectiveness of the proposed method.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\addtolength{\textheight}{-12cm}   % This command serves to balance the column lengths
+                                  % on the last page of the document manually. It shortens
+                                  % the textheight of the last page by a suitable amount.
+                                  % This command does not take effect until the next page
+                                  % so it should come on the page before the last. Make
+                                  % sure that you do not shorten the textheight too much.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+
+
+
+
+
+\end{document}

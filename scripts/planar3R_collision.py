@@ -78,6 +78,15 @@ def segment_intersects_obstacle(a, b, obstacle, link_radius=0.0):
         radius = float(obstacle["radius"]) + link_radius
         return segment_intersects_circle(a, b, center, radius)
 
+    if obstacle_type == "rectangle":
+        center = np.asarray(obstacle["center"], dtype=float)
+        c, s = np.cos(obstacle["angle"]), np.sin(obstacle["angle"])
+        inverse_rotation = np.array([[c, s], [-s, c]])
+        half = np.asarray(obstacle["size"], dtype=float) / 2 + link_radius
+        return segment_intersects_aabb(
+            inverse_rotation @ (a - center), inverse_rotation @ (b - center), -half, half
+        )
+
     if obstacle_type in ("box", "aabb"):
         lower = np.asarray(obstacle["lower"], dtype=float) - link_radius
         upper = np.asarray(obstacle["upper"], dtype=float) + link_radius

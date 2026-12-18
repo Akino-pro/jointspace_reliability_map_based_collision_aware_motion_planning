@@ -285,7 +285,7 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
                    stage2_max_rounding_trials=STAGE2_MAX_ROUNDING_TRIALS,
                    geometry_only=False, ssm_arc_spacing=SSM_ARC_SPACING, periodic=False,
                    compare_union_hulls=False, compare_nonlinear_goal=False, nonlinear_solver="snopt",
-                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False):
+                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False):
     started = time.perf_counter()
     supplied = np.asarray(start, dtype=float)
     goal = np.asarray(goal, dtype=float)
@@ -353,8 +353,7 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
             return finish("mixed_integer_solver_unavailable", str(exc))
     original, metadata = load_iris_checkpoint(checkpoint_path)
     model = metadata.get("model", {})
-    expected_obstacles = [{"type": o.get("type", "circle"), "center": list(o["center"]),
-                           "radius": o["radius"]} for o in obstacles]
+    expected_obstacles = json.loads(json.dumps([dict(type="circle", **{k: v for k, v in o.items() if k != "type"}) if "type" not in o else o for o in obstacles]))
     if model.get("link_lengths") != list(L) or model.get("obstacles") != expected_obstacles:
         raise ValueError("IRIS checkpoint geometry does not match the planning scene")
     link_radius = float(model["link_radius"])
@@ -390,7 +389,9 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
     mapping = {old: new for new, old in enumerate(keep)}
     edges = remap_edges(edges, mapping)
     regions = [regions[i] for i in keep]
-    weights = [reliability_cost_weight(r.reliability, reliability_epsilon) for r in regions]
+    weights = ([1.0] * len(regions) if length_only else
+               [reliability_cost_weight(r.reliability, reliability_epsilon) for r in regions])
+    report["objective"] = "length_only" if length_only else "reliability_weighted"
     branches = compute_ssms_for_target(*goal, seed=seed + 1)
     if not branches:
         return finish("ssm_sampling_failed", "No traced SSM found; this does not prove unreachability.")
