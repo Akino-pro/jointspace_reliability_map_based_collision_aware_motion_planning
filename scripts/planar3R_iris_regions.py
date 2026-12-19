@@ -135,10 +135,25 @@ def polytope_adjacency(regions, periodic=False, broad_phase=True, statistics=Non
             candidates += len(shifts)
             for shift in shifts:
                 tested += 1
-                result = linprog(np.zeros(dimension),
-                    A_ub=np.vstack((first.A, second.A)),
-                    b_ub=np.concatenate((first.b, second.b+second.A@shift)),
-                    bounds=[(None, None)]*dimension, method="highs")
+                A = np.vstack((first.A, second.A))
+                b = np.concatenate((first.b, second.b+second.A@shift))
+                result = linprog(np.zeros(dimension), A_ub=A, b_ub=b,
+                                 bounds=[(None, None)]*dimension, method="highs")
+                if not result.success and "Unknown" in result.message:
+                    # Thin cells can leave HiGHS undecided. Retry the same
+                    # feasibility constraints; never treat unknown as disjoint.
+                    result = linprog(np.r_[np.zeros(dimension), 1.],
+                                     A_ub=np.column_stack((A, -np.ones(len(b)))), b_ub=b,
+                                     bounds=[(None, None)]*dimension+[(0., None)], method="highs-ds",
+                                     options={"presolve": False, "primal_feasibility_tolerance": 1e-9,
+                                              "dual_feasibility_tolerance": 1e-9})
+                    if not result.success:
+                        raise RuntimeError(f"Adjacency slack LP failed: {result.message}")
+                    print(f"Adjacency retry {i},{j}: minimum violation {result.fun:.3g}", flush=True)
+                    if result.fun > tolerance:
+                        continue
+                    if np.max(A @ result.x[:-1]-b) > tolerance:
+                        raise RuntimeError("Adjacency witness violates a halfspace")
                 if result.success:
                     edges.extend((RegionEdge(i, j, shift), RegionEdge(j, i, -shift))
                                  if periodic else ((i, j), (j, i)))

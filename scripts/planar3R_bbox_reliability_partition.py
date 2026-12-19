@@ -6,6 +6,7 @@ import numpy as np
 from matplotlib.patches import Rectangle
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 
+from scripts.ssm_geometry import branch_bounding_box, chart_pieces, in_projection
 from scripts.helper_functions import normalize_and_map_colors, reliability_computation
 from scripts.planar3R_two_point_ssm_views import compute_ssms_for_target
 
@@ -39,20 +40,12 @@ def build_color_lookup(reliability_lookup):
     return color_lookup, sm
 
 
-def branch_bounding_box(ssm):
-    return np.column_stack((np.min(ssm, axis=0), np.max(ssm, axis=0)))
-
-
 def axis_segments_from_bounds(bounds):
     segments = []
-    for theta_min, theta_max in bounds:
-        segments.append(
-            [
-                (-np.pi, theta_min, False),
-                (theta_min, theta_max, True),
-                (theta_max, np.pi, False),
-            ]
-        )
+    for projection in bounds:
+        cuts = sorted({-np.pi, *projection, np.pi})
+        segments.append([(lo, hi, in_projection((lo + hi) / 2, projection))
+                         for lo, hi in zip(cuts, cuts[1:])])
     return segments
 
 
@@ -236,7 +229,8 @@ def plot_branch_partition(ax, ssm, bounds, regions, branch_label, color_lookup):
             )
         )
 
-    ax.plot(ssm[:, 0], ssm[:, 1], ssm[:, 2], color="black", linewidth=2.0)
+    for piece in chart_pieces(ssm):
+        ax.plot(*piece.T, color="black", linewidth=2.0)
     ax.scatter(
         [bounds[0, 0], bounds[0, 1]],
         [bounds[1, 0], bounds[1, 1]],
@@ -282,12 +276,8 @@ def plot_projected_partition(ax, ssm, regions, axis_pair, axis_labels, color_loo
             )
         )
 
-    ax.plot(
-        ssm[:, axis_pair[0]],
-        ssm[:, axis_pair[1]],
-        color="black",
-        linewidth=1.8,
-    )
+    for piece in chart_pieces(ssm):
+        ax.plot(*piece[:, axis_pair].T, color="black", linewidth=1.8)
     ax.set_xlabel(axis_labels[0])
     ax.set_ylabel(axis_labels[1])
     ax.set_xlim(-np.pi, np.pi)

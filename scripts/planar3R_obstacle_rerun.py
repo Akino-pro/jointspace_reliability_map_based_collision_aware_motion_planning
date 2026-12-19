@@ -1,6 +1,7 @@
 """Re-run frozen planar 3R scenes at the common MOSEK gap tolerance."""
 import argparse
 import json
+import os
 import time
 from itertools import product
 from pathlib import Path
@@ -28,6 +29,8 @@ def solve_with_shared_tolerance(self, *args, **kwargs):
         raise RuntimeError("The formal rerun requires MOSEK")
     options = self.options.solver_options or SolverOptions()
     options.SetOption(solver.id(), "MSK_DPAR_INTPNT_CO_TOL_REL_GAP", GAP)
+    if os.environ.get("PLANAR3R_MOSEK_THREADS"):
+        options.SetOption(solver.id(), "MSK_IPAR_NUM_THREADS", int(os.environ["PLANAR3R_MOSEK_THREADS"]))
     self.options.solver = solver
     self.options.solver_options = options
     return ORIGINAL_SOLVE(self, *args, **kwargs)

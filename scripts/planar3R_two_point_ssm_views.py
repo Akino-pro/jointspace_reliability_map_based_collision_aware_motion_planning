@@ -2,14 +2,13 @@ import argparse
 
 import matplotlib.pyplot as plt
 import numpy as np
-from scipy.linalg import null_space
+from scripts.ssm_geometry import chart_pieces, is_duplicate_ssm_start as duplicate_start, wrap_to_pi
 
 from scripts.helper_functions import forward_kinematics_3R, Jacobian_3R
 
 
 L = [1, 1, 1]
 STEP_SIZE = 0.01
-TERMINATE_THRESHOLD = 9.0 / 5.0 * STEP_SIZE
 MAX_SSM = 2
 MAX_RANDOM_TRIALS = 80
 MAX_TRACE_STEPS = 20000
@@ -18,25 +17,21 @@ POINT_1 = (0.5, 0.5)
 POINT_2 = (1.5, 1.5)
 
 
-def wrap_to_pi(theta):
-    return (theta + np.pi) % (2.0 * np.pi) - np.pi
-
-
 def angular_distance(theta_a, theta_b):
     theta_a = np.asarray(theta_a).reshape(3)
     theta_b = np.asarray(theta_b).reshape(3)
     return np.linalg.norm(wrap_to_pi(theta_a - theta_b))
 
 
-def refine_ik_configuration(q, x, y, tolerance=1e-8, max_steps=50):
+def refine_ik_configuration(q, x, y, tolerance=1e-8, max_steps=50, lengths=L):
     """Remove task-space drift from a sampled SSM configuration."""
     q = np.asarray(q, dtype=float).reshape(3, 1).copy()
     target = np.asarray([x, y], dtype=float).reshape(2, 1)
     for _ in range(max_steps):
-        error = target - forward_kinematics_3R(q, L)
+        error = target - forward_kinematics_3R(q, lengths)
         if np.linalg.norm(error) <= tolerance:
             return wrap_to_pi(q).reshape(3)
-        correction = np.linalg.pinv(Jacobian_3R(q, L)) @ error
+        correction = np.linalg.pinv(Jacobian_3R(q, lengths)) @ error
         norm = np.linalg.norm(correction)
         if norm > 0.1:
             correction *= 0.1 / norm
@@ -44,89 +39,94 @@ def refine_ik_configuration(q, x, y, tolerance=1e-8, max_steps=50):
     return None
 
 
+def sample_ik(target, rng, lengths=L):
+    """Select a feasible wrist radius, then solve both triangles analytically."""
+    x, y = np.asarray(target).reshape(2)
+    radius = np.hypot(x, y)
+    a, b, c = lengths
+    low = max(abs(a - b), abs(radius - c))
+    high = min(a + b, radius + c)
+    if low > high + 1e-12:
+        return None
+    wrist = rng.uniform(low, max(low, high))
+    if radius == 0:
+        heading = rng.uniform(-np.pi, np.pi)
+    else:
+        cosine = (radius**2 + c**2 - wrist**2) / (2 * radius * c)
+        heading = np.arctan2(y, x) + rng.choice([-1, 1]) * np.arccos(np.clip(cosine, -1, 1))
+    wx, wy = x - c * np.cos(heading), y - c * np.sin(heading)
+    cosine = (wrist**2 - a**2 - b**2) / (2 * a * b)
+    elbow = rng.choice([-1, 1]) * np.arccos(np.clip(cosine, -1, 1))
+    shoulder = np.arctan2(wy, wx) - np.arctan2(b * np.sin(elbow), a + b * np.cos(elbow))
+    q = np.array([shoulder, elbow, heading - shoulder - elbow])
+    return wrap_to_pi(q).reshape(3, 1)
+
+
 def solve_ik_dls(x_target, rng):
-    q = rng.uniform(low=-np.pi, high=np.pi, size=(3, 1))
-    error_threshold = 1e-6
-    damping = 0.5
-
-    for _ in range(10000):
-        x_current = forward_kinematics_3R(q, L)
-        delta_x = x_target - x_current
-        error = np.linalg.norm(delta_x)
-        if error <= error_threshold:
-            return q
-
-        j = Jacobian_3R(q, L)
-        correction = j.T @ np.linalg.inv(j @ j.T + damping**2 * np.eye(2)) @ delta_x
-        if np.linalg.norm(correction) <= 1e-9:
-            return None
-
-        q = wrap_to_pi(q + 0.1 * correction)
-
-        next_x = forward_kinematics_3R(q, L)
-        if np.linalg.norm(next_x - x_current) < 1e-8:
-            return None
-
-    return None
-
-
-def stepwise_ssm(theta, n_j, x_target, previous_n_j):
-    current_n = np.array(n_j).reshape(-1)
-    previous_n = np.array(previous_n_j).reshape(-1)
-    cos_theta = np.dot(current_n, previous_n) / (
-        np.linalg.norm(current_n) * np.linalg.norm(previous_n)
-    )
-    angle_rad = np.arccos(np.clip(cos_theta, -1.0, 1.0))
-    if np.abs(angle_rad) > np.pi / 2.0:
-        n_j = -n_j
-
-    x = forward_kinematics_3R(theta, L)
-    delta_x_step = x_target - x
-    j_step = Jacobian_3R(theta, L)
-    corrected_delta_theta = np.linalg.pinv(j_step) @ delta_x_step
-
-    dq = n_j + corrected_delta_theta
-    dq /= np.linalg.norm(dq)
-    theta_next = wrap_to_pi(theta + STEP_SIZE * dq)
-
-    new_n_j = null_space(Jacobian_3R(theta_next, L))
-    return theta_next, new_n_j, n_j
+    """Compatibility entry point for the original planar IK sampler."""
+    return sample_ik(x_target, rng)
 
 
 def is_duplicate_ssm_start(theta, existing_ssms):
-    for ssm in existing_ssms:
-        if np.any([angular_distance(theta, old_theta) <= TERMINATE_THRESHOLD for old_theta in ssm]):
-            return True
-    return False
+    return duplicate_start(np.asarray(theta).reshape(3), existing_ssms, tolerance=0.0005)
 
 
-def trace_ssm(theta_start, x_target):
-    theta = theta_start.copy()
-    theta_prime = theta_start.copy()
-    n_j = null_space(Jacobian_3R(theta, L))
-    if n_j.shape[1] == 0:
+def trace_ssm(theta_start, x_target, lengths=L):
+    """Trace a regular closed branch, projecting every predictor back to the goal."""
+    x, y = np.asarray(x_target).reshape(2)
+    q = refine_ik_configuration(theta_start, x, y, tolerance=1e-10, lengths=lengths)
+    if q is None:
         return None
-
-    old_n_j = n_j.copy()
-    ssm_theta_list = [theta.copy()]
-    closest_return = np.inf
-
-    for step_index in range(MAX_TRACE_STEPS):
-        theta, new_n_j, old_n_j = stepwise_ssm(theta, n_j, x_target, old_n_j)
-        n_j = new_n_j
-        ssm_theta_list.append(theta.copy())
-
-        return_distance = angular_distance(theta, theta_prime)
-        closest_return = min(closest_return, return_distance)
-        if return_distance <= TERMINATE_THRESHOLD and step_index > 4:
-            return np.array(ssm_theta_list).reshape((-1, 3))
-
-        if step_index == 15000 and closest_return > TERMINATE_THRESHOLD:
-            theta_prime = theta.copy()
-            ssm_theta_list = [theta.copy()]
-            closest_return = np.inf
-
+    points = [q]
+    previous = None
+    for _ in range(MAX_TRACE_STEPS):
+        _, singular, directions = np.linalg.svd(Jacobian_3R(q[:, None], lengths))
+        if singular[-1] < 1e-8:
+            return None
+        tangent = directions[-1]
+        if previous is None:
+            initial_tangent = tangent
+        elif tangent @ previous < 0:
+            tangent = -tangent
+        step = min(STEP_SIZE, 0.3 * singular[-1] / max(lengths))
+        corrected = refine_ik_configuration(q + step * tangent, x, y,
+                                            tolerance=1e-10, lengths=lengths)
+        if corrected is None or angular_distance(corrected, q) > 1.5 * step:
+            return None
+        points.append(corrected)
+        if (len(points) > 5 and angular_distance(corrected, points[0]) < 0.8 * step
+                and tangent @ initial_tangent > 0.5):
+            points.append(points[0])
+            return np.asarray(points)
+        q, previous = corrected, tangent
     return None
+
+
+def sample_branches(target, lengths, rng, attempts, max_branches):
+    radius = np.linalg.norm(target)
+    angle = np.arctan2(*target.ravel()[::-1])
+    if abs(radius - sum(lengths)) <= 1e-12:
+        return [np.array([[angle, 0., 0.]])]
+    if lengths[0] == lengths[1] == lengths[2] and abs(radius - lengths[0]) <= 1e-12:
+        # At the singular radius any pair of links can cancel. Each family
+        # passes through rank-deficient intersections with the other two.
+        t = np.linspace(-np.pi, np.pi, int(np.ceil(2 * np.pi * np.sqrt(2) / STEP_SIZE)) + 1)
+        fixed = np.full_like(t, angle)
+        folded = np.full_like(t, np.pi)
+        return [wrap_to_pi(np.column_stack(columns)) for columns in
+                [(fixed, t, folded), (t, folded, angle - t - np.pi), (t, angle - t, np.pi - angle + t)]]
+
+    branches = []
+    for _ in range(attempts):
+        initial = sample_ik(target, rng, lengths)
+        if initial is None or is_duplicate_ssm_start(initial, branches):
+            continue
+        branch = trace_ssm(initial, target, lengths)
+        if branch is not None:
+            branches.append(branch)
+            if len(branches) >= max_branches:
+                break
+    return branches
 
 
 def compute_ssms_for_target(x, y, seed=0):
@@ -134,30 +134,13 @@ def compute_ssms_for_target(x, y, seed=0):
     if np.linalg.norm(target) > np.sum(L) + 1e-9:
         raise ValueError(f"Target ({x}, {y}) is outside the maximum reach {np.sum(L)}.")
 
-    rng = np.random.default_rng(seed)
-    ssms = []
-
-    for _ in range(MAX_RANDOM_TRIALS):
-        if len(ssms) >= MAX_SSM:
-            break
-
-        ik_solution = solve_ik_dls(target, rng)
-        if ik_solution is None or is_duplicate_ssm_start(ik_solution, ssms):
-            continue
-
-        ssm = trace_ssm(ik_solution, target)
-        if ssm is None:
-            continue
-
-        if not is_duplicate_ssm_start(ssm[0].reshape((3, 1)), ssms):
-            ssms.append(ssm)
-
-    return ssms
+    return sample_branches(target, L, np.random.default_rng(seed), MAX_RANDOM_TRIALS, MAX_SSM)
 
 
 def plot_target_ssms(ax, ssms, target_label):
     for ssm in ssms:
-        ax.plot(ssm[:, 0], ssm[:, 1], ssm[:, 2], color="black", linewidth=1.5)
+        for piece in chart_pieces(ssm):
+            ax.plot(*piece.T, color="black", linewidth=1.5)
 
     ax.set_title(target_label)
     ax.set_xlabel("theta 1 [rad]")

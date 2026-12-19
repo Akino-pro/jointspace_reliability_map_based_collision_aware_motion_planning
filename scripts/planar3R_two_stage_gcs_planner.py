@@ -285,7 +285,8 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
                    stage2_max_rounding_trials=STAGE2_MAX_ROUNDING_TRIALS,
                    geometry_only=False, ssm_arc_spacing=SSM_ARC_SPACING, periodic=False,
                    compare_union_hulls=False, compare_nonlinear_goal=False, nonlinear_solver="snopt",
-                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False, joint_reliabilities=None, geometry_cache=None):
+                   stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False,
+                   joint_reliabilities=None, geometry_cache=None, connectivity_map=False, require_goal_sample=False):
     started = time.perf_counter()
     supplied = np.asarray(start, dtype=float)
     goal = np.asarray(goal, dtype=float)
@@ -364,7 +365,7 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
     from scripts.planar3R_two_point_ssm_views import compute_ssms_for_target, refine_ik_configuration
 
     setup_started = time.perf_counter()
-    cache_key = (str(checkpoint_path), tuple(start), tuple(goal), reliability_source,
+    cache_key = (str(checkpoint_path), tuple(start), tuple(goal), reliability_source, connectivity_map, require_goal_sample,
                  reliability_branch, seed, min_reliability, periodic, geometric_epsilon,
                  samples_per_branch, ssm_arc_spacing,
                  tuple(joint_reliabilities) if joint_reliabilities is not None else None)
@@ -386,7 +387,16 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
         report["reliability_partition_count"] = len(partition["regions"] or [])
         report["unmerged_reliability_partition_count"] = partition.get(
             "unmerged_partition_count", report["reliability_partition_count"])
-        regions = split_iris_regions(original, partition["regions"], min_reliability)
+        if connectivity_map:
+            if periodic or reliability_source != "goal" or joint_reliabilities is None:
+                raise ValueError("Use nonperiodic goal chart with explicit joint reliabilities")
+            from scripts.planar3R_ssm_interval_audit import connected_regions
+            regions = [r for r in connected_regions(original, partition["ssms"], model, joint_reliabilities)
+                       if r.reliability >= min_reliability]
+            report["reliability_rule"] = "clipped_ssm_locked_slice_intervals"
+            report["connected_cell_count"] = len(regions)
+        else:
+            regions = split_iris_regions(original, partition["regions"], min_reliability)
         graph = nx.Graph()
         graph.add_nodes_from(range(len(regions)))
         adjacency_statistics = {}
@@ -423,6 +433,14 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
             refine_sample=(lambda q: refine_ik_configuration(q, *goal)) if samples_per_branch is None else None,
             sampling_report=report)
         targets = intersect_envelopes(envelopes, regions)
+        if require_goal_sample:
+            report["unfiltered_target_count"] = len(targets)
+            targets = [t for t in targets if any(
+                regions[t["region"]].contains(q)
+                and np.linalg.norm(link_points(q)[-1]-goal) <= 1e-7
+                and is_collision_free(q, obstacles, link_radius=link_radius)
+                for q in envelopes[t["envelope"]].samples)]
+            report["require_goal_sample"] = True
         if geometry_cache is not None:
             fields = {key: value for key, value in report.items() if key not in previous_fields}
             geometry_cache[cache_key] = (regions, edges, envelopes, targets, fields)

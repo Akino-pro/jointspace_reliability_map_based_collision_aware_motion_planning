@@ -6,6 +6,8 @@ import operator
 from pathlib import Path
 
 import numpy as np
+
+from scripts.ssm_geometry import SSM_DUPLICATE_TOLERANCE, is_duplicate_ssm_start
 from scipy.optimize import least_squares
 
 REFERENCE_FILE = Path(__file__).with_name('spatial_4r_reliability_maps_proposed_method.py')
@@ -64,7 +66,7 @@ GOAL_REFERENCE_CONFIGURATION = np.array([0.8, -0.4, 0.2, 0.4])
 MAX_SSM_BRANCHES = 4
 MAX_SSM_IK_ATTEMPTS = 80
 SSM_TRACE_STEP = 0.025
-SSM_DUPLICATE_TOLERANCE = 0.005
+
 LEGACY_OBSTACLES = [{"type": "sphere", "center": [0.5, 0.0, 0.3], "radius": 0.10}]
 
 
@@ -173,28 +175,6 @@ def trace_ssm(initial, goal, step=SSM_TRACE_STEP, max_steps=8000):
             return np.asarray(points)
         q, previous = corrected, tangent
     return None
-
-
-def is_duplicate_ssm_start(q, branches, tolerance=SSM_DUPLICATE_TOLERANCE):
-    """Compare with periodic trace segments, not a wide ball around vertices.
-
-    The tolerance is numerical, not a proof that two nearby traces are connected.
-    Segment projection avoids inflating the tolerance to cover sample spacing.
-    """
-    for branch in branches:
-        branch = np.asarray(branch)
-        if len(branch) == 1:
-            if np.linalg.norm(wrap(np.asarray(q)-branch[0])) <= tolerance:
-                return True
-            continue
-        edges = wrap(np.diff(branch, axis=0))
-        delta = wrap(np.asarray(q)-branch[:-1])
-        squared = np.einsum("ij,ij->i", edges, edges)
-        fractions = np.clip(np.einsum("ij,ij->i", delta, edges)/np.maximum(squared, 1e-24), 0, 1)
-        distances = np.linalg.norm(wrap(delta-fractions[:, None]*edges), axis=1)
-        if np.min(distances) <= tolerance:
-            return True
-    return False
 
 
 def compute_ssms(goal, seed=1, reference=None, attempts=MAX_SSM_IK_ATTEMPTS,

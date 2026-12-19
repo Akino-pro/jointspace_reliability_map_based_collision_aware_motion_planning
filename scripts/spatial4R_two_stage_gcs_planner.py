@@ -10,6 +10,7 @@ import numpy as np
 
 from scripts import spatial4R_model as model
 from scripts.spatial4R_iris import generate_regions, scene_metadata
+from scripts.ssm_geometry import branch_bounding_box
 from scripts.planar3R_bbox_reliability_partition import partition_multiple_branches, merge_equal_reliability_boxes, RELIABILITY_RULE
 from scripts.planar3R_iris_regions import load_iris_checkpoint, split_iris_regions, polytope_adjacency
 from scripts.planar3R_ssm_envelopes import SSM_ARC_SPACING, build_envelopes, intersect_envelopes, project_to_local_ssm, sample_hull
@@ -29,7 +30,7 @@ def reliability_regions_for_branches(branches):
     """Same common refinement/recovery-set union as planar 3R, in four dimensions."""
     if not 1 <= len(branches) <= model.MAX_SSM_BRANCHES:
         raise ValueError("Expected one to four spatial 4R SSM branches")
-    bounds = [np.column_stack((b.min(axis=0), b.max(axis=0))) for b in branches]
+    bounds = [branch_bounding_box(b) for b in branches]
     boxes = partition_multiple_branches(bounds, model.reliability_lookup())
     return boxes, merge_equal_reliability_boxes(boxes)
 
@@ -136,7 +137,7 @@ def plan_before_failure(start=model.START_CONFIGURATION, goal=None,
         regions, edges, start, weights, dict(type="position_3D", goal=goal.tolist())),
         hull_targets_sha256=hull_targets_fingerprint(targets))
     report["ssm_branch_summaries"] = [dict(
-        branch=i, bounding_box=np.column_stack((b.min(axis=0), b.max(axis=0))).tolist(),
+        branch=i, bounding_box=branch_bounding_box(b).tolist(),
         arc_length=report["ssm_branch_arc_lengths"][i],
         sample_count=report["ssm_branch_sample_counts"][i],
         envelope_count=sum(e.branch == i for e in envelopes),

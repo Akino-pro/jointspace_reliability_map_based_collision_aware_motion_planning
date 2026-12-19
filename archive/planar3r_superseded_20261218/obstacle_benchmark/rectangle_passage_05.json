@@ -1,0 +1,2913 @@
+{
+  "scene": "rectangle_passage_05",
+  "seed": 35004,
+  "shape": "rectangle",
+  "layout": "passage",
+  "start": [
+    -2.972349782093813,
+    -2.26926174311021,
+    -1.2375903668686903
+  ],
+  "goal": [
+    1.5,
+    1.5
+  ],
+  "obstacles": [
+    {
+      "type": "rectangle",
+      "center": [
+        0.8264564922772311,
+        1.1104049863847132
+      ],
+      "size": [
+        0.3179174314317963,
+        0.24638600935964214
+      ],
+      "angle": 1.3647879331969763
+    },
+    {
+      "type": "rectangle",
+      "center": [
+        1.0460373555043208,
+        0.8209352450432591
+      ],
+      "size": [
+        0.2759257608806025,
+        0.21384246468246695
+      ],
+      "angle": 0.07261155098586292
+    }
+  ],
+  "methods": {
+    "reliability": {
+      "success": true,
+      "planner": "planar3R_union_hull_two_stage_gcs",
+      "gcs_solve_calls": 2,
+      "start_configuration": [
+        -2.972349782093813,
+        -2.26926174311021,
+        -1.2375903668686903
+      ],
+      "goal_point": [
+        1.5,
+        1.5
+      ],
+      "geometric_epsilon": 0.025,
+      "samples_per_branch": null,
+      "reliability_epsilon": 0.01,
+      "reliability_source": "goal",
+      "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+      "angle_winding_offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "continuous_coverage_certified": false,
+      "global_optimality_certified": false,
+      "solve_mode": "relaxation_rounding",
+      "solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage2_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_budget_mode": "per_target",
+      "stage1_comparison_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "reliability_branch": "branch 1",
+      "reliability_branch_count": 1,
+      "reliability_rule": "union_of_branch_recovery_sets",
+      "reliability_partition_count": 27,
+      "unmerged_reliability_partition_count": 27,
+      "periodic_connections": false,
+      "adjacency_statistics": {
+        "input_region_count": 51,
+        "region_pairs": 1275,
+        "bounding_lp_count": 0,
+        "candidate_intersections": 706,
+        "intersection_lp_count": 706,
+        "directed_edges": 584,
+        "periodic": false,
+        "periodic_directed_edges": 0
+      },
+      "objective": "reliability_weighted",
+      "sampling_mode": "fixed_arc_spacing",
+      "ssm_arc_spacing": 0.044,
+      "ssm_branch_arc_lengths": [
+        13.16519459958816
+      ],
+      "ssm_total_arc_length": 13.16519459958816,
+      "ssm_branch_sample_counts": [
+        301
+      ],
+      "sample_refinement_failures": 0,
+      "graph_task_sha256": "9a684d217e60db38f05884e70db2d992127d850196e53384def00176a17eebec",
+      "hull_targets_sha256": "88dea4b1b8c4191555929ded3494246a356bec659eef8351c6b9bb82338560f2",
+      "envelope_count": 40,
+      "target_set_count": 10,
+      "actual_sample_count": 301,
+      "region_count": 26,
+      "edge_count": 344,
+      "geometry_seconds": 2.7238853740000195,
+      "envelope_polyline_bounds": [
+        0.009430303406956957,
+        0.008421640415495913,
+        0.02481789803989392,
+        0.007125954373486252,
+        0.007091067963262459,
+        0.022819072690022865,
+        0.02411534166480233,
+        0.014755925608019044,
+        0.011291222787634123,
+        0.009307399789513997,
+        0.010890768410985149,
+        0.009384172845438918,
+        0.01362086053960935,
+        0.013072478777163327,
+        0.020108405240685596,
+        0.02166756092976295,
+        0.008361275055254861,
+        0.006342905058589292,
+        0.01022913943645403,
+        0.0067676479003691845,
+        0.00945891373884547,
+        0.00844914367158548,
+        0.024861022322997913,
+        0.0071278464281011025,
+        0.007092303004313815,
+        0.02284988786607022,
+        0.02420110908100254,
+        0.01482243104198036,
+        0.011335488849294164,
+        0.009327829609336482,
+        0.0108891337811974,
+        0.009366428787217634,
+        0.013585569691933759,
+        0.013034958946645655,
+        0.020033847043120136,
+        0.02155629735090119,
+        0.00832000071634362,
+        0.006320545046452999,
+        0.010218903981157264,
+        0.006777352031967712
+      ],
+      "stage1_budget": {
+        "allocation": "one_joint_target_call",
+        "total_max_rounded_paths": 100,
+        "total_max_rounding_trials": 150,
+        "stage2_budget_independent": true
+      },
+      "union_hull_baseline": {
+        "success": true,
+        "method": "one_graph_all_hull_targets_two_stage",
+        "gcs_solve_calls": 2,
+        "solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "global_optimality_certified": false,
+        "input_sha256": "0f4febcbe71431311629433b2fa18b6482ea57ff43dc34dc353850ab16078e22",
+        "graph_task_sha256": "9a684d217e60db38f05884e70db2d992127d850196e53384def00176a17eebec",
+        "hull_targets_sha256": "88dea4b1b8c4191555929ded3494246a356bec659eef8351c6b9bb82338560f2",
+        "task": {
+          "type": "position_2D",
+          "goal": [
+            1.5,
+            1.5
+          ]
+        },
+        "path_coordinates": "input_winding_restored",
+        "angle_winding_offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage2_solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "target_count": 10,
+        "scope": "same_hull_targets_projection_and_fixed_goal_replanning",
+        "stage1_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.2941586570000254
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 9,
+          "selected_path_cost": 0.3814441289495138
+        },
+        "stage1_seconds": 1.4985117809999338,
+        "stage1_region_route": [
+          1,
+          4,
+          13
+        ],
+        "stage1_route_spec": {
+          "regions": [
+            1,
+            4,
+            13
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "stage1_waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.8654214423024285,
+            -1.9541214021782742,
+            -1.2280372523465253
+          ],
+          [
+            -0.42573778774333837,
+            -1.8871437595948013,
+            -1.0100773176229965
+          ],
+          [
+            0.7896328000456,
+            -0.9793372047583051,
+            1.9437688584130528
+          ]
+        ],
+        "stage1_cost": 0.3814441289495138,
+        "stage1_quality": {
+          "lower_bound": 0.3555954093727951,
+          "upper_bound": 0.3814441289495138,
+          "absolute_gap": 0.025848719576718693,
+          "relative_gap": 0.07269137591599138,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": false,
+          "status": "gap_exceeds_tolerance"
+        },
+        "selected_hull_target": 9,
+        "selected_ssm_branch": 0,
+        "projection_seconds": 0.012308527999948637,
+        "estimated_goal": [
+          0.7878726909738877,
+          -0.980291293546241,
+          1.9512199595078044
+        ],
+        "stage2_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.3146263490000365
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 0,
+          "selected_path_cost": 0.38150139925024806
+        },
+        "stage2_seconds": 1.4403956220000964,
+        "status": "success",
+        "collision_free": true,
+        "collision_samples": 616,
+        "task_error": 4.440892098500626e-16,
+        "graph_membership_valid": true,
+        "recomputed_cost": 0.38150139925024806,
+        "cost_valid": true,
+        "cost": 0.38150139925024806,
+        "quality": {
+          "lower_bound": 0.35829094832546443,
+          "upper_bound": 0.38150139925024806,
+          "absolute_gap": 0.023210450924783632,
+          "relative_gap": 0.0647810139588001,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": false,
+          "status": "gap_exceeds_tolerance"
+        },
+        "waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.8654238424492253,
+            -1.9541214021782742,
+            -1.2280324225517687
+          ],
+          [
+            -0.42573778774333837,
+            -1.887463055268865,
+            -1.0099240164720709
+          ],
+          [
+            0.7878726909738877,
+            -0.980291293546241,
+            1.9512199595078044
+          ]
+        ],
+        "region_route": [
+          1,
+          4,
+          13
+        ],
+        "route_spec": {
+          "regions": [
+            1,
+            4,
+            13
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "endpoint": [
+          0.7878726909738877,
+          -0.980291293546241,
+          1.9512199595078044
+        ],
+        "selected_target": 0,
+        "rounded_path_count": 100,
+        "solver_name": "MOSEK",
+        "seconds": 2.9900729099999808
+      },
+      "waypoints": [
+        [
+          -2.972349782093813,
+          -2.26926174311021,
+          -1.2375903668686903
+        ],
+        [
+          -2.8654238424492253,
+          -1.9541214021782742,
+          -1.2280324225517687
+        ],
+        [
+          -0.42573778774333837,
+          -1.887463055268865,
+          -1.0099240164720709
+        ],
+        [
+          0.7878726909738877,
+          -0.980291293546241,
+          1.9512199595078044
+        ]
+      ],
+      "endpoint": [
+        0.7878726909738877,
+        -0.980291293546241,
+        1.9512199595078044
+      ],
+      "collision_free": true,
+      "collision_samples": 616,
+      "task_error": 4.440892098500626e-16,
+      "graph_membership_valid": true,
+      "cost_valid": true,
+      "stage1_cost": 0.3814441289495138,
+      "stage1_seconds": 1.4985117809999338,
+      "stage2_seconds": 1.4403956220000964,
+      "stage1_region_route": [
+        1,
+        4,
+        13
+      ],
+      "stage2_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.3146263490000365
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 0,
+        "selected_path_cost": 0.38150139925024806
+      },
+      "solver_name": "MOSEK",
+      "estimated_goal": [
+        0.7878726909738877,
+        -0.980291293546241,
+        1.9512199595078044
+      ],
+      "region_route": [
+        1,
+        4,
+        13
+      ],
+      "route_spec": {
+        "regions": [
+          1,
+          4,
+          13
+        ],
+        "shifts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "quality": {
+        "lower_bound": 0.35829094832546443,
+        "upper_bound": 0.38150139925024806,
+        "absolute_gap": 0.023210450924783632,
+        "relative_gap": 0.0647810139588001,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": false,
+        "status": "gap_exceeds_tolerance"
+      },
+      "selected_hull_target": 9,
+      "stage2_quality": {
+        "lower_bound": 0.35829094832546443,
+        "upper_bound": 0.38150139925024806,
+        "absolute_gap": 0.023210450924783632,
+        "relative_gap": 0.0647810139588001,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": false,
+        "status": "gap_exceeds_tolerance"
+      },
+      "primary_method_executed": false,
+      "stage1_mode": "one_graph_all_hull_targets",
+      "stage1_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.2941586570000254
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 9,
+        "selected_path_cost": 0.3814441289495138
+      },
+      "status": "success",
+      "message": "Only the joint-hull two-stage method was executed.",
+      "total_seconds": 5.724065528999972,
+      "cost": 0.38150139925024806,
+      "two_stage_total_seconds": 5.724065528999972,
+      "path_length": 6.109533218326448,
+      "mean_path_reliability": 0.9475563753208055,
+      "recovery": [
+        {
+          "success": false,
+          "failed_joint": 1,
+          "locked_angle": -1.6761490520194073,
+          "failure_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [],
+          "status": "unreachable",
+          "message": "The goal position is unreachable with the joint locked; planning stopped.",
+          "total_seconds": 0.0054984739999781596,
+          "progress_fraction": 0.25,
+          "objective": "reliability"
+        },
+        {
+          "success": true,
+          "failed_joint": 1,
+          "locked_angle": -0.3266724041520708,
+          "failure_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.3266724041520708,
+              1.2899283604376013,
+              0.6255064239077512
+            ],
+            [
+              -0.3266724041520708,
+              1.9154347843453525,
+              -0.6255064239077512
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              -0.3266724041520708,
+              1.2899283604376013,
+              0.6255064239077512
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 2,
+            "region_pairs": 1,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 1,
+            "intersection_lp_count": 1,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 2,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.05037458200013134,
+          "waypoints": [
+            [
+              -0.3266724041520708,
+              -1.8134118500969973,
+              -0.7682098347030718
+            ],
+            [
+              -0.3266724041520708,
+              1.2899283604376013,
+              0.6255064239077512
+            ]
+          ],
+          "path_length": 3.4019355478664024,
+          "cost": 3.4019355478664024,
+          "endpoint_error": 2.220446049250313e-16,
+          "collision_samples": 342,
+          "progress_fraction": 0.5,
+          "objective": "reliability"
+        },
+        {
+          "success": true,
+          "failed_joint": 1,
+          "locked_angle": 0.2306001434109084,
+          "failure_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              0.2306001434109084,
+              0.13563638915636922,
+              1.6239581976984976
+            ],
+            [
+              0.2306001434109084,
+              1.7595945868548668,
+              -1.6239581976984976
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              0.2306001434109084,
+              0.13563638915636922,
+              1.6239581976984976
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 2,
+            "region_pairs": 1,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 1,
+            "intersection_lp_count": 1,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 2,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.043667246000040905,
+          "waypoints": [
+            [
+              0.2306001434109084,
+              -1.3968515718216192,
+              0.5915050624023666
+            ],
+            [
+              0.2306001434109084,
+              0.13563638915636922,
+              1.6239581976984976
+            ]
+          ],
+          "path_length": 1.8478308437530975,
+          "cost": 1.8478308437530975,
+          "endpoint_error": 4.965068306494546e-16,
+          "collision_samples": 186,
+          "progress_fraction": 0.75,
+          "objective": "reliability"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.921627429686128,
+          "failure_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              1.6053019720497943,
+              -1.921627429686128,
+              1.2633338497373092
+            ],
+            [
+              1.8871217844312307,
+              -1.921627429686128,
+              0.6582935799488188
+            ]
+          ],
+          "collision_free_ik_solutions": [],
+          "status": "all_goals_in_collision",
+          "message": "All goal IK solutions are in collision; planning stopped.",
+          "total_seconds": 0.007464644000037879,
+          "progress_fraction": 0.25,
+          "objective": "reliability"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.8134118500969973,
+          "failure_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              1.407535532239912,
+              -1.8134118500969973,
+              1.5446518951793706
+            ],
+            [
+              1.9766726446519822,
+              -1.8134118500969973,
+              0.26875995491762605
+            ]
+          ],
+          "collision_free_ik_solutions": [],
+          "status": "all_goals_in_collision",
+          "message": "All goal IK solutions are in collision; planning stopped.",
+          "total_seconds": 0.0064339349999045226,
+          "progress_fraction": 0.5,
+          "objective": "reliability"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.3968515718216192,
+          "failure_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              1.0319115997788053,
+              -1.3968515718216192,
+              1.883036187406221
+            ],
+            [
+              1.9357362988377105,
+              -1.3968515718216192,
+              -0.4861846155846017
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.9357362988377105,
+              -1.3968515718216192,
+              -0.4861846155846017
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 4,
+            "region_pairs": 6,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 6,
+            "intersection_lp_count": 6,
+            "directed_edges": 4,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 4,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.010989630000040052,
+          "progress_fraction": 0.75,
+          "objective": "reliability"
+        },
+        {
+          "success": false,
+          "failed_joint": 3,
+          "locked_angle": -1.1217110258166938,
+          "failure_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.6761490520194073,
+            -1.921627429686128,
+            -1.1217110258166938
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.11627107353815003,
+              1.9440523587218905,
+              -1.1217110258166938
+            ],
+            [
+              1.6870674003330466,
+              -0.8223413329051961,
+              -1.1217110258166938
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.6870674003330466,
+              -0.8223413329051961,
+              -1.1217110258166938
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 4,
+            "region_pairs": 6,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 6,
+            "intersection_lp_count": 6,
+            "directed_edges": 4,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 4,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.01188032100003511,
+          "progress_fraction": 0.25,
+          "objective": "reliability"
+        },
+        {
+          "success": false,
+          "failed_joint": 3,
+          "locked_angle": -0.7682098347030718,
+          "failure_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.3266724041520708,
+            -1.8134118500969973,
+            -0.7682098347030718
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.2779544653006578,
+              1.9382662703462232,
+              -0.7682098347030718
+            ],
+            [
+              1.8487507920955544,
+              -1.1700564356431515,
+              -0.7682098347030718
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.8487507920955544,
+              -1.1700564356431515,
+              -0.7682098347030718
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 4,
+            "region_pairs": 6,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 6,
+            "intersection_lp_count": 6,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 4,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.011866740999948888,
+          "progress_fraction": 0.5,
+          "objective": "reliability"
+        },
+        {
+          "success": true,
+          "failed_joint": 3,
+          "locked_angle": 0.5915050624023666,
+          "failure_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            0.2306001434109084,
+            -1.3968515718216192,
+            0.5915050624023666
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.3368654009104226,
+              1.3169250517917366,
+              0.5915050624023666
+            ],
+            [
+              1.9076617277053192,
+              -1.9084301141941031,
+              0.5915050624023666
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              -0.3368654009104226,
+              1.3169250517917366,
+              0.5915050624023666
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 3,
+            "region_pairs": 3,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 3,
+            "intersection_lp_count": 3,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 3,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.04590185500001098,
+          "waypoints": [
+            [
+              0.2306001434109084,
+              -1.3968515718216192,
+              0.5915050624023666
+            ],
+            [
+              -0.3368654009104226,
+              1.3169250517917366,
+              0.5915050624023666
+            ]
+          ],
+          "path_length": 2.772471948796274,
+          "cost": 2.772471948796274,
+          "endpoint_error": 4.440892098500626e-16,
+          "collision_samples": 279,
+          "progress_fraction": 0.75,
+          "objective": "reliability"
+        }
+      ]
+    },
+    "length_only": {
+      "success": true,
+      "planner": "planar3R_union_hull_two_stage_gcs",
+      "gcs_solve_calls": 2,
+      "start_configuration": [
+        -2.972349782093813,
+        -2.26926174311021,
+        -1.2375903668686903
+      ],
+      "goal_point": [
+        1.5,
+        1.5
+      ],
+      "geometric_epsilon": 0.025,
+      "samples_per_branch": null,
+      "reliability_epsilon": 0.01,
+      "reliability_source": "goal",
+      "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+      "angle_winding_offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "continuous_coverage_certified": false,
+      "global_optimality_certified": false,
+      "solve_mode": "relaxation_rounding",
+      "solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage2_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_budget_mode": "per_target",
+      "stage1_comparison_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "reliability_branch": "branch 1",
+      "reliability_branch_count": 1,
+      "reliability_rule": "union_of_branch_recovery_sets",
+      "reliability_partition_count": 27,
+      "unmerged_reliability_partition_count": 27,
+      "periodic_connections": false,
+      "adjacency_statistics": {
+        "input_region_count": 51,
+        "region_pairs": 1275,
+        "bounding_lp_count": 0,
+        "candidate_intersections": 706,
+        "intersection_lp_count": 706,
+        "directed_edges": 584,
+        "periodic": false,
+        "periodic_directed_edges": 0
+      },
+      "objective": "length_only",
+      "sampling_mode": "fixed_arc_spacing",
+      "ssm_arc_spacing": 0.044,
+      "ssm_branch_arc_lengths": [
+        13.16519459958816
+      ],
+      "ssm_total_arc_length": 13.16519459958816,
+      "ssm_branch_sample_counts": [
+        301
+      ],
+      "sample_refinement_failures": 0,
+      "graph_task_sha256": "00a1bd37ece43a12b28feed33f915de2893f2afb884610cdd6772bf9ac507d5c",
+      "hull_targets_sha256": "88dea4b1b8c4191555929ded3494246a356bec659eef8351c6b9bb82338560f2",
+      "envelope_count": 40,
+      "target_set_count": 10,
+      "actual_sample_count": 301,
+      "region_count": 26,
+      "edge_count": 344,
+      "geometry_seconds": 2.7343456690000494,
+      "envelope_polyline_bounds": [
+        0.009430303406956957,
+        0.008421640415495913,
+        0.02481789803989392,
+        0.007125954373486252,
+        0.007091067963262459,
+        0.022819072690022865,
+        0.02411534166480233,
+        0.014755925608019044,
+        0.011291222787634123,
+        0.009307399789513997,
+        0.010890768410985149,
+        0.009384172845438918,
+        0.01362086053960935,
+        0.013072478777163327,
+        0.020108405240685596,
+        0.02166756092976295,
+        0.008361275055254861,
+        0.006342905058589292,
+        0.01022913943645403,
+        0.0067676479003691845,
+        0.00945891373884547,
+        0.00844914367158548,
+        0.024861022322997913,
+        0.0071278464281011025,
+        0.007092303004313815,
+        0.02284988786607022,
+        0.02420110908100254,
+        0.01482243104198036,
+        0.011335488849294164,
+        0.009327829609336482,
+        0.0108891337811974,
+        0.009366428787217634,
+        0.013585569691933759,
+        0.013034958946645655,
+        0.020033847043120136,
+        0.02155629735090119,
+        0.00832000071634362,
+        0.006320545046452999,
+        0.010218903981157264,
+        0.006777352031967712
+      ],
+      "stage1_budget": {
+        "allocation": "one_joint_target_call",
+        "total_max_rounded_paths": 100,
+        "total_max_rounding_trials": 150,
+        "stage2_budget_independent": true
+      },
+      "union_hull_baseline": {
+        "success": true,
+        "method": "one_graph_all_hull_targets_two_stage",
+        "gcs_solve_calls": 2,
+        "solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "global_optimality_certified": false,
+        "input_sha256": "a6a53a64e5869b8c1407ce75c36794ada0b111a8529667ef8068375ea8bf7b0b",
+        "graph_task_sha256": "00a1bd37ece43a12b28feed33f915de2893f2afb884610cdd6772bf9ac507d5c",
+        "hull_targets_sha256": "88dea4b1b8c4191555929ded3494246a356bec659eef8351c6b9bb82338560f2",
+        "task": {
+          "type": "position_2D",
+          "goal": [
+            1.5,
+            1.5
+          ]
+        },
+        "path_coordinates": "input_winding_restored",
+        "angle_winding_offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage2_solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "target_count": 10,
+        "scope": "same_hull_targets_projection_and_fixed_goal_replanning",
+        "stage1_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.41204901300011443
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 9,
+          "selected_path_cost": 5.0845732777081345
+        },
+        "stage1_seconds": 1.627325466000002,
+        "stage1_region_route": [
+          1,
+          4,
+          13
+        ],
+        "stage1_route_spec": {
+          "regions": [
+            1,
+            4,
+            13
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "stage1_waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.1185808132184065,
+            -1.9541214021782742,
+            -0.5055490422820456
+          ],
+          [
+            -0.42573778774333837,
+            -1.3289703484517048,
+            0.946034833674453
+          ],
+          [
+            0.7442664208527613,
+            -0.8968889012524852,
+            1.9492955945772674
+          ]
+        ],
+        "stage1_cost": 5.0845732777081345,
+        "stage1_quality": {
+          "lower_bound": 4.646175210116918,
+          "upper_bound": 5.0845732777081345,
+          "absolute_gap": 0.43839806759121647,
+          "relative_gap": 0.09435676610658522,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": false,
+          "status": "gap_exceeds_tolerance"
+        },
+        "selected_hull_target": 9,
+        "selected_ssm_branch": 0,
+        "projection_seconds": 0.0419815100001415,
+        "estimated_goal": [
+          0.7442687635057945,
+          -0.8968933086416531,
+          1.9492955722171779
+        ],
+        "stage2_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.2724132179998833
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 0,
+          "selected_path_cost": 5.08457378111945
+        },
+        "stage2_seconds": 1.369727107000017,
+        "status": "success",
+        "collision_free": true,
+        "collision_samples": 513,
+        "task_error": 2.9781511438589756e-12,
+        "graph_membership_valid": true,
+        "recomputed_cost": 5.08457378111945,
+        "cost_valid": true,
+        "cost": 5.08457378111945,
+        "quality": {
+          "lower_bound": 5.084573791098966,
+          "upper_bound": 5.08457378111945,
+          "absolute_gap": 0.0,
+          "relative_gap": 0.0,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": true,
+          "status": "within_tolerance"
+        },
+        "waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.118861022943412,
+            -1.9541214021782742,
+            -0.5057036355414356
+          ],
+          [
+            -0.42573778774333837,
+            -1.328937063324309,
+            0.9461000211256397
+          ],
+          [
+            0.7442687635057945,
+            -0.8968933086416531,
+            1.9492955722171779
+          ]
+        ],
+        "region_route": [
+          1,
+          4,
+          13
+        ],
+        "route_spec": {
+          "regions": [
+            1,
+            4,
+            13
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "endpoint": [
+          0.7442687635057945,
+          -0.8968933086416531,
+          1.9492955722171779
+        ],
+        "selected_target": 0,
+        "rounded_path_count": 100,
+        "solver_name": "MOSEK",
+        "seconds": 3.071975476000034
+      },
+      "waypoints": [
+        [
+          -2.972349782093813,
+          -2.26926174311021,
+          -1.2375903668686903
+        ],
+        [
+          -2.118861022943412,
+          -1.9541214021782742,
+          -0.5057036355414356
+        ],
+        [
+          -0.42573778774333837,
+          -1.328937063324309,
+          0.9461000211256397
+        ],
+        [
+          0.7442687635057945,
+          -0.8968933086416531,
+          1.9492955722171779
+        ]
+      ],
+      "endpoint": [
+        0.7442687635057945,
+        -0.8968933086416531,
+        1.9492955722171779
+      ],
+      "collision_free": true,
+      "collision_samples": 513,
+      "task_error": 2.9781511438589756e-12,
+      "graph_membership_valid": true,
+      "cost_valid": true,
+      "stage1_cost": 5.0845732777081345,
+      "stage1_seconds": 1.627325466000002,
+      "stage2_seconds": 1.369727107000017,
+      "stage1_region_route": [
+        1,
+        4,
+        13
+      ],
+      "stage2_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.2724132179998833
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 0,
+        "selected_path_cost": 5.08457378111945
+      },
+      "solver_name": "MOSEK",
+      "estimated_goal": [
+        0.7442687635057945,
+        -0.8968933086416531,
+        1.9492955722171779
+      ],
+      "region_route": [
+        1,
+        4,
+        13
+      ],
+      "route_spec": {
+        "regions": [
+          1,
+          4,
+          13
+        ],
+        "shifts": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "quality": {
+        "lower_bound": 5.084573791098966,
+        "upper_bound": 5.08457378111945,
+        "absolute_gap": 0.0,
+        "relative_gap": 0.0,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": true,
+        "status": "within_tolerance"
+      },
+      "selected_hull_target": 9,
+      "stage2_quality": {
+        "lower_bound": 5.084573791098966,
+        "upper_bound": 5.08457378111945,
+        "absolute_gap": 0.0,
+        "relative_gap": 0.0,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": true,
+        "status": "within_tolerance"
+      },
+      "primary_method_executed": false,
+      "stage1_mode": "one_graph_all_hull_targets",
+      "stage1_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.41204901300011443
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 9,
+        "selected_path_cost": 5.0845732777081345
+      },
+      "status": "success",
+      "message": "Only the joint-hull two-stage method was executed.",
+      "total_seconds": 5.81791262500019,
+      "cost": 5.08457378111945,
+      "two_stage_total_seconds": 5.81791262500019,
+      "path_length": 5.08457378111945,
+      "mean_path_reliability": 0.8901061789803322,
+      "recovery": [
+        {
+          "success": false,
+          "failed_joint": 1,
+          "locked_angle": -2.043214052417117,
+          "failure_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [],
+          "status": "unreachable",
+          "message": "The goal position is unreachable with the joint locked; planning stopped.",
+          "total_seconds": 0.005801954999924419,
+          "progress_fraction": 0.25,
+          "objective": "length_only"
+        },
+        {
+          "success": false,
+          "failed_joint": 1,
+          "locked_angle": -1.114059575919536,
+          "failure_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [],
+          "status": "unreachable",
+          "message": "The goal position is unreachable with the joint locked; planning stopped.",
+          "total_seconds": 0.005157103000101415,
+          "progress_fraction": 0.5,
+          "objective": "length_only"
+        },
+        {
+          "success": true,
+          "failed_joint": 1,
+          "locked_angle": -0.18490110887724204,
+          "failure_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            2,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.18490110887724204,
+              0.9643627337558618,
+              0.9868239624023776
+            ],
+            [
+              -0.18490110887724204,
+              1.9511866961582394,
+              -0.9868239624023776
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              -0.18490110887724204,
+              0.9643627337558618,
+              0.9868239624023776
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 2,
+            "region_pairs": 1,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 1,
+            "intersection_lp_count": 1,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 2,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.04021921899993686,
+          "waypoints": [
+            [
+              -0.18490110887724204,
+              -1.2400042424853825,
+              1.1525999629594554
+            ],
+            [
+              -0.18490110887724204,
+              0.9643627337558618,
+              0.9868239624023776
+            ]
+          ],
+          "path_length": 2.2105916511883574,
+          "cost": 2.2105916511883574,
+          "endpoint_error": 2.220446049250313e-16,
+          "collision_samples": 223,
+          "progress_fraction": 0.75,
+          "objective": "length_only"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.926188821565382,
+          "failure_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              1.6185239845275108,
+              -1.926188821565382,
+              1.2416107603985367
+            ],
+            [
+              1.8784611638327675,
+              -1.926188821565382,
+              0.6845780611668446
+            ]
+          ],
+          "collision_free_ik_solutions": [],
+          "status": "all_goals_in_collision",
+          "message": "All goal IK solutions are in collision; planning stopped.",
+          "total_seconds": 0.00567979200013724,
+          "progress_fraction": 0.25,
+          "objective": "length_only"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.5830993080523863,
+          "failure_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              1.1697434612644315,
+              -1.5830993080523863,
+              1.7890832712120952
+            ],
+            [
+              1.9841521735828511,
+              -1.5830993080523863,
+              -0.20598396315970868
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.9841521735828511,
+              -1.5830993080523863,
+              -0.20598396315970868
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 4,
+            "region_pairs": 6,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 6,
+            "intersection_lp_count": 6,
+            "directed_edges": 4,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 4,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.010269528999970134,
+          "progress_fraction": 0.5,
+          "objective": "length_only"
+        },
+        {
+          "success": false,
+          "failed_joint": 2,
+          "locked_angle": -1.2400042424853825,
+          "failure_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            3
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              0.9329869978200236,
+              -1.2400042424853825,
+              1.9265089431981348
+            ],
+            [
+              1.8778135714602557,
+              -1.2400042424853825,
+              -0.6865047007127525
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.8778135714602557,
+              -1.2400042424853825,
+              -0.6865047007127525
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 4,
+            "region_pairs": 6,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 6,
+            "intersection_lp_count": 6,
+            "directed_edges": 4,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 4,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.009692821000044205,
+          "progress_fraction": 0.75,
+          "objective": "length_only"
+        },
+        {
+          "success": false,
+          "failed_joint": 3,
+          "locked_angle": -0.4408385707058664,
+          "failure_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 0,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -2.043214052417117,
+            -1.926188821565382,
+            -0.4408385707058664
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.37538389528824645,
+              1.8704094731498726,
+              -0.4408385707058664
+            ],
+            [
+              1.946180222083143,
+              -1.4295709024440064,
+              -0.4408385707058664
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              1.946180222083143,
+              -1.4295709024440064,
+              -0.4408385707058664
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 3,
+            "region_pairs": 3,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 3,
+            "intersection_lp_count": 3,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 3,
+          "connected_goal_count": 0,
+          "status": "no_path_in_iris_coverage",
+          "message": "No collision-free path connects the endpoints within current IRIS coverage; planning stopped without generating additional regions.",
+          "total_seconds": 0.008733718000030422,
+          "progress_fraction": 0.25,
+          "objective": "length_only"
+        },
+        {
+          "success": true,
+          "failed_joint": 3,
+          "locked_angle": 0.3558842186003516,
+          "failure_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -1.114059575919536,
+            -1.5830993080523863,
+            0.3558842186003516
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.39225662167298836,
+              1.4881706337948275,
+              0.3558842186003516
+            ],
+            [
+              1.963052948467885,
+              -1.8440548523951794,
+              0.3558842186003516
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              -0.39225662167298836,
+              1.4881706337948275,
+              0.3558842186003516
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 3,
+            "region_pairs": 3,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 3,
+            "intersection_lp_count": 3,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 3,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.04721043999984431,
+          "waypoints": [
+            [
+              -1.114059575919536,
+              -1.5830993080523863,
+              0.3558842186003516
+            ],
+            [
+              -0.39225662167298836,
+              1.4881706337948275,
+              0.3558842186003516
+            ]
+          ],
+          "path_length": 3.154948265891729,
+          "cost": 3.154948265891729,
+          "endpoint_error": 6.280369834735101e-16,
+          "collision_samples": 317,
+          "progress_fraction": 0.5,
+          "objective": "length_only"
+        },
+        {
+          "success": true,
+          "failed_joint": 3,
+          "locked_angle": 1.1525999629594554,
+          "failure_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "goal_point": [
+            1.5,
+            1.5
+          ],
+          "active_joints": [
+            1,
+            2
+          ],
+          "iris_checkpoint": "results/planar3r/obstacle_benchmark/rectangle_passage_05.npz",
+          "cost_type": "active_joint_space_euclidean_length",
+          "gcs_solve_calls": 1,
+          "solver_settings": {
+            "max_rounded_paths": 200,
+            "max_rounding_trials": 300
+          },
+          "planning_chart_configuration": [
+            -0.18490110887724204,
+            -1.2400042424853825,
+            1.1525999629594554
+          ],
+          "angle_winding_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "link_lengths": [
+            1,
+            1,
+            1
+          ],
+          "obstacles": [
+            {
+              "angle": 1.3647879331969763,
+              "center": [
+                0.8264564922772311,
+                1.1104049863847132
+              ],
+              "size": [
+                0.3179174314317963,
+                0.24638600935964214
+              ],
+              "type": "rectangle"
+            },
+            {
+              "angle": 0.07261155098586292,
+              "center": [
+                1.0460373555043208,
+                0.8209352450432591
+              ],
+              "size": [
+                0.2759257608806025,
+                0.21384246468246695
+              ],
+              "type": "rectangle"
+            }
+          ],
+          "link_radius": 0.02,
+          "ik_solutions": [
+            [
+              -0.09931113967685068,
+              0.7879665969911334,
+              1.1525999629594554
+            ],
+            [
+              1.6701074664717472,
+              -1.940566559950589,
+              1.1525999629594554
+            ]
+          ],
+          "collision_free_ik_solutions": [
+            [
+              -0.09931113967685068,
+              0.7879665969911334,
+              1.1525999629594554
+            ]
+          ],
+          "periodic_connections": false,
+          "adjacency_statistics": {
+            "input_region_count": 3,
+            "region_pairs": 3,
+            "bounding_lp_count": 0,
+            "candidate_intersections": 3,
+            "intersection_lp_count": 3,
+            "directed_edges": 2,
+            "periodic": false,
+            "periodic_directed_edges": 0
+          },
+          "slice_region_count": 3,
+          "connected_goal_count": 1,
+          "gcs_region_count": 2,
+          "gcs_edge_count": 2,
+          "status": "success",
+          "message": "Post-failure planning succeeded; the locked joint remains fixed throughout the path.",
+          "total_seconds": 0.04467508700008693,
+          "waypoints": [
+            [
+              -0.18490110887724204,
+              -1.2400042424853825,
+              1.1525999629594554
+            ],
+            [
+              -0.09931113967685068,
+              0.7879665969911334,
+              1.1525999629594554
+            ]
+          ],
+          "path_length": 2.0297761868232684,
+          "cost": 2.0297761868232684,
+          "endpoint_error": 4.965068306494546e-16,
+          "collision_samples": 204,
+          "progress_fraction": 0.75,
+          "objective": "length_only"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,678 @@
+{
+  "scene": "circle_direct_03",
+  "seed": 31002,
+  "shape": "circle",
+  "layout": "direct",
+  "start": [
+    -2.972349782093813,
+    -2.26926174311021,
+    -1.2375903668686903
+  ],
+  "goal": [
+    1.5,
+    1.5
+  ],
+  "obstacles": [
+    {
+      "type": "circle",
+      "center": [
+        0.8080313898604035,
+        0.8067728356697236
+      ],
+      "radius": 0.12418260710425587
+    }
+  ],
+  "recovery_trials_planned": 30,
+  "solver_relative_gap": 0.0001,
+  "scene_seconds": 12.792225079000218,
+  "methods": {
+    "reliability": {
+      "success": false,
+      "planner": "planar3R_union_hull_two_stage_gcs",
+      "gcs_solve_calls": 1,
+      "start_configuration": [
+        -2.972349782093813,
+        -2.26926174311021,
+        -1.2375903668686903
+      ],
+      "goal_point": [
+        1.5,
+        1.5
+      ],
+      "geometric_epsilon": 0.025,
+      "samples_per_branch": null,
+      "reliability_epsilon": 0.01,
+      "reliability_source": "goal",
+      "iris_checkpoint": "results/planar3r/obstacle_benchmark/circle_direct_03.npz",
+      "angle_winding_offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "continuous_coverage_certified": false,
+      "global_optimality_certified": false,
+      "solve_mode": "relaxation_rounding",
+      "solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage2_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_budget_mode": "per_target",
+      "stage1_comparison_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "reliability_branch": "branch 1",
+      "reliability_branch_count": 1,
+      "reliability_rule": "clipped_ssm_locked_slice_intervals",
+      "reliability_partition_count": 27,
+      "unmerged_reliability_partition_count": 27,
+      "connected_cell_count": 65,
+      "periodic_connections": false,
+      "adjacency_statistics": {
+        "input_region_count": 65,
+        "region_pairs": 2080,
+        "bounding_lp_count": 0,
+        "candidate_intersections": 605,
+        "intersection_lp_count": 605,
+        "directed_edges": 832,
+        "periodic": false,
+        "periodic_directed_edges": 0
+      },
+      "sampling_mode": "fixed_arc_spacing",
+      "ssm_arc_spacing": 0.044,
+      "ssm_branch_arc_lengths": [
+        13.181803926642644
+      ],
+      "ssm_total_arc_length": 13.181803926642644,
+      "ssm_branch_sample_counts": [
+        300
+      ],
+      "sample_refinement_failures": 0,
+      "geometry_cache_hit": false,
+      "objective": "reliability_weighted",
+      "graph_task_sha256": "503d595647a04c1f6cb467382c96dae2855be0e3d262d8133ddcea0378731310",
+      "hull_targets_sha256": "da16268eea56a750396c3d8efee374391474f4a98031d2535f3c0d1f00113053",
+      "envelope_count": 40,
+      "target_set_count": 13,
+      "actual_sample_count": 300,
+      "region_count": 33,
+      "edge_count": 420,
+      "geometry_seconds": 1.0734843040000044,
+      "envelope_polyline_bounds": [
+        0.01407387522177458,
+        0.0092544949592543,
+        0.01092843831905711,
+        0.009482371415666182,
+        0.013803889098124644,
+        0.013266946816987434,
+        0.016242771114190195,
+        0.021444646479943423,
+        0.00828119641027744,
+        0.009602773100461603,
+        0.010290513235713802,
+        0.006734358064641046,
+        0.009348876056656463,
+        0.00834395813918984,
+        0.024728760725836817,
+        0.007137733700586366,
+        0.007103477076175973,
+        0.022749594125973993,
+        0.01939365807028547,
+        0.01498426889700734,
+        0.014057283662397599,
+        0.00924874689778356,
+        0.010929444940576509,
+        0.009488086087874189,
+        0.013814920422319157,
+        0.013278713226057776,
+        0.016261442256346334,
+        0.021478181306735997,
+        0.008293837544127764,
+        0.009612518754330763,
+        0.01029226056639543,
+        0.006730676427770842,
+        0.009339904803145711,
+        0.008335851745984477,
+        0.024716919468799496,
+        0.0071372930330333385,
+        0.007102983529430542,
+        0.0227391666831705,
+        0.01937259903272498,
+        0.014712471765940238
+      ],
+      "stage1_budget": {
+        "allocation": "one_joint_target_call",
+        "total_max_rounded_paths": 100,
+        "total_max_rounding_trials": 150,
+        "stage2_budget_independent": true
+      },
+      "union_hull_baseline": {
+        "success": false,
+        "method": "one_graph_all_hull_targets_two_stage",
+        "gcs_solve_calls": 1,
+        "solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "global_optimality_certified": false,
+        "input_sha256": "152e13d5f809b4c71e00eaa9bc0483ab34d646edb099c9d6a8b61b62b11a7180",
+        "graph_task_sha256": "503d595647a04c1f6cb467382c96dae2855be0e3d262d8133ddcea0378731310",
+        "hull_targets_sha256": "da16268eea56a750396c3d8efee374391474f4a98031d2535f3c0d1f00113053",
+        "task": {
+          "type": "position_2D",
+          "goal": [
+            1.5,
+            1.5
+          ]
+        },
+        "path_coordinates": "input_winding_restored",
+        "angle_winding_offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage2_solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "target_count": 13,
+        "scope": "same_hull_targets_projection_and_fixed_goal_replanning",
+        "stage1_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.5989851900000076
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 7,
+          "selected_path_cost": 1.8402794757394085
+        },
+        "stage1_seconds": 1.5659104320000097,
+        "stage1_region_route": [
+          0,
+          1,
+          13,
+          14,
+          19
+        ],
+        "stage1_route_spec": {
+          "regions": [
+            0,
+            1,
+            13,
+            14,
+            19
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "stage1_waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.7151374517976703,
+            -2.124344598664518,
+            -0.5727463001683706
+          ],
+          [
+            -0.42402881323201624,
+            -0.8335004917961444,
+            -0.514498945819904
+          ],
+          [
+            0.7117494439374576,
+            -0.8334782855399675,
+            1.9450354313673888
+          ],
+          [
+            0.7117494939560323,
+            -0.833478286732134,
+            1.9450354313673888
+          ],
+          [
+            0.7117523543015122,
+            -0.8334790247196577,
+            1.9449569793746206
+          ]
+        ],
+        "stage1_cost": 1.8402794757394085,
+        "stage1_quality": {
+          "lower_bound": 1.139012476419315,
+          "upper_bound": 1.8402794757394085,
+          "absolute_gap": 0.7012669993200935,
+          "relative_gap": 0.615679822511382,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": false,
+          "status": "gap_exceeds_tolerance"
+        },
+        "selected_hull_target": 7,
+        "selected_ssm_branch": 0,
+        "projection_seconds": 0.06646367400000486,
+        "status": "projection_failed",
+        "seconds": 1.6325754659999916
+      },
+      "stage1_cost": 1.8402794757394085,
+      "stage1_seconds": 1.5659104320000097,
+      "stage1_region_route": [
+        0,
+        1,
+        13,
+        14,
+        19
+      ],
+      "selected_hull_target": 7,
+      "stage2_quality": null,
+      "primary_method_executed": false,
+      "stage1_mode": "one_graph_all_hull_targets",
+      "stage1_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.5989851900000076
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 7,
+        "selected_path_cost": 1.8402794757394085
+      },
+      "status": "projection_failed",
+      "message": "Only the joint-hull two-stage method was executed.",
+      "total_seconds": 2.7240330690000008,
+      "cost": null,
+      "two_stage_total_seconds": 2.7240330690000008,
+      "plan_wall_seconds": 2.7243828789999895,
+      "recovery": []
+    },
+    "length_only": {
+      "success": false,
+      "planner": "planar3R_union_hull_two_stage_gcs",
+      "gcs_solve_calls": 1,
+      "start_configuration": [
+        -2.972349782093813,
+        -2.26926174311021,
+        -1.2375903668686903
+      ],
+      "goal_point": [
+        1.5,
+        1.5
+      ],
+      "geometric_epsilon": 0.025,
+      "samples_per_branch": null,
+      "reliability_epsilon": 0.01,
+      "reliability_source": "goal",
+      "iris_checkpoint": "results/planar3r/obstacle_benchmark/circle_direct_03.npz",
+      "angle_winding_offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "continuous_coverage_certified": false,
+      "global_optimality_certified": false,
+      "solve_mode": "relaxation_rounding",
+      "solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage2_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "stage1_budget_mode": "per_target",
+      "stage1_comparison_solver_settings": {
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_seed": 0,
+        "relative_gap_tolerance": 0.01,
+        "mip_time_limit": 60.0,
+        "mip_relative_gap": 0.01
+      },
+      "reliability_branch": "branch 1",
+      "reliability_branch_count": 1,
+      "reliability_rule": "clipped_ssm_locked_slice_intervals",
+      "reliability_partition_count": 27,
+      "unmerged_reliability_partition_count": 27,
+      "connected_cell_count": 65,
+      "periodic_connections": false,
+      "adjacency_statistics": {
+        "input_region_count": 65,
+        "region_pairs": 2080,
+        "bounding_lp_count": 0,
+        "candidate_intersections": 605,
+        "intersection_lp_count": 605,
+        "directed_edges": 832,
+        "periodic": false,
+        "periodic_directed_edges": 0
+      },
+      "sampling_mode": "fixed_arc_spacing",
+      "ssm_arc_spacing": 0.044,
+      "ssm_branch_arc_lengths": [
+        13.181803926642644
+      ],
+      "ssm_total_arc_length": 13.181803926642644,
+      "ssm_branch_sample_counts": [
+        300
+      ],
+      "sample_refinement_failures": 0,
+      "geometry_cache_hit": true,
+      "objective": "length_only",
+      "graph_task_sha256": "86de8bc189ccdf3ed064bb1e6b12281d50a0b9fcb2382c6b3224744ecee15d99",
+      "hull_targets_sha256": "da16268eea56a750396c3d8efee374391474f4a98031d2535f3c0d1f00113053",
+      "envelope_count": 40,
+      "target_set_count": 13,
+      "actual_sample_count": 300,
+      "region_count": 33,
+      "edge_count": 420,
+      "geometry_seconds": 0.001828912999997101,
+      "envelope_polyline_bounds": [
+        0.01407387522177458,
+        0.0092544949592543,
+        0.01092843831905711,
+        0.009482371415666182,
+        0.013803889098124644,
+        0.013266946816987434,
+        0.016242771114190195,
+        0.021444646479943423,
+        0.00828119641027744,
+        0.009602773100461603,
+        0.010290513235713802,
+        0.006734358064641046,
+        0.009348876056656463,
+        0.00834395813918984,
+        0.024728760725836817,
+        0.007137733700586366,
+        0.007103477076175973,
+        0.022749594125973993,
+        0.01939365807028547,
+        0.01498426889700734,
+        0.014057283662397599,
+        0.00924874689778356,
+        0.010929444940576509,
+        0.009488086087874189,
+        0.013814920422319157,
+        0.013278713226057776,
+        0.016261442256346334,
+        0.021478181306735997,
+        0.008293837544127764,
+        0.009612518754330763,
+        0.01029226056639543,
+        0.006730676427770842,
+        0.009339904803145711,
+        0.008335851745984477,
+        0.024716919468799496,
+        0.0071372930330333385,
+        0.007102983529430542,
+        0.0227391666831705,
+        0.01937259903272498,
+        0.014712471765940238
+      ],
+      "stage1_budget": {
+        "allocation": "one_joint_target_call",
+        "total_max_rounded_paths": 100,
+        "total_max_rounding_trials": 150,
+        "stage2_budget_independent": true
+      },
+      "union_hull_baseline": {
+        "success": false,
+        "method": "one_graph_all_hull_targets_two_stage",
+        "gcs_solve_calls": 1,
+        "solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "global_optimality_certified": false,
+        "input_sha256": "36849aabaea26a3a6fa4fa954a678cd065128b9eb1a7d274a8b784f0c246dc07",
+        "graph_task_sha256": "86de8bc189ccdf3ed064bb1e6b12281d50a0b9fcb2382c6b3224744ecee15d99",
+        "hull_targets_sha256": "da16268eea56a750396c3d8efee374391474f4a98031d2535f3c0d1f00113053",
+        "task": {
+          "type": "position_2D",
+          "goal": [
+            1.5,
+            1.5
+          ]
+        },
+        "path_coordinates": "input_winding_restored",
+        "angle_winding_offsets": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stage2_solver_settings": {
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_seed": 0,
+          "relative_gap_tolerance": 0.01,
+          "mip_time_limit": 60.0,
+          "mip_relative_gap": 0.01
+        },
+        "target_count": 13,
+        "scope": "same_hull_targets_projection_and_fixed_goal_replanning",
+        "stage1_rounding_diagnostics": {
+          "relaxation_success": true,
+          "relaxation_termination": "SolutionResult.kSolutionFound",
+          "relaxation_solver": "MOSEK",
+          "relaxation_solver_details": {
+            "rescode": 0.0,
+            "solution_status": 1.0,
+            "optimizer_time": 0.578139708000009
+          },
+          "rounded_path_count": 100,
+          "successful_rounded_path_count": 100,
+          "max_rounded_paths": 100,
+          "max_rounding_trials": 150,
+          "rounding_trials_attempted": null,
+          "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+          "selected_path_valid": true,
+          "selected_target": 8,
+          "selected_path_cost": 4.976861147183653
+        },
+        "stage1_seconds": 1.6136985919999915,
+        "stage1_region_route": [
+          0,
+          3,
+          12
+        ],
+        "stage1_route_spec": {
+          "regions": [
+            0,
+            3,
+            12
+          ],
+          "shifts": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        },
+        "stage1_waypoints": [
+          [
+            -2.972349782093813,
+            -2.26926174311021,
+            -1.2375903668686903
+          ],
+          [
+            -2.066125947116235,
+            -0.8335004917961444,
+            -1.0087266389648841
+          ],
+          [
+            -0.42402881323201624,
+            1.7680799837961845,
+            -0.5940325002391549
+          ],
+          [
+            -0.3397225891566642,
+            1.9016378371253986,
+            -0.572746301442769
+          ]
+        ],
+        "stage1_cost": 4.976861147183653,
+        "stage1_quality": {
+          "lower_bound": 4.638268776249417,
+          "upper_bound": 4.976861147183653,
+          "absolute_gap": 0.33859237093423644,
+          "relative_gap": 0.07299973056068303,
+          "relative_tolerance": 0.01,
+          "absolute_tolerance": 1e-06,
+          "scope": "fixed_start_to_supplied_target_sets_graph",
+          "within_tolerance": false,
+          "status": "gap_exceeds_tolerance"
+        },
+        "selected_hull_target": 8,
+        "selected_ssm_branch": 0,
+        "projection_seconds": 0.02693601799998646,
+        "status": "projection_failed",
+        "seconds": 1.6408140070000172
+      },
+      "stage1_cost": 4.976861147183653,
+      "stage1_seconds": 1.6136985919999915,
+      "stage1_region_route": [
+        0,
+        3,
+        12
+      ],
+      "selected_hull_target": 8,
+      "stage2_quality": null,
+      "primary_method_executed": false,
+      "stage1_mode": "one_graph_all_hull_targets",
+      "stage1_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 0.578139708000009
+        },
+        "rounded_path_count": 100,
+        "successful_rounded_path_count": 100,
+        "max_rounded_paths": 100,
+        "max_rounding_trials": 150,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 8,
+        "selected_path_cost": 4.976861147183653
+      },
+      "status": "projection_failed",
+      "message": "Only the joint-hull two-stage method was executed.",
+      "total_seconds": 1.6561372919999826,
+      "cost": null,
+      "two_stage_total_seconds": 1.6561372919999826,
+      "plan_wall_seconds": 1.6561573360000068,
+      "recovery": []
+    }
+  },
+  "complete": true,
+  "worker_peak_rss_kib_so_far": 4518308
+}

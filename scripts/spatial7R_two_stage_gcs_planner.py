@@ -15,6 +15,7 @@ from scipy.spatial.transform import Rotation
 
 from scripts import spatial7R_model as model
 from scripts.spatial7R_iris import generate_regions, scene_metadata
+from scripts.ssm_geometry import branch_bounding_box, in_projection
 from scripts.planar3R_bbox_reliability_partition import merge_equal_reliability_boxes, aggregate_branch_recovery, RELIABILITY_RULE
 from scripts.planar3R_iris_regions import load_iris_checkpoint, split_iris_regions, polytope_adjacency
 from scripts.planar3R_ssm_envelopes import build_envelopes, intersect_envelopes, project_to_local_ssm, sample_hull
@@ -75,7 +76,7 @@ def local_reliability_regions(originals, branches, max_cells=MAX_PARTITION_CELLS
     """
     if not 1 <= len(branches) <= 8 or max_cells < 1:
         raise ValueError("Expected one to eight branches and a positive cell budget")
-    bounds = np.array([np.column_stack((b.min(axis=0), b.max(axis=0))) for b in branches])
+    bounds = np.array([branch_bounding_box(b) for b in branches])
     lookup = model.reliability_lookup()
     regions, raw_count, merged_count = [], 0, 0
     for parent_index, parent in enumerate(originals):
@@ -92,7 +93,7 @@ def local_reliability_regions(originals, branches, max_cells=MAX_PARTITION_CELLS
             lower = np.array([cuts[j][i] for j, i in enumerate(intervals)])
             upper = np.array([cuts[j][i+1] for j, i in enumerate(intervals)])
             point = (lower+upper)/2
-            f_sets = tuple(frozenset(j+1 for j in range(7) if b[j, 0] <= point[j] <= b[j, 1]) for b in bounds)
+            f_sets = tuple(frozenset(j+1 for j in range(7) if in_projection(point[j], b[j])) for b in bounds)
             cells.append(dict(lower=lower, upper=upper,
                               **aggregate_branch_recovery(f_sets, lookup)))
         merged = merge_equal_reliability_boxes(cells)

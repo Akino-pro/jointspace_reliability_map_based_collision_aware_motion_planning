@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 import resource
 import signal
 import time
@@ -108,6 +109,9 @@ def recover(result, checkpoint, goal, fallback_seconds, save):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--connectivity-map", action="store_true")
+    parser.add_argument("--require-goal-sample", action="store_true")
+    parser.add_argument("--replay-failures", type=Path, help="Replay both planners on previously unpaired scenes")
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoints", type=Path, help="Optional shared offline IRIS cache directory")
@@ -124,6 +128,13 @@ def main():
     if len(scenes) != 30:
         raise ValueError("Expected the 30 completed frozen scene JSONs")
     scenes = scenes[:args.limit]
+    if args.replay_failures:
+        def unpaired(scene):
+            previous = json.loads((args.replay_failures / (scene["scene"]+".json")).read_text())
+            if not previous["complete"]:
+                raise ValueError("Finish the original run before replay")
+            return not all(m["success"] for m in previous["methods"].values())
+        scenes = [scene for scene in scenes if unpaired(scene)]
     checkpoints = args.checkpoints or args.source
     if any(not (checkpoints / (scene["scene"] + ".npz")).is_file() for scene in scenes):
         raise FileNotFoundError("Missing frozen IRIS checkpoints")
@@ -134,6 +145,12 @@ def main():
                     fallback_seconds=args.fallback_seconds, grid_sizes=list(GRID_SIZES),
                     joint_ids=[1,2,3], progress_fractions=FRACTIONS)
     protocol_file = args.output / "protocol.json"
+    if args.connectivity_map:
+        protocol["connectivity_map"] = "clipped_ssm_locked_slice_intervals"
+    if args.require_goal_sample:
+        protocol["require_goal_sample"] = True
+    if args.replay_failures:
+        protocol["replay_failures"] = str(args.replay_failures)
     if protocol_file.exists() and json.loads(protocol_file.read_text()) != protocol:
         raise ValueError("Output contains a different protocol. Choose a separate output folder.")
     write_json(protocol_file, protocol)
@@ -167,10 +184,14 @@ def main():
                         scene["start"], goal, scene["obstacles"], checkpoint_path=checkpoint,
                         union_hulls_only=True, length_only=method == "length_only",
                         joint_reliabilities=JOINT_RELIABILITIES, geometry_cache=geometry,
+                        connectivity_map=args.connectivity_map,
+                        require_goal_sample=args.require_goal_sample,
                         max_rounded_paths=100, max_rounding_trials=150,
                         stage2_max_rounded_paths=100, stage2_max_rounding_trials=150,
                     )
                     result["plan_wall_seconds"] = time.monotonic() - began
+                    if os.environ.get("PLANAR3R_MOSEK_THREADS"):
+                        result["mosek_threads"] = int(os.environ["PLANAR3R_MOSEK_THREADS"])
                     if result["success"]:
                         result["path_length"], result["mean_path_reliability"] = path_metrics(result["waypoints"], maps[goal])
                     scene["methods"][method] = result
