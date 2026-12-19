@@ -1,8 +1,41 @@
-﻿# 3R 等关节失败概率实验交接
+# 3R 连通性可靠性规划与跨设备实验交接
+
+**2026-12-19 更新。先读本页，再读 [英文方法与论文笔记](PLANAR3R_CONNECTED_METHOD.md) 和 [SSM 修复日志](../SSM_FIX_LOG.md)。** 下面的命令用于下一批统一协议实验，旧日志中的 800/1200 默认预算、旧概率和仅依赖包围盒的目标函数不适用于本批次。
+
+## 当前进度与下一台设备的任务
+
+| 顺序 | 任务 | 完成条件 |
+|---|---|---|
+| 已完成 | 本机修复后 SSM、区间传播、旧 IRIS-NP 覆盖上的双方法首轮 30 组及 12 组复核 | [实验说明](../results/planar3r/ssm_fixed_connected_30/README.md)、[首轮](../results/planar3r/ssm_fixed_connected_30/summary.csv)、[复核](../results/planar3r/ssm_fixed_connected_30_replay/summary.csv)、[合并索引](../results/planar3r/ssm_fixed_connected_30/exploratory_comparison.csv) |
+| 已完成 | 本机 VCC 接口预试 | 两后端在 circle_direct_01 和 rectangle_passage_01 均返回凸区域。尚未测正式覆盖率或据此规划 |
+| 1 | 在内存更充足的 Linux/Drake 设备核对代码、数据和许可，完成独立单组试跑 | 测试、许可实际求解、JSON 和缓存检查通过。测空闲内存并记录容器限制 |
+| 2 | 使用原有 NPZ，30 组从第一组开始统一打开两个新开关 | 每个场景重新运行两法，保留失败。重点查第 20 组 rectangle_direct_05 及第 12 组 circle_passage_02。此步无需等待新 IRIS |
+| 3 | 实现 VCC 批量生成器，再做两个代表场景的覆盖、连通性和资源预试 | 独立输出 NP2、ZO 检查点，先核对碰撞模型、数值安全和图规模，再冻结设置。详见下方 VCC 节 |
+| 4 | 分别生成 30 组 VCC+NP2 和 30 组 VCC+ZO 的三维覆盖，使用同一机器、同一正式命令各跑一次 | 含旧 NP 参考共 3 套覆盖 × 30 场景 × 2 方法，最多 180 条名义轨迹、5400 次锁定。每套单独报告，不跨设备混算耗时 |
+| 5 | 回传并检查 | 按末尾模板登记进度，交回清单、日志、协议、数据、检查点及失败复现信息。先完成 3R 再评估 4R/7R |
+
+### 本机结果的使用范围
+
+首轮只开 `--connectivity-map`。可靠性方法名义成功 26/30，最短路径 19/30，交集为 18 组。另有 11 组至少一边目标投影失败，余下 1 组两边 MOSEK 求解失败。对未配对的 12 组，两法同时增加 `--require-goal-sample` 复核，11 组恢复配对。复核第 8 组起显式设 MOSEK 线程数为 2。下表斜杠两侧按可靠性 GCS、最短路径 GCS 顺序列出，长度单位 rad。
+
+| 数据 | 每法锁定次数 | 纯切片成功 | 加补充成功 | 平均长度 | 运动学 R | 连通性 R |
+|---|---:|---:|---:|---:|---:|---:|
+| 首轮 18 个配对 | 540 | 344 / 168 | 374 / 261 | 6.225 / 5.002 | .853 / .800 | .720 / .475 |
+| 复核新增 11 个配对 | 330 | 211 / 92 | 227 / 173 | 6.177 / 4.987 | .852 / .796 | .721 / .462 |
+| 探索性合计 29 个配对 | 870 | 555 / 260 | 601 / 434 | 6.207 / 4.997 | .852 / .799 | .720 / .470 |
+
+合计纯切片 63.79% 对 29.89%，含补充 69.08% 对 49.89%。后者按场景 26 胜、3 平、0 负。该合计包含事后筛选和线程变化，论文正式主表待统一重跑。不要按成功次数择优挑选批次。旧实验中 297/900 对 321/900 来自不同协议，不宜归因于单一改动。
+
+### 本机故障与下一步诊断
+
+- circle_passage_02 首轮邻接 LP 返回 HiGHS Unknown。现有代码对未知状态改求最小非负统一松弛并复核约束，3 对最大违反量 1.92e-10，小于 1e-8。原始日志前段保留报错，续跑最终查看 retry_exit.txt。
+- rectangle_direct_05 有 88 个节点、2774 条有向边。首轮两边第一阶段求解失败。复核 16 个目标全部通过样本筛选，容器曾出现 exit 137 且 memory.events 的 oom_kill 增加 1，容器上限约 7.57 GiB。降低线程后长度法成功，可靠性法仍 solver_failed。复核最终查看 limited_exit.txt。故障前存在可行路径，不能将可靠性法失败解释成无解，也不能断言内存是全部原因。
+- 新设备先记录同一容差下两阶段 MOSEK 的 termination、rescode、solution_status、optimizer_time、候选数、图规模和内存。若仍失败，另开诊断批次检查模型尺度、冗余约束和数值停滞。主批次保留原记录，不临时改一侧的容差或预算。
+- 仅在复现历史过程时才用 `--replay-failures` 指向首轮目录。正式批次从头对所有场景启用安全样本筛选。若发生事后修复，记录代码版本并另开输出，不将复核写回首轮。
 
 ## 要运行的正式批次
 
-复用原 30 个已完成的 3R 场景和原名义起终点。关节失败概率为 (1/3, 1/3, 1/3)，代码传入关节可靠性 (2/3, 2/3, 2/3)。两种方法都运行原两阶段 GCS，使用同一可靠性分区图、目标集合、MOSEK 相对锥间隙容差 1e-4、每阶段 100 条候选路径 / 150 次采样上限。长度基线把边的长度权重设为 1。新概率会改变 R 数值以及等 R 区域合并，因此以本轮两种方法共享的图为配对约束，不要求与旧概率的加权图哈希相同。
+复用原 30 个已完成的 3R 场景和原名义起终点。关节失败概率为 (1/3, 1/3, 1/3)，代码传入关节可靠性 (2/3, 2/3, 2/3)。两种方法都运行原两阶段 GCS，使用同一可靠性分区图、目标集合、MOSEK 相对锥间隙容差 1e-4、每阶段 100 条候选路径 / 150 次采样上限。长度基线把边的长度权重设为 1。新批次通过锁定角可恢复区间直接划分各 IRIS 父区域，按具体关节集合赋分。每套覆盖内两种方法共享图和目标集合，跨覆盖无需相同。
 
 故障条件为各自名义轨迹累计弧长的 1/11 到 10/11，每处分别锁定 J1、J2、J3。每种方法最多 900 次恢复试验。恢复优先用现有 IRIS 切片图进行最短路径 GCS。只有存在安全目标但切片图没有连接时才启用网格后备。后备固定锁定角和两个端点，按 121、301 网格依次搜索并验证路径，默认每次 0.5 秒 Linux 计时器预算（含网格搜索和验证）。原生扩展调用可能延迟 Python 信号处理，程序记录实际时间，超过预算的结果不会按成功计入。后备路径是验证过的可行折线，没有再进行额外 GCS 优化。不要把后备路径长度与最短恢复路径混称。正常恢复不会重建二维 IRIS。
 
@@ -18,30 +51,82 @@
 - 另一台机器需要自己的可用 MOSEK license，按授权要求挂载，设置 MOSEKLM_LICENSE_FILE。不要传许可证到 Git。记录机器 CPU、物理内存、Docker 内存/CPU 限制、Drake 和 MOSEK 版本。正式结果需要同机器两法配对。
 - 先用 --limit 1 在独立目录试跑，确认两法成功写入 JSON，第二种方法的 geometry_cache_hit 为 true，输出中包含 slice_success 和 total_online_seconds。不要把试跑目录用于正式批次。
 
+### 同步清单
+
+复制当前工作树中 scripts/、gcs/、tests/、config/、docs/、SSM_FIX_LOG.md 及两个输入目录，保留项目根目录的 Python 模块和包结构。同步新增的 ssm_geometry.py、planar3R_ssm_interval_audit.py、planar3R_merge_audit.py、planar3R_vcc_probe.py、summarize_planar3R_connected.py、tests/test_planar3r_connected.py 和所有修改过的求解器文件。不要依赖旧 Git HEAD。历史复核需另带两个 ssm_fixed_connected_30* 目录和 results/planar3r/planar3r_ssm_interval_audit.csv。排除 licenses/、*.lic、虚拟环境、归档和机器私有配置。不要交换认证信息。可用 config/Dockerfile.drake 从仓库根目录构建 Linux 镜像。
+
+[冻结输入校验清单](PLANAR3R_FROZEN_INPUTS.sha256) 包含 30 个 JSON 和 30 个 NPZ 的原始字节摘要。直接复制输入，避免工具自动转换 JSON 换行。若摘要不一致，先对比文件和来源。代码迭代后也要留下 Git diff 与未跟踪文件的副本。
+
+本机在临时目录验证了下面的单组流程，四组测试共 50 项，circle_direct_01 两法均生成 30 条恢复记录，共用缓存且两份 CSV 均存在。样本筛选生效后的含补充结果为 19/30 对 7/30，仅作验收参考，不要求另一台机器逐值相同。
+
 ## 容器命令
 
 在仓库已挂载成 /workspace、许可证已可用的 Linux 容器内执行：
 
-```sh
+下列命令采用统一的 2 线程作为建议起点。可在预试后一次性确定不同配置，整套正式对照中保持一致。镜像默认工作目录为 /workspace。使用专用 Bash 终端，先设置设备自己的 MOSEKLM_LICENSE_FILE。
+
+```bash
+set -euo pipefail
 cd /workspace
-python3 -c 'from pydrake.solvers import MosekSolver; s=MosekSolver(); print(s.available(), s.enabled())'
+sha256sum --quiet -c docs/PLANAR3R_FROZEN_INPUTS.sha256
+export MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 MALLOC_ARENA_MAX=2 PLANAR3R_MOSEK_THREADS=2
+src=results/planar3r/obstacle_benchmark_gap1e4_lock10
+np=results/planar3r/obstacle_benchmark
+base=results/planar3r/formal_connected_v1
+mkdir -p "$base"
+python3 -B - <<'PY'
+import json, sys, importlib.metadata as md
+from pathlib import Path
+from scripts.planar3R_iris_regions import load_iris_checkpoint
+from pydrake.planning import IrisFromCliqueCoverOptions, IrisNp2Options, IrisZoOptions
+from pydrake.solvers import MosekSolver
+print(sys.version, md.version("drake"))
+s = MosekSolver()
+assert s.available() and s.enabled() and s.AcquireLicense() is not None
+root = Path("results/planar3r")
+files = sorted((root/"obstacle_benchmark_gap1e4_lock10").glob("*_??.json"))
+assert len(files) == 30
+for file in files:
+    d = json.loads(file.read_text())
+    polys, meta = load_iris_checkpoint(root/"obstacle_benchmark"/(file.stem+".npz"))
+    assert d["complete"] and file.stem == d["scene"] and d["goal"] == [1.5, 1.5]
+    assert d["obstacles"] == meta["model"]["obstacles"] and polys
+print("30 paired inputs verified")
+PY
+for t in test_ssm_periodic_projection test_planar3r_connected test_iris_regions test_two_stage_gcs; do
+  python3 -B -m unittest discover -s tests -p "$t.py"
+done
 
-python3 -u -m scripts.planar3R_equal_failure_benchmark \
-  --source results/planar3r/obstacle_benchmark_gap1e4_lock10 \
-  --checkpoints results/planar3r/obstacle_benchmark \
-  --output results/planar3r/equal_failure_smoke_other_pc --limit 1
-
-out=results/planar3r/obstacle_benchmark_equal_failure
-mkdir -p "$out"
-set -o pipefail
-python3 -u -m scripts.planar3R_equal_failure_benchmark \
-  --source results/planar3r/obstacle_benchmark_gap1e4_lock10 \
-  --checkpoints results/planar3r/obstacle_benchmark \
-  --output "$out" 2>&1 | tee -a "$out/run.log"
-status=$?
-printf '%s\n' "$status" > "$out/exit_code.txt"
-python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | tee "$out/summary.txt"
+run_connected() {
+  local checkpoints="$1" out="$2" rc
+  shift 2
+  mkdir -p "$out"
+  if python3 -B -u -m scripts.planar3R_equal_failure_benchmark \
+      --source "$src" --checkpoints "$checkpoints" --output "$out" \
+      --connectivity-map --require-goal-sample --fallback-seconds 0.5 "$@" \
+      2>&1 | tee -a "$out/run.log"; then
+    rc=0
+  else
+    rc=$?
+  fi
+  echo "$rc" > "$out/exit_code.txt"
+  if ((rc != 0)); then return "$rc"; fi
+  python3 -B -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | tee "$out/summary.txt"
+  cp "$out/summary.csv" "$out/obstacle_summary.csv"
+  python3 -B -m scripts.summarize_planar3R_connected "$out" | tee "$out/connected_summary.txt"
+}
+run_connected "$np" "$base/smoke_np" --limit 1
 ```
+
+检查试跑后，在同一 Bash 会话中执行。下方两套 VCC 命令仅在对应目录有全部同名 NPZ 后执行。
+
+```bash
+run_connected "$np" "$base/np"
+# run_connected "$base/checkpoints_np2" "$base/np2"
+# run_connected "$base/checkpoints_zo" "$base/zo"
+```
+
+两个汇总器都写 summary.csv。上述顺序先另存 obstacle_summary.csv，最后保留连通性版本。逐场景 JSON 的 mean_path_reliability 来自原运动学地图，论文中的连通性均值用 summary.csv 的 connected_R。连通性汇总器依赖当前代码和原相对路径下的检查点，结果回传时一并保留。若切换脚本、输入或线程设置，使用新的输出根目录。protocol.json 未覆盖全部环境变量和文件内容。
 
 用 Bash 执行以上命令。中断后以完全相同的参数和目录重跑，可以保留已写入的名义和恢复记录。运行期间不要对同一个目录启动第二个进程。日志中的 COMPLETE 表示该场景已跑完两种方法。不要在看到正式结果后改变默认预算再覆盖原输出。需做切片-only 对照时，同一批记录已经保存 slice_success，可直接统计，无需重跑。设 --fallback-seconds 0 的独立运行只用于验证或时间对照。
 
@@ -55,7 +140,19 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 - 历史基准：旧概率的纯切片恢复为 297/900 对 321/900；独立网格诊断补证后为 488/900 对 444/900。该诊断没有 0.5 秒在线预算，不能直接代替这次正式结果。逐次重建二维 IRIS 的旧批次已按用户要求停止，不需要恢复。
 
 
-## 附加对照：VCC + IRIS-NP2 vs. VCC + IRIS-ZO
+## 新设备离线覆盖对照：VCC + IRIS-NP2 vs. VCC + IRIS-ZO
+
+现有 scripts/planar3R_vcc_probe.py 只做兼容性检查，不写 NPZ。Drake 入口在 pydrake.planning。以下命令复现本机试验，不与正式在线计时并行。
+
+```bash
+for scene in circle_direct_01 rectangle_passage_01; do
+  for backend in np2 zo; do
+    python3 -B -m scripts.planar3R_vcc_probe "$scene" "$backend" 2>&1 | tee "$base/probe_${scene}_${backend}.log"
+  done
+done
+```
+
+预试设置为 seed 31000、单线程、35 个可见性采样点、单轮 VCC 和单轮膨胀、边检查步长 0.02、配置空间裕度 0.02。每个场景用 500 个共同位形抽查解析与 Drake 碰撞判定。本机四次各返回一个区域，圆形场景 NP2 有最近碰撞子问题求解警告。正式覆盖预算尚未确定。批量程序要保存后端、随机种子、停止条件、实际停止原因、求解警告、用时和内存，使用独立随机样本检验每套区域并排查误收的碰撞点。区域数相同不能说明无碰撞覆盖相同。检查固定起点、目标样本覆盖和起点分量，避免只比较总体积。
 
 目的：在允许较高离线开销的前提下，测试使用哪种凸区域膨胀后端，能够用相近的区域预算得到更好的锁定切片连通性，并控制后续 GCS 的时间和峰值内存。VCC 指 Drake 的 IrisInConfigurationSpaceFromCliqueCover。两种后端分别使用 IrisNp2Options 和 IrisZoOptions。此项是待跑实验，当前等失败概率脚本已支持读取外部检查点，仓库尚无批量 VCC 检查点生成入口。
 
@@ -71,7 +168,7 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 
 ## 接手速查：代码、数据和验证
 
-### 先认清三套结果
+### 较早的实验与输入来源
 
 | 目录 | 用途 |
 | --- | --- |
@@ -82,6 +179,8 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 | archive/planar3r_superseded_20261218/obstacle_benchmark_fresh_locked_iris/ | 已人工停止的在线重算二维 IRIS 尝试。可能有未完成场景，不能作为 30 组结果。 |
 
 ### 从输入到结果的入口
+
+新增的连通性实现位于 `planar3R_ssm_interval_audit.py`，包含 `recovery_intervals`、`propagate` 和 `connected_regions`。它从 `planar3R_merge_audit.py` 导入 `overlaps` 做 LP 投影。旧脚本 main 的 0.25° 扫描不参与当前正式流程。运行审计模块本身会写固定路径的历史验证 CSV，正式跑批无需先执行审计。
 
 | 模块 | 查这里可以回答什么 |
 | --- | --- |
@@ -105,3 +204,16 @@ python3 -m scripts.summarize_planar3R_obstacle_benchmark "$out" --write-csv | te
 建议接手当天先完成一组验收，再开完整批次。完整运行后检查退出码为 0、汇总为 30 个完成场景，再比较方法；若中断，先保留日志并用同一协议续跑。
 
 
+
+
+## 跨设备进度登记
+
+下一设备状态为待启动。每次暂停或交回时在此按日期新增一行，保留旧行。用独立批次目录，避免同步时两台设备写同一 JSON。进度以 complete 为准，个别名义失败可同时有 complete=true。
+
+| 日期 / 设备 | 协议与阶段 | 完成 / 配对 | 异常 | 下一项 | 结果路径 |
+|---|---|---|---|---|---|
+| 2026-12-19 本机 | 原 NP，连通性首轮 | 30/18 | 11 组投影、1 组求解 | 已复核 | results/planar3r/ssm_fixed_connected_30 |
+| 2026-12-19 本机 | 原 NP，筛选复核 | 12/11 | 第 20 组仍单侧失败 | 统一协议重跑 | results/planar3r/ssm_fixed_connected_30_replay |
+| 待填 / 新设备 | 固定两开关，原 NP | 0/0 | 待测 | 试跑后正式执行 | results/planar3r/formal_connected_v1/np |
+
+同时记录机器、日期及时区、Git 版本和未提交补丁与新增文件、输入及 NPZ 校验值、命令、线程、镜像、许可证可用性、CPU 与容器内存限制、开始结束时间、峰值内存、最后完整场景、下一个场景、故障原因及续跑命令。每次同步回传协议和原始 JSON，不能只传均值。保留原始失败记录和复核的关联。完成三套后，分别列每套可配对数，再给三套共同成功场景的横向比较，避免分母变化被误读为收益。

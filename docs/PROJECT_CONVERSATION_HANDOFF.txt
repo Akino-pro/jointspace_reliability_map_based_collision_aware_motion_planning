@@ -1,16 +1,44 @@
 PROJECT AND CONVERSATION HANDOFF
-Updated: 2026-10-30
+Updated: 2026-12-19
 Language: English, following the user's instruction that project documentation be in English.
 
-AUTHORITATIVE CURRENT SNAPSHOT -- 2026-10-30
-==========================================
-Read this snapshot FIRST. It supersedes older statements below about default
-methods, budgets, theory-only status, and whether code/experiments exist.
-The older chronological record is preserved, not deleted. Paths below are
-relative to the repository root unless explicitly absolute. Detailed JSON,
-CSV, logs, validation and reproduction commands remain in the linked reports.
-No benchmark was rerun just to write this handoff. No commit or push was made.
+START HERE FOR THE 3R STUDY  |  2026-12-19
+============================================
+Read docs/PLANAR3R_EQUAL_FAILURE_HANDOFF.md for the next-device queue,
+commands, output directories, checks and progress table. Read
+docs/PLANAR3R_CONNECTED_METHOD.md for the current mathematical model,
+algorithm, evidence and limitations. See SSM_FIX_LOG.md before using old maps.
+The October chronology below remains useful for earlier work. These December
+instructions take precedence for the 3R experiment.
 
+Current baseline uses frozen IRIS-NP geometry, corrected ordered goal samples,
+clipped SSM intervals, locked-slice connectivity propagation and shared GCS
+cells. Both objectives use two full solves, 100 paths / 150 trials per stage,
+MOSEK relative conic gap 1e-4, three equal failure probabilities of 1/3,
+ten interior arc fractions per joint, and a 0.5 s grid fallback per eligible
+lock. Preserve pure slice results separately. The old default CLI alone does
+not select this protocol.
+
+Local results under results/planar3r/ssm_fixed_connected_30 and its _replay
+sibling are exploratory. The first run paired 18/30 scenes. Requiring a safe
+target sample recovered another 11/12 pairs. In 29 pairs, connected versus
+length-only GCS recovered 555 vs 260 of 870 by slicing, 601 vs 434 including
+fallback. rectangle_direct_05 remains unpaired. Keep the failures, selection
+history and thread change visible. Do not present this as a uniform 30-pair
+study. The manuscript is in overleaf paper/main.tex.
+
+Next device: use one frozen protocol with --connectivity-map and
+--require-goal-sample on ALL 30 scenes from scratch. First run original NP.
+Implement batch VCC export, validate on circle_direct_01 and
+rectangle_passage_01, then compare VCC+NP2 and VCC+ZO under matched budgets.
+scripts/planar3R_vcc_probe.py only checks compatibility. A larger memory
+allocation is recommended after an OOM in the 7.57 GiB container. No new
+device run or formal VCC comparison has been completed. Synchronize the
+actual working tree including new scripts and frozen inputs. Keep credentials
+local. Record each new run in the handoff progress table.
+
+HISTORICAL SNAPSHOT  |  2026-10-30
+==================================
 1. CURRENT USER DECISIONS AND DEFAULTS
 - User adopted union-hull as the primary 3R experiment, 800 paths / 1200 trial
   caps in BOTH stages. scripts/planar3R_two_stage_gcs_planner.py CLI now defaults
