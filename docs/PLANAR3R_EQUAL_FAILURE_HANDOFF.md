@@ -2,13 +2,39 @@
 
 **2026-12-19 更新。先读本页，再读 [英文方法与论文笔记](PLANAR3R_CONNECTED_METHOD.md) 和 [SSM 修复日志](../SSM_FIX_LOG.md)。** 下面的命令用于下一批统一协议实验，旧日志中的 800/1200 默认预算、旧概率和仅依赖包围盒的目标函数不适用于本批次。
 
+## 什么时候交给 9950X3D 工作站运行
+
+**2026-12-19 验收通过，正式批次尚未开始。** 下文“本机首轮”和“本机复核”指原设备（容器上限约 7.57 GiB）。9950X3D 是接手实验的 Linux 工作站，另有项目共用。派发前先核实实时负载，避免两台机器重复启动同一批次。
+
+| 工作类型 | 建议安排 |
+|---|---|
+| 代码修改、单元测试、已有 JSON/CSV 分析、绘图和论文整理 | 在原设备完成即可。 |
+| 原设备出现 OOM、图规模接近第 20 组（88 节点、2774 条有向边）、VCC 新覆盖规模未知 | 优先交给 9950X3D 做独立预试或诊断，记录峰值 RSS 和求解器状态。内存增加不能保证消除数值故障。 |
+| 原 NP 的 30 组正式重跑、VCC 两场景预试、NP2 和 ZO 批量生成及正式对照 | 优先在 9950X3D 排期。三套正式对照留在同一设备，固定线程和协议。若资源紧张，等待空闲或在该设备续跑，不跨机拼接计时。 |
+
+### 工作站配置与可用资源
+
+| 项目 | 9950X3D 工作站 |
+|---|---|
+| 系统与 CPU | Ubuntu 22.04.5 LTS，x86_64，Linux 6.8.0-149-generic，AMD Ryzen 9 9950X3D，16 核 32 线程 |
+| 内存与磁盘 | 系统可见内存 60 GiB，交换空间 2 GiB。项目所在 NVMe 分区 3.7 TiB |
+| GPU | NVIDIA GeForce RTX 5090，驱动报告 32607 MiB 显存。当前 3R GCS / MOSEK 任务主要使用 CPU 和系统内存，无需预留 GPU |
+| 运行环境 | 原生 Linux 独立虚拟环境，无 Docker 容器。Python 3.12.13，Drake 1.60.0，MOSEK 11.1.11。与下文原设备镜像版本不同 |
+| 科学计算依赖 | NumPy 2.5.5，SciPy 1.18.1，NetworkX 3.7，Shapely 2.2.0，trimesh 5.1.1，Matplotlib 3.11.2 |
+| 本机启动 | 在仓库根目录执行 `source ~/.venvs/planar3r-drake/activate-planar3r.sh`，沿用下文批次参数，跳过容器的 `cd /workspace`。激活脚本和许可证仅保留在工作站 |
+| 并发设置 | 本项目一次一个实验进程，`PLANAR3R_MOSEK_THREADS=2`、`OPENBLAS_NUM_THREADS=1`、`MALLOC_ARENA_MAX=2`、`MPLBACKEND=Agg` |
+
+**共享内存安排。** 2026-12-19 17:55 EST 快照显示约 39 GiB 可用内存、1.2 TiB 剩余磁盘。每次开跑前用 `free -h` 查看 available，用 `df -h .` 复查磁盘。建议给系统和另一项目至少保留 12 GiB 可用内存，另留运行波动余量。预计峰值放不下时推迟，峰值未知时先单场景监测。运行中若可用内存低于 12 GiB，停止本项目进程并保留已写入的记录，勿操作另一项目。此阈值是调度建议，基准脚本未内置自动停机。
+
+**实测依据。** 代码 `5430327`，60 份冻结输入校验通过，MOSEK 许可及混合整数锥求解通过，指定测试 50/50 通过。原 NP 双开关单组 `circle_direct_01`（56 节点、1156 条有向边）用时 35.95 秒，进程峰值 RSS 3.34 GiB，两法名义成功，第二法命中缓存。纯切片为 19/30 与 6/30，含后备为 19/30 与 7/30。该峰值仅适用于本次验收，不能作为第 20 组、VCC 或整批上限。试跑目录保留在工作站，正式实验从第一组另开目录。
+
 ## 当前进度与下一台设备的任务
 
 | 顺序 | 任务 | 完成条件 |
 |---|---|---|
 | 已完成 | 本机修复后 SSM、区间传播、旧 IRIS-NP 覆盖上的双方法首轮 30 组及 12 组复核 | [实验说明](../results/planar3r/ssm_fixed_connected_30/README.md)、[首轮](../results/planar3r/ssm_fixed_connected_30/summary.csv)、[复核](../results/planar3r/ssm_fixed_connected_30_replay/summary.csv)、[合并索引](../results/planar3r/ssm_fixed_connected_30/exploratory_comparison.csv) |
 | 已完成 | 本机 VCC 接口预试 | 两后端在 circle_direct_01 和 rectangle_passage_01 均返回凸区域。尚未测正式覆盖率或据此规划 |
-| 1 | 在内存更充足的 Linux/Drake 设备核对代码、数据和许可，完成独立单组试跑 | 测试、许可实际求解、JSON 和缓存检查通过。测空闲内存并记录容器限制 |
+| 1 已完成 | 9950X3D 工作站核对代码、数据和许可，完成独立单组试跑 | 测试、许可实际求解、JSON 和缓存检查通过。资源记录见上表 |
 | 2 | 使用原有 NPZ，30 组从第一组开始统一打开两个新开关 | 每个场景重新运行两法，保留失败。重点查第 20 组 rectangle_direct_05 及第 12 组 circle_passage_02。此步无需等待新 IRIS |
 | 3 | 实现 VCC 批量生成器，再做两个代表场景的覆盖、连通性和资源预试 | 独立输出 NP2、ZO 检查点，先核对碰撞模型、数值安全和图规模，再冻结设置。详见下方 VCC 节 |
 | 4 | 分别生成 30 组 VCC+NP2 和 30 组 VCC+ZO 的三维覆盖，使用同一机器、同一正式命令各跑一次 | 含旧 NP 参考共 3 套覆盖 × 30 场景 × 2 方法，最多 180 条名义轨迹、5400 次锁定。每套单独报告，不跨设备混算耗时 |
@@ -208,12 +234,13 @@ done
 
 ## 跨设备进度登记
 
-下一设备状态为待启动。每次暂停或交回时在此按日期新增一行，保留旧行。用独立批次目录，避免同步时两台设备写同一 JSON。进度以 complete 为准，个别名义失败可同时有 complete=true。
+新设备已完成独立单组验收，正式批次待启动。每次暂停或交回时在此按日期新增一行，保留旧行。用独立批次目录，避免同步时两台设备写同一 JSON。进度以 complete 为准，个别名义失败可同时有 complete=true。
 
 | 日期 / 设备 | 协议与阶段 | 完成 / 配对 | 异常 | 下一项 | 结果路径 |
 |---|---|---|---|---|---|
 | 2026-12-19 本机 | 原 NP，连通性首轮 | 30/18 | 11 组投影、1 组求解 | 已复核 | results/planar3r/ssm_fixed_connected_30 |
 | 2026-12-19 本机 | 原 NP，筛选复核 | 12/11 | 第 20 组仍单侧失败 | 统一协议重跑 | results/planar3r/ssm_fixed_connected_30_replay |
-| 待填 / 新设备 | 固定两开关，原 NP | 0/0 | 待测 | 试跑后正式执行 | results/planar3r/formal_connected_v1/np |
+| 2026-12-19 / Ryzen 9950X3D | Native Linux smoke, NP, both flags, MOSEK 2 threads | 1/1 | 50 tests passed, license solve passed, peak RSS 3.34 GiB, 35.95 s | Check available memory before formal runs | results/planar3r/formal_connected_v1/smoke_np |
+| 待填 / 新设备 | 固定两开关，原 NP | 0/0 | 待测 | 从第一组正式执行 | results/planar3r/formal_connected_v1/np |
 
 同时记录机器、日期及时区、Git 版本和未提交补丁与新增文件、输入及 NPZ 校验值、命令、线程、镜像、许可证可用性、CPU 与容器内存限制、开始结束时间、峰值内存、最后完整场景、下一个场景、故障原因及续跑命令。每次同步回传协议和原始 JSON，不能只传均值。保留原始失败记录和复核的关联。完成三套后，分别列每套可配对数，再给三套共同成功场景的横向比较，避免分母变化被误读为收益。

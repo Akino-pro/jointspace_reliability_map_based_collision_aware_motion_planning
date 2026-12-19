@@ -4,6 +4,13 @@ Language: English, following the user's instruction that project documentation b
 
 START HERE FOR THE 3R STUDY  |  2026-12-19
 ============================================
+The Ryzen 9 9950X3D workstation passed all 50 tests, a licensed MOSEK
+solve and the original NP smoke run. See the first section of
+docs/PLANAR3R_EQUAL_FAILURE_HANDOFF.md for hardware, software, measured
+memory use and scheduling guidance. Another project shares this host.
+Check live available RAM before assigning a run and reserve at least
+12 GiB for other work. The benchmark does not enforce that reserve.
+
 Read docs/PLANAR3R_EQUAL_FAILURE_HANDOFF.md for the next-device queue,
 commands, output directories, checks and progress table. Read
 docs/PLANAR3R_CONNECTED_METHOD.md for the current mathematical model,
@@ -32,8 +39,8 @@ Next device: use one frozen protocol with --connectivity-map and
 Implement batch VCC export, validate on circle_direct_01 and
 rectangle_passage_01, then compare VCC+NP2 and VCC+ZO under matched budgets.
 scripts/planar3R_vcc_probe.py only checks compatibility. A larger memory
-allocation is recommended after an OOM in the 7.57 GiB container. No new
-device run or formal VCC comparison has been completed. Synchronize the
+allocation is recommended after an OOM in the 7.57 GiB container. The new
+device has completed only the smoke run. Formal batches are pending. Synchronize the
 actual working tree including new scripts and frozen inputs. Keep credentials
 local. Record each new run in the handoff progress table.
 
