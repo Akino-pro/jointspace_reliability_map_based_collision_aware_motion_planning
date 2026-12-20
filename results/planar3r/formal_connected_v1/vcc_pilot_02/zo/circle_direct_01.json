@@ -1,0 +1,73 @@
+{
+  "backend": "zo",
+  "faces": [
+    21,
+    24,
+    18,
+    19,
+    16,
+    15,
+    9,
+    19
+  ],
+  "generation_peak_rss_kib": 386132,
+  "generation_seconds": 70.71205807221122,
+  "model": {
+    "geometry_version": 2,
+    "link_lengths": [
+      1,
+      1,
+      1
+    ],
+    "link_radius": 0.02,
+    "obstacles": [
+      {
+        "center": [
+          0.8096845911445646,
+          0.797976405833678
+        ],
+        "radius": 0.15595529253245813,
+        "type": "circle"
+      }
+    ],
+    "self_collision": false
+  },
+  "rounds": [
+    {
+      "coverage": 0.4929314483862363,
+      "retained": 1,
+      "returned": 1,
+      "round": 1
+    },
+    {
+      "coverage": 0.7628700986929848,
+      "retained": 3,
+      "returned": 3,
+      "round": 2
+    },
+    {
+      "coverage": 0.8543611629767938,
+      "retained": 8,
+      "returned": 8,
+      "round": 3
+    }
+  ],
+  "scene": "circle_direct_01",
+  "settings": {
+    "budget": 8,
+    "drake": "1.60.0",
+    "edge_step": 0.02,
+    "epsilon": 0.0005,
+    "generator_sha256": "38975e81181adcd453d700ff3db98ead6faaa3c0ffd6e96c9659f3ee377274cf",
+    "iterations": 3,
+    "margin": 0.06,
+    "points": 70,
+    "rounds": 8,
+    "seed": 31000,
+    "threads": 1,
+    "threshold": 0.9
+  },
+  "stop_reason": "region_budget",
+  "warnings": [],
+  "bytes": 7228
+}

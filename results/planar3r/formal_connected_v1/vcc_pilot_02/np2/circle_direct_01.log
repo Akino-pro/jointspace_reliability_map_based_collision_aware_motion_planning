@@ -1,0 +1,32 @@
+INFO:drake:Allocating contexts to support implicit context parallelism 1
+INFO:drake:Current Fraction of Domain Covered = 0
+INFO:drake:IrisFromCliqueCover Iteration 1/1
+INFO:drake:IrisNp2 iteration 0
+{'round': 1, 'returned': 1, 'retained': 1, 'coverage': 0.4942651373699653}
+INFO:drake:IrisFromCliqueCover Iteration 1/1
+INFO:drake:IrisNp2 iteration 0
+INFO:drake:IrisNp2 iteration 0
+INFO:drake:IrisNp2 iteration 1
+INFO:drake:IrisNp2 iteration 2
+{'round': 2, 'returned': 3, 'retained': 3, 'coverage': 0.7690050680181382}
+INFO:drake:IrisFromCliqueCover Iteration 1/1
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 6 out of 7 closest collision programs solved successfully (14.285714285714285% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+WARNING:drake:IrisNp2 WARNING, only 1 out of 2 closest collision programs solved successfully (50% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 8 out of 10 closest collision programs solved successfully (20% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+WARNING:drake:IrisNp2 WARNING, only 2 out of 3 closest collision programs solved successfully (33.33333333333333% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 2 out of 3 closest collision programs solved successfully (33.33333333333333% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+{'round': 3, 'returned': 6, 'retained': 6, 'coverage': 0.8572952787409976}
+INFO:drake:IrisFromCliqueCover Iteration 1/1
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 5 out of 7 closest collision programs solved successfully (28.57142857142857% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+WARNING:drake:IrisNp2 WARNING, only 1 out of 7 closest collision programs solved successfully (85.71428571428571% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 0
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 5 out of 9 closest collision programs solved successfully (44.44444444444444% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 7 out of 9 closest collision programs solved successfully (22.22222222222222% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 0
+{'round': 4, 'returned': 11, 'retained': 8, 'coverage': 0.8973059482528675}

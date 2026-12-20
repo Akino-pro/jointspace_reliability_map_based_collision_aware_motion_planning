@@ -1,0 +1,91 @@
+{
+  "backend": "np2",
+  "faces": [
+    11,
+    10,
+    14,
+    10,
+    9,
+    8,
+    10
+  ],
+  "generation_peak_rss_kib": 327104,
+  "generation_seconds": 14.75901576410979,
+  "model": {
+    "geometry_version": 2,
+    "link_lengths": [
+      1,
+      1,
+      1
+    ],
+    "link_radius": 0.02,
+    "obstacles": [
+      {
+        "angle": 0.3934656287825571,
+        "center": [
+          0.8319974264053387,
+          1.0562103397492268
+        ],
+        "size": [
+          0.30167790892869417,
+          0.233800379419738
+        ],
+        "type": "rectangle"
+      },
+      {
+        "angle": 1.7642343442670665,
+        "center": [
+          1.080163475243359,
+          0.7972544269001696
+        ],
+        "size": [
+          0.2590347874071978,
+          0.20075196024057831
+        ],
+        "type": "rectangle"
+      }
+    ],
+    "self_collision": false
+  },
+  "rounds": [
+    {
+      "coverage": 0.5410576667552485,
+      "retained": 2,
+      "returned": 2,
+      "round": 1
+    },
+    {
+      "coverage": 0.8174328992824874,
+      "retained": 3,
+      "returned": 3,
+      "round": 2
+    },
+    {
+      "coverage": 0.9027371777836832,
+      "retained": 7,
+      "returned": 7,
+      "round": 3
+    }
+  ],
+  "scene": "rectangle_passage_01",
+  "settings": {
+    "budget": 8,
+    "drake": "1.60.0",
+    "edge_step": 0.02,
+    "epsilon": 0.0005,
+    "generator_sha256": "38975e81181adcd453d700ff3db98ead6faaa3c0ffd6e96c9659f3ee377274cf",
+    "iterations": 3,
+    "margin": 0.06,
+    "points": 70,
+    "rounds": 8,
+    "seed": 31000,
+    "threads": 1,
+    "threshold": 0.9
+  },
+  "stop_reason": "coverage_threshold",
+  "warnings": [
+    "WARNING:drake:IrisNp2 WARNING, only 3 out of 4 closest collision programs solved successfully (25% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 4 out of 5 closest collision programs solved successfully (20% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead."
+  ],
+  "bytes": 4824
+}

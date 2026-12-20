@@ -1,0 +1,183 @@
+Using Python 3.12.13 environment at: /home/yuchen/.venvs/planar3r-drake
+2026-12-20 11:58:52.400005-05:00 ['/home/yuchen/.venvs/planar3r-drake/bin/python', '-B', '-u', '-m', 'scripts.planar3R_equal_failure_benchmark', '--source', 'results/planar3r/obstacle_benchmark_gap1e4_lock10', '--checkpoints', 'results/planar3r/formal_connected_v1/vcc_pilot_07/np2', '--scenes', 'circle_direct_01', 'rectangle_passage_01', '--output', 'results/planar3r/formal_connected_v1/vcc_pilot_07/online_np2', '--connectivity-map', '--require-goal-sample', '--fallback-seconds', '0.5']
+SCENE 1/2 circle_direct_01
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 41 free regions, 528 directed edges; 300 SSM samples, 10 targets
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 2 duplicate paths.
+NOMINAL circle_direct_01 reliability success
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 41 free regions, 528 directed edges; 300 SSM samples, 10 targets
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 3 duplicate paths.
+NOMINAL circle_direct_01 length_only success
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+RECOVERY circle_direct_01 reliability 18/30 slice_only=18
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+Post-failure GCS: 2 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+RECOVERY circle_direct_01 length_only 9/30 slice_only=6
+COMPLETE 1/2 circle_direct_01
+SCENE 2/2 rectangle_passage_01
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 48 free regions, 818 directed edges; 300 SSM samples, 7 targets
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 1 duplicate paths.
+NOMINAL rectangle_passage_01 reliability success
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 48 free regions, 818 directed edges; 300 SSM samples, 7 targets
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+NOMINAL rectangle_passage_01 length_only success
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+RECOVERY rectangle_passage_01 reliability 20/30 slice_only=14
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 5 unique paths, discarded 295 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 3 unique paths, discarded 297 duplicate paths.
+RECOVERY rectangle_passage_01 length_only 16/30 slice_only=6
+COMPLETE 2/2 rectangle_passage_01
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+
+Completed scenes: 2; nominal records: 4; paired outcomes: {'both_success': 2, 'reliability_only': 0, 'length_only': 0, 'both_fail': 0}
+reliability: nominal 2/2, recovery 38/60 attempted, end-to-end 38/60 scheduled
+  jointly successful n=2; mean length=6.145527; mean reliability=0.834558; paired recovery=38/60
+length_only: nominal 2/2, recovery 25/60 attempted, end-to-end 25/60 scheduled
+  jointly successful n=2; mean length=4.874443; mean reliability=0.793155; paired recovery=25/60
+reliability: slice-only 32/60; fallback rescued 6/12; timeouts 0; online p95=0.177s; max=0.214s
+length_only: slice-only 12/60; fallback rescued 13/28; timeouts 0; online p95=0.211s; max=0.215s
+reliability 2 / 2 {'slice_success': 32, 'recovered': 38, 'trials': 60} {'length': 6.14553, 'kinematic_R': 0.83456, 'connected_R': 0.61248, 'plan_s': 6.42249, 'cells': 64.0, 'nodes': 44.5, 'edges': 673.0}
+length_only 2 / 2 {'slice_success': 12, 'recovered': 25, 'trials': 60} {'length': 4.87444, 'kinematic_R': 0.79315, 'connected_R': 0.33281, 'plan_s': 4.71017, 'cells': 64.0, 'nodes': 44.5, 'edges': 673.0}
+67 checked, 0 requiring inspection

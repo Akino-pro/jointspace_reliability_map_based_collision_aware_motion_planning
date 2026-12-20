@@ -1,0 +1,7 @@
+Completed scenes: 2; nominal records: 4; paired outcomes: {'both_success': 2, 'reliability_only': 0, 'length_only': 0, 'both_fail': 0}
+reliability: nominal 2/2, recovery 34/60 attempted, end-to-end 34/60 scheduled
+  jointly successful n=2; mean length=6.072087; mean reliability=0.812044; paired recovery=34/60
+length_only: nominal 2/2, recovery 29/60 attempted, end-to-end 29/60 scheduled
+  jointly successful n=2; mean length=4.963076; mean reliability=0.802838; paired recovery=29/60
+reliability: slice-only 28/60; fallback rescued 6/13; timeouts 0; online p95=0.080s; max=0.229s
+length_only: slice-only 14/60; fallback rescued 15/26; timeouts 0; online p95=0.209s; max=0.237s

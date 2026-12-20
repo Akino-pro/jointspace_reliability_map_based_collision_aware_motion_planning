@@ -4,7 +4,7 @@
 
 ## 什么时候交给 9950X3D 工作站运行
 
-**2026-12-19 验收通过，正式批次尚未开始。** 下文“本机首轮”和“本机复核”指原设备（容器上限约 7.57 GiB）。9950X3D 是接手实验的 Linux 工作站，另有项目共用。派发前先核实实时负载，避免两台机器重复启动同一批次。
+**2026-12-19 原 NP 正式批次已完成，30 组中 29 组可配对。2026-12-20 已完成 VCC 批量生成器和双场景预试，参数尚未冻结。** 下文“本机首轮”和“本机复核”指原设备（容器上限约 7.57 GiB）。9950X3D 是接手实验的 Linux 工作站，另有项目共用。派发前先核实实时负载，避免两台机器重复启动同一批次。
 
 | 工作类型 | 建议安排 |
 |---|---|
@@ -26,7 +26,7 @@
 
 **共享内存安排。** 2026-12-19 17:55 EST 快照显示约 39 GiB 可用内存、1.2 TiB 剩余磁盘。每次开跑前用 `free -h` 查看 available，用 `df -h .` 复查磁盘。建议给系统和另一项目至少保留 12 GiB 可用内存，另留运行波动余量。预计峰值放不下时推迟，峰值未知时先单场景监测。运行中若可用内存低于 12 GiB，停止本项目进程并保留已写入的记录，勿操作另一项目。此阈值是调度建议，基准脚本未内置自动停机。
 
-**实测依据。** 代码 `5430327`，60 份冻结输入校验通过，MOSEK 许可及混合整数锥求解通过，指定测试 50/50 通过。原 NP 双开关单组 `circle_direct_01`（56 节点、1156 条有向边）用时 35.95 秒，进程峰值 RSS 3.34 GiB，两法名义成功，第二法命中缓存。纯切片为 19/30 与 6/30，含后备为 19/30 与 7/30。该峰值仅适用于本次验收，不能作为第 20 组、VCC 或整批上限。试跑目录保留在工作站，正式实验从第一组另开目录。
+**实测依据。** 代码 `5430327`，60 份冻结输入校验通过，MOSEK 许可及混合整数锥求解通过，指定测试 50/50 通过。原 NP 双开关单组 `circle_direct_01`（56 节点、1156 条有向边）用时 35.95 秒，进程峰值 RSS 3.34 GiB，两法名义成功，第二法命中缓存。纯切片为 19/30 与 6/30，含后备为 19/30 与 7/30。该峰值仅适用于本次验收，不能作为第 20 组、VCC 或整批上限。试跑目录保留在工作站，正式实验已从第一组另开目录完成。
 
 ## 当前进度与下一台设备的任务
 
@@ -35,8 +35,8 @@
 | 已完成 | 本机修复后 SSM、区间传播、旧 IRIS-NP 覆盖上的双方法首轮 30 组及 12 组复核 | [实验说明](../results/planar3r/ssm_fixed_connected_30/README.md)、[首轮](../results/planar3r/ssm_fixed_connected_30/summary.csv)、[复核](../results/planar3r/ssm_fixed_connected_30_replay/summary.csv)、[合并索引](../results/planar3r/ssm_fixed_connected_30/exploratory_comparison.csv) |
 | 已完成 | 本机 VCC 接口预试 | 两后端在 circle_direct_01 和 rectangle_passage_01 均返回凸区域。尚未测正式覆盖率或据此规划 |
 | 1 已完成 | 9950X3D 工作站核对代码、数据和许可，完成独立单组试跑 | 测试、许可实际求解、JSON 和缓存检查通过。资源记录见上表 |
-| 2 | 使用原有 NPZ，30 组从第一组开始统一打开两个新开关 | 每个场景重新运行两法，保留失败。重点查第 20 组 rectangle_direct_05 及第 12 组 circle_passage_02。此步无需等待新 IRIS |
-| 3 | 实现 VCC 批量生成器，再做两个代表场景的覆盖、连通性和资源预试 | 独立输出 NP2、ZO 检查点，先核对碰撞模型、数值安全和图规模，再冻结设置。详见下方 VCC 节 |
+| 2 已完成 | 使用原有 NPZ，30 组从第一组开始统一打开两个新开关 | 每个场景重新运行两法，保留失败。重点查第 20 组 rectangle_direct_05 及第 12 组 circle_passage_02。此步无需等待新 IRIS |
+| 3 已预试 | 实现 VCC 批量生成器，再做两个代表场景的覆盖、连通性和资源预试 | 独立输出 NP2、ZO 检查点，先核对碰撞模型、数值安全和图规模，再冻结设置。详见下方 VCC 节 |
 | 4 | 分别生成 30 组 VCC+NP2 和 30 组 VCC+ZO 的三维覆盖，使用同一机器、同一正式命令各跑一次 | 含旧 NP 参考共 3 套覆盖 × 30 场景 × 2 方法，最多 180 条名义轨迹、5400 次锁定。每套单独报告，不跨设备混算耗时 |
 | 5 | 回传并检查 | 按末尾模板登记进度，交回清单、日志、协议、数据、检查点及失败复现信息。先完成 3R 再评估 4R/7R |
 
@@ -168,6 +168,16 @@ run_connected "$np" "$base/np"
 
 ## 新设备离线覆盖对照：VCC + IRIS-NP2 vs. VCC + IRIS-ZO
 
+**2026-12-20 第 10 轮几何桥接。** [方法与复现](../results/planar3r/formal_connected_v1/vcc_pilot_10/README.md) · [第 08 / 10 轮对比](../results/planar3r/formal_connected_v1/vcc_pilot_10/bridge_comparison.csv)。保留第 08 轮全部父区域。圆形场景受第一连杆碰撞面阻隔，非周期图表下不桥接。窄通道每个后端加一个保守验证的关节空间盒。ZO 冻结连通数 3→8/43，新增均为 J3；NP2 仍为 8/43。两套桥接后均有 23 个条件在三维图上连通、锁定后断开。下一步可固定名义路径，仅在故障恢复阶段引入桥接，区分轨迹变化与切片收益。仍为预试。
+
+**2026-12-20 锁定条件筛选与连通分量对照。** [第 08、09 轮复现与诊断](../results/planar3r/formal_connected_v1/vcc_pilot_09/README.md) · [汇总](../results/planar3r/formal_connected_v1/vcc_pilot_09/pilot_summary.csv)。第 08 轮用每场景 384 个独立锁定条件筛选，可靠性法 NP2、ZO 分别恢复 38/60、37/60。第 09 轮再要求全部父区域与名义起点连通，分别为 36/60、34/60，求解变慢。原 NP 同两场景为 42/60。窄通道 ZO 候选池已有多个分量，建议下一步从场景几何构造桥接区域，继续隔离冻结评估样本。暂未冻结正式参数。
+
+**2026-12-20 目标引导与在线试跑。** [方案与复现步骤](../results/planar3r/formal_connected_v1/vcc_pilot_07/README.md) · [在线对比](../results/planar3r/formal_connected_v1/vcc_pilot_07/comparison.csv)。新增 scripts/planar3R_vcc_guided.py。第 06 轮的六区域 ZO 窄通道图达到 23358 条边。第 07 轮改用四区域和图规模筛选，窄通道 NP2 / ZO 分别为 818 / 696 条边。两场景共 8 条名义路径全部成功，240 次锁定记录完整，135 条已保存路径通过逐段复核。可靠性法含后备恢复分别为 38/60 和 35/60，原 NP 同场景为 42/60。窄通道 ZO 在 43 个冻结条件中只有 4 个覆盖了安全目标。下一步用独立设计样本评估锁定后的目标覆盖，避免用历史失败路径选种子。暂未启动 30 组 VCC 正式批次。
+
+**2026-12-20 工作站预试。** [四轮设置、结果和复现命令](../results/planar3r/formal_connected_v1/vcc_pilot_04/README.md) · [离线指标](../results/planar3r/formal_connected_v1/vcc_pilot_04/audit/metrics.csv) · [锁定端点](../results/planar3r/formal_connected_v1/vcc_pilot_04/audit/lock_endpoints.csv)。原始 NP2 和 ZO 都发现碰撞误收。统一内缩 0.04 rad 后，四套新区域抽检未发现碰撞，但矩形窄通道 43 个有安全目标的冻结锁定条件中仅连通 0 / 2 个，原 NP 为 27 个。ZO 分区图达 10834 条有向边。下一步先改善目标覆盖和锁定切片连通性，再评估图规模。禁止把预试数据当作正式恢复率。
+
+原 NP 的 rectangle_passage_01 也存在碰撞误收。独立复核原正式批次保存的 59 条名义路径和 1059 条成功恢复路径，全部通过保守递归分段检查。保留原数据，区域整体安全性仍未得到证明。
+
 现有 scripts/planar3R_vcc_probe.py 只做兼容性检查，不写 NPZ。Drake 入口在 pydrake.planning。以下命令复现本机试验，不与正式在线计时并行。
 
 ```bash
@@ -180,7 +190,7 @@ done
 
 预试设置为 seed 31000、单线程、35 个可见性采样点、单轮 VCC 和单轮膨胀、边检查步长 0.02、配置空间裕度 0.02。每个场景用 500 个共同位形抽查解析与 Drake 碰撞判定。本机四次各返回一个区域，圆形场景 NP2 有最近碰撞子问题求解警告。正式覆盖预算尚未确定。批量程序要保存后端、随机种子、停止条件、实际停止原因、求解警告、用时和内存，使用独立随机样本检验每套区域并排查误收的碰撞点。区域数相同不能说明无碰撞覆盖相同。检查固定起点、目标样本覆盖和起点分量，避免只比较总体积。
 
-目的：在允许较高离线开销的前提下，测试使用哪种凸区域膨胀后端，能够用相近的区域预算得到更好的锁定切片连通性，并控制后续 GCS 的时间和峰值内存。VCC 指 Drake 的 IrisInConfigurationSpaceFromCliqueCover。两种后端分别使用 IrisNp2Options 和 IrisZoOptions。此项是待跑实验，当前等失败概率脚本已支持读取外部检查点，仓库尚无批量 VCC 检查点生成入口。
+目的：在允许较高离线开销的前提下，测试使用哪种凸区域膨胀后端，能够用相近的区域预算得到更好的锁定切片连通性，并控制后续 GCS 的时间和峰值内存。VCC 指 Drake 的 IrisInConfigurationSpaceFromCliqueCover。两种后端分别使用 IrisNp2Options 和 IrisZoOptions。此项是待跑实验，当前等失败概率脚本已支持读取外部检查点，批量入口为 scripts/planar3R_vcc_batch.py。
 
 1. 先在一个圆形和一个双矩形窄通道场景做预试。用 Drake 的实际场景碰撞模型构造 VCC CollisionChecker，沿用机器人几何、障碍物尺寸与姿态、关节角图表、连杆碰撞裕量和自碰撞设置。把生成的三维凸多面体通过现有 save_iris_checkpoint 写成同名 NPZ，保留场景匹配所需的 model 元数据。两种后端各自保存到独立目录。
 2. 主比较固定 VCC 的随机种子、采样与可见性检测设置、覆盖停止阈值、轮数或区域数量预算，以及两后端可对齐的安全裕量和统计验证设置。记录实际区域数量和停止原因，不把覆盖阈值当作已经达到的覆盖率。如需严格隔离单区域膨胀效果，可额外固定相同的 clique 或初始椭球分别调用两个后端；完整 VCC 的后续采样可能因前面生成的区域不同而分叉。
@@ -234,13 +244,23 @@ done
 
 ## 跨设备进度登记
 
-新设备已完成独立单组验收，正式批次待启动。每次暂停或交回时在此按日期新增一行，保留旧行。用独立批次目录，避免同步时两台设备写同一 JSON。进度以 complete 为准，个别名义失败可同时有 complete=true。
+新设备已完成独立单组验收和原 NP 正式批次。每次暂停或交回时在此按日期新增一行，保留旧行。用独立批次目录，避免同步时两台设备写同一 JSON。进度以 complete 为准，个别名义失败可同时有 complete=true。
 
 | 日期 / 设备 | 协议与阶段 | 完成 / 配对 | 异常 | 下一项 | 结果路径 |
 |---|---|---|---|---|---|
 | 2026-12-19 本机 | 原 NP，连通性首轮 | 30/18 | 11 组投影、1 组求解 | 已复核 | results/planar3r/ssm_fixed_connected_30 |
 | 2026-12-19 本机 | 原 NP，筛选复核 | 12/11 | 第 20 组仍单侧失败 | 统一协议重跑 | results/planar3r/ssm_fixed_connected_30_replay |
 | 2026-12-19 / Ryzen 9950X3D | Native Linux smoke, NP, both flags, MOSEK 2 threads | 1/1 | 50 tests passed, license solve passed, peak RSS 3.34 GiB, 35.95 s | Check available memory before formal runs | results/planar3r/formal_connected_v1/smoke_np |
-| 待填 / 新设备 | 固定两开关，原 NP | 0/0 | 待测 | 从第一组正式执行 | results/planar3r/formal_connected_v1/np |
+| 2026-12-19 / Ryzen 9950X3D | 固定两开关，原 NP | 30/29 | 第 20 组可靠性法第一阶段 solver_failed | VCC 生成器与两场景预试 | results/planar3r/formal_connected_v1/np |
+| 2026-12-20 / Ryzen 9950X3D | VCC 两场景离线预试 | 2 场景 × 2 后端 | 原始区域误收，内缩后切片连通性低 | 暂不冻结，先检查目标分量和图规模 | results/planar3r/formal_connected_v1/vcc_pilot_01 至 04 |
+| 2026-12-20 / Ryzen 9950X3D | 目标引导、图规模筛选和在线试跑 | NP2 和 ZO 各 2/2 配对 | 窄通道锁定目标覆盖不足 | 独立锁定角目标覆盖筛选 | results/planar3r/formal_connected_v1/vcc_pilot_07 |
+| 2026-12-20 / Ryzen 9950X3D | 08 独立锁定条件评分、09 全连通对照 | 16 条名义路径、480 次锁定 | 09 目标覆盖下降，ZO 耗时增加 | 评估跨分量桥接候选 | results/planar3r/formal_connected_v1/vcc_pilot_08、09 |
+| 2026-12-20 / Ryzen 9950X3D | 10 几何桥接 | 8 条名义路径、240 次锁定 | 窄通道 ZO 可靠性法含后备 18→21/30，求解时间增加 | 固定名义路径的恢复对照 | results/planar3r/formal_connected_v1/vcc_pilot_10 |
+
+### Original NP formal run on 9950X3D
+
+2026-12-19 21:28:45–22:03:41 EST, code 3493787, exit 0. All 60 nominal records and 1,770 lock trials verified. In the 29 paired scenes, reliability vs length recovered 566 vs 248 of 870 by slicing and 606 vs 441 with fallback (27 wins, 1 tie, 1 loss). Mean lengths were 6.243 vs 4.986 rad. Across all scheduled conditions the counts were 606 vs 453 of 900. See [paired metrics](../results/planar3r/formal_connected_v1/np/summary.csv) and [verification](../results/planar3r/formal_connected_v1/np/verification.txt).
+
+Scene 12 passed after adjacency retries. In scene 20 the reliability relaxation returned kSolverSpecificError, rescode 0, solution_status 0, optimizer time 113.66 s and zero rounded paths. The length planner succeeded. Preserve this failure and isolate any diagnostic rerun. Worker peak RSS was 8.46 GiB, sampled service peak 9.22 GiB and minimum available system RAM 36.45 GiB. No cgroup OOM or limit events. The run used a single benchmark process with two MOSEK threads and a separate memory monitor. The 24 GiB cap and 12 GiB reserve applied to this run only.
 
 同时记录机器、日期及时区、Git 版本和未提交补丁与新增文件、输入及 NPZ 校验值、命令、线程、镜像、许可证可用性、CPU 与容器内存限制、开始结束时间、峰值内存、最后完整场景、下一个场景、故障原因及续跑命令。每次同步回传协议和原始 JSON，不能只传均值。保留原始失败记录和复核的关联。完成三套后，分别列每套可配对数，再给三套共同成功场景的横向比较，避免分母变化被误读为收益。

@@ -1,0 +1,89 @@
+{
+  "backend": "np2",
+  "faces": [
+    14,
+    13,
+    14,
+    13,
+    16,
+    8,
+    12,
+    13
+  ],
+  "generation_peak_rss_kib": 330764,
+  "generation_seconds": 23.36760541703552,
+  "model": {
+    "geometry_version": 2,
+    "link_lengths": [
+      1,
+      1,
+      1
+    ],
+    "link_radius": 0.02,
+    "obstacles": [
+      {
+        "center": [
+          0.8096845911445646,
+          0.797976405833678
+        ],
+        "radius": 0.15595529253245813,
+        "type": "circle"
+      }
+    ],
+    "self_collision": false
+  },
+  "rounds": [
+    {
+      "coverage": 0.4942651373699653,
+      "retained": 1,
+      "returned": 1,
+      "round": 1
+    },
+    {
+      "coverage": 0.7690050680181382,
+      "retained": 3,
+      "returned": 3,
+      "round": 2
+    },
+    {
+      "coverage": 0.8572952787409976,
+      "retained": 6,
+      "returned": 6,
+      "round": 3
+    },
+    {
+      "coverage": 0.8973059482528675,
+      "retained": 8,
+      "returned": 11,
+      "round": 4
+    }
+  ],
+  "scene": "circle_direct_01",
+  "settings": {
+    "budget": 8,
+    "drake": "1.60.0",
+    "edge_step": 0.02,
+    "epsilon": 0.0005,
+    "generator_sha256": "38975e81181adcd453d700ff3db98ead6faaa3c0ffd6e96c9659f3ee377274cf",
+    "iterations": 3,
+    "margin": 0.06,
+    "points": 70,
+    "rounds": 8,
+    "seed": 31000,
+    "threads": 1,
+    "threshold": 0.9
+  },
+  "stop_reason": "region_budget",
+  "warnings": [
+    "WARNING:drake:IrisNp2 WARNING, only 6 out of 7 closest collision programs solved successfully (14.285714285714285% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 1 out of 2 closest collision programs solved successfully (50% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 8 out of 10 closest collision programs solved successfully (20% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 2 out of 3 closest collision programs solved successfully (33.33333333333333% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 2 out of 3 closest collision programs solved successfully (33.33333333333333% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 5 out of 7 closest collision programs solved successfully (28.57142857142857% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 1 out of 7 closest collision programs solved successfully (85.71428571428571% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 5 out of 9 closest collision programs solved successfully (44.44444444444444% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.",
+    "WARNING:drake:IrisNp2 WARNING, only 7 out of 9 closest collision programs solved successfully (22.22222222222222% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead."
+  ],
+  "bytes": 5959
+}

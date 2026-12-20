@@ -1,0 +1,19 @@
+INFO:drake:Allocating contexts to support implicit context parallelism 1
+seed 0 [-0.27702479  1.1678798   0.7706866 ]
+INFO:drake:IrisNp2 iteration 0
+WARNING:drake:IrisNp2 WARNING, only 5 out of 10 closest collision programs solved successfully (50% failure rate). If you are using SnoptSolver or NloptSolver, consider using IpoptSolver instead.
+INFO:drake:IrisNp2 iteration 1
+INFO:drake:IrisNp2: terminating iterations because the seed point is no longer in the region.
+seed 1 [ 1.9945399  -1.71274326  0.03377724]
+INFO:drake:IrisNp2 iteration 0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/yuchen/PycharmProjects/jointspace_reliability_map_based_collision_aware_motion_planning/scripts/planar3R_vcc_guided.py", line 185, in <module>
+    main()
+  File "/home/yuchen/PycharmProjects/jointspace_reliability_map_based_collision_aware_motion_planning/scripts/planar3R_vcc_guided.py", line 154, in main
+    inflate(scene,b,a.source,a.output/"seeds"/b/f"{scene}.npz")
+  File "/home/yuchen/PycharmProjects/jointspace_reliability_map_based_collision_aware_motion_planning/scripts/planar3R_vcc_guided.py", line 77, in inflate
+    poly = fn(checker, Hyperellipsoid.MakeHypersphere(.005,q), domain, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: The current center of the IRIS region is within sampled_iris_options.configuration_space_margin of being infeasible. Check your sample point and/or any additional constraints you've passed in via the options. The configuration space surrounding the sample point must have an interior.

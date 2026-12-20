@@ -1,0 +1,43 @@
+{
+  "source": "results/planar3r/obstacle_benchmark_gap1e4_lock10",
+  "checkpoints": "results/planar3r/formal_connected_v1/vcc_pilot_07/np2",
+  "scenes": [
+    "circle_direct_01",
+    "rectangle_passage_01"
+  ],
+  "joint_failure_probabilities": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "solver": "MOSEK",
+  "relative_conic_gap": 0.0001,
+  "stage_budgets": [
+    100,
+    150
+  ],
+  "fallback_seconds": 0.5,
+  "grid_sizes": [
+    121,
+    301
+  ],
+  "joint_ids": [
+    1,
+    2,
+    3
+  ],
+  "progress_fractions": [
+    0.09090909090909091,
+    0.18181818181818182,
+    0.2727272727272727,
+    0.36363636363636365,
+    0.45454545454545453,
+    0.5454545454545454,
+    0.6363636363636364,
+    0.7272727272727273,
+    0.8181818181818182,
+    0.9090909090909091
+  ],
+  "connectivity_map": "clipped_ssm_locked_slice_intervals",
+  "require_goal_sample": true
+}

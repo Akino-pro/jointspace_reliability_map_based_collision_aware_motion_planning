@@ -1,5 +1,5 @@
 PROJECT AND CONVERSATION HANDOFF
-Updated: 2026-12-19
+Updated: 2026-12-20
 Language: English, following the user's instruction that project documentation be in English.
 
 START HERE FOR THE 3R STUDY  |  2026-12-19
@@ -34,13 +34,28 @@ fallback. rectangle_direct_05 remains unpaired. Keep the failures, selection
 history and thread change visible. Do not present this as a uniform 30-pair
 study. The manuscript is in overleaf paper/main.tex.
 
-Next device: use one frozen protocol with --connectivity-map and
---require-goal-sample on ALL 30 scenes from scratch. First run original NP.
-Implement batch VCC export, validate on circle_direct_01 and
-rectangle_passage_01, then compare VCC+NP2 and VCC+ZO under matched budgets.
+Completed on 9950X3D: use one frozen protocol with --connectivity-map and
+--require-goal-sample on ALL 30 scenes from scratch. Original NP completed 30/30 with 29 pairs.
+Pilot 10 tested one additional geometric bridge per passage cover.
+See results/planar3r/formal_connected_v1/vcc_pilot_10/README.md.
+ZO connected five more frozen J3 locks, with increased nominal costs.
+Consider testing recovery-only bridges on identical nominal paths.
+The circle has a first-link barrier on the nonperiodic chart.
+Earlier work follows.
+
+Pilots 08 and 09 completed independent lock scoring and a connected-parent
+comparison on 2026-12-20. See results/planar3r/formal_connected_v1/vcc_pilot_09/README.md
+for 480 new trials and comparison with pilot 07. Evaluate additional bridges
+from scene geometry before freezing the VCC settings. Earlier notes follow.
+Read results/planar3r/formal_connected_v1/vcc_pilot_04/README.md before
+selecting settings. Raw VCC covers admitted collisions. A common inset
+reduced passage connectivity. All 1118 saved successful NP paths passed
+segment checks despite collision witnesses in the original passage cover.
 scripts/planar3R_vcc_probe.py only checks compatibility. A larger memory
 allocation is recommended after an OOM in the 7.57 GiB container. The new
-device has completed only the smoke run. Formal batches are pending. Synchronize the
+device completed the formal NP run (606 vs 441 of 870 paired recoveries with
+fallback). Scene 20 still failed for reliability without OOM. VCC batches
+are pending. Synchronize the
 actual working tree including new scripts and frozen inputs. Keep credentials
 local. Record each new run in the handoff progress table.
 

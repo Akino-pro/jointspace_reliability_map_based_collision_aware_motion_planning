@@ -1,0 +1,5 @@
+scene,seed,shape,layout,method,nominal_success,status,length,mean_reliability,seconds,recovery_scheduled,recovery_attempts,recovery_success
+circle_direct_01,31000,circle,direct,reliability,True,success,5.982361114238248,0.837805547437178,14.467293226160109,30,30,17
+circle_direct_01,31000,circle,direct,length_only,True,success,4.924093262676935,0.7870055165188954,12.377615411998704,30,30,9
+rectangle_passage_01,35000,rectangle,passage,reliability,True,success,6.291913080315517,0.8292624251801389,12.441922683967277,30,30,19
+rectangle_passage_01,35000,rectangle,passage,length_only,True,success,4.860876105475276,0.7860242114783956,11.077476393897086,30,30,16

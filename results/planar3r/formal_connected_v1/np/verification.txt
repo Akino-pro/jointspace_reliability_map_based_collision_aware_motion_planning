@@ -1,0 +1,26 @@
+Nominal failure rectangle_direct_05 reliability solver_failed
+Complete 30 paired 29
+Timing in seconds: median p95 max
+reliability wins / paired trials 606 870
+joint, slice, total, attempts 1 114 114 290
+joint, slice, total, attempts 2 200 210 290
+joint, slice, total, attempts 3 252 282 290
+fallback Counter({'no_path_found': 48, 'success': 40})
+geometry_seconds 2.02117 3.62315 4.04488
+stage1_seconds 7.71345 59.85139 99.2996
+stage2_seconds 6.74533 54.91567 64.41244
+slice_seconds 0.03183 0.0518 0.27577
+fallback_seconds 0.04336 0.21432 0.22174
+total_online_seconds 0.03405 0.0905 0.27579
+length_only wins / paired trials 441 870
+joint, slice, total, attempts 1 9 9 290
+joint, slice, total, attempts 2 192 214 290
+joint, slice, total, attempts 3 47 218 290
+fallback Counter({'success': 193, 'no_path_found': 132})
+geometry_seconds 0.00203 0.00378 0.04854
+stage1_seconds 7.25699 72.13591 80.50506
+stage2_seconds 6.51942 50.98809 71.13195
+slice_seconds 0.0108 0.04393 0.26291
+fallback_seconds 0.04255 0.19841 0.20581
+total_online_seconds 0.03275 0.17416 0.26293
+Scene wins/ties/losses 27 1 1

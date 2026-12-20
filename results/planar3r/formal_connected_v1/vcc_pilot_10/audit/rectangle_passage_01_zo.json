@@ -1,0 +1,395 @@
+{
+  "metrics": {
+    "scene": "rectangle_passage_01",
+    "backend": "zo",
+    "regions": 5,
+    "faces": 60,
+    "bytes": 5355,
+    "generation_s": 120.12194372410886,
+    "generation_rss_kib": 361052,
+    "samples": 500000,
+    "seed": 550193,
+    "free": 459193,
+    "coverage": 0.8475738959435357,
+    "unsafe_global": 0,
+    "local_samples": 5000,
+    "unsafe_local": 0,
+    "vertices": 88,
+    "unsafe_vertices": 0,
+    "checker_false_free": 0,
+    "checker_conservative": 0,
+    "start_component": 5,
+    "safe_goals": 804,
+    "covered_goals": 370,
+    "reachable_goals": 370,
+    "eligible_locks": 43,
+    "connected_locks": 8,
+    "starts_covered": 43,
+    "goals_covered": 31,
+    "both_covered": 31,
+    "cells": 87,
+    "nodes": 87,
+    "edges": 1090,
+    "targets": 11,
+    "geometry_status": "geometry_only",
+    "audit_s": 4.532153764041141,
+    "audit_rss_kib": 508900,
+    "screen_pass": true
+  },
+  "faces": [
+    14,
+    10,
+    13,
+    17,
+    6
+  ],
+  "locks": [
+    {
+      "method": "reliability",
+      "joint": 1,
+      "fraction": 0.5454545454545454,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 1,
+      "fraction": 0.6363636363636364,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 1,
+      "fraction": 0.7272727272727273,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 1,
+      "fraction": 0.8181818181818182,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 1,
+      "fraction": 0.9090909090909091,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.18181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.2727272727272727,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.36363636363636365,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.45454545454545453,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.5454545454545454,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.6363636363636364,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.7272727272727273,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.8181818181818182,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 2,
+      "fraction": 0.9090909090909091,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.09090909090909091,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.18181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.2727272727272727,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.36363636363636365,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.45454545454545453,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.5454545454545454,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.6363636363636364,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.7272727272727273,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.8181818181818182,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "reliability",
+      "joint": 3,
+      "fraction": 0.9090909090909091,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.18181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.2727272727272727,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.36363636363636365,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.45454545454545453,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.5454545454545454,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.6363636363636364,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.7272727272727273,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.8181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "length_only",
+      "joint": 2,
+      "fraction": 0.9090909090909091,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": true
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.09090909090909091,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.18181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.2727272727272727,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.36363636363636365,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.45454545454545453,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.5454545454545454,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.6363636363636364,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.7272727272727273,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.8181818181818182,
+      "start_covered": true,
+      "goal_covered": true,
+      "connected": false
+    },
+    {
+      "method": "length_only",
+      "joint": 3,
+      "fraction": 0.9090909090909091,
+      "start_covered": true,
+      "goal_covered": false,
+      "connected": false
+    }
+  ],
+  "collision_examples": [],
+  "checkpoint_sha256": "5bd0dc8cb785768bd94c7422ac2ee4875bbb0fb726df51bba6558c6de874b00a",
+  "frozen_locks_sha256": "df4cbe83534862345a2b9dd87f5f8f2d2260c087ec9f523f4c2e5a4d1d769886"
+}

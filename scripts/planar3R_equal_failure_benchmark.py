@@ -116,7 +116,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--checkpoints", type=Path, help="Optional shared offline IRIS cache directory")
     parser.add_argument("--fallback-seconds", type=float, default=DEFAULT_FALLBACK_SECONDS)
-    parser.add_argument("--limit", type=int, default=30, help="Use a separate output for a smoke run")
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--limit", type=int, default=30, help="Use a separate output for a smoke run")
+    subset.add_argument("--scenes", nargs="+", help="Named pilot scenes in frozen order, with separate output")
     args = parser.parse_args()
     if not math.isfinite(args.fallback_seconds) or args.fallback_seconds < 0 or not 1 <= args.limit <= 30:
         parser.error("Use a finite nonnegative fallback budget and 1 to 30 scenes")
@@ -127,7 +129,13 @@ def main():
             scenes.append(data)
     if len(scenes) != 30:
         raise ValueError("Expected the 30 completed frozen scene JSONs")
-    scenes = scenes[:args.limit]
+    if args.scenes:
+        names = set(args.scenes)
+        if len(names) != len(args.scenes) or names - {d["scene"] for d in scenes}:
+            parser.error("Choose distinct scene names from the frozen batch")
+        scenes = [d for d in scenes if d["scene"] in names]
+    else:
+        scenes = scenes[:args.limit]
     if args.replay_failures:
         def unpaired(scene):
             previous = json.loads((args.replay_failures / (scene["scene"]+".json")).read_text())

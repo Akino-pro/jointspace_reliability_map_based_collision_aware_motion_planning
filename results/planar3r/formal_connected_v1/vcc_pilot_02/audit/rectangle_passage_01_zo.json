@@ -1,0 +1,55 @@
+{
+  "metrics": {
+    "scene": "rectangle_passage_01",
+    "backend": "zo",
+    "regions": 8,
+    "faces": 100,
+    "bytes": 6004,
+    "generation_s": 99.48258184595034,
+    "generation_rss_kib": 361052,
+    "samples": 250000,
+    "seed": 149203,
+    "free": 229675,
+    "coverage": 0.9061630564928703,
+    "unsafe_global": 1,
+    "local_samples": 8000,
+    "unsafe_local": 0,
+    "vertices": 148,
+    "unsafe_vertices": 0,
+    "checker_false_free": 0,
+    "checker_conservative": 0,
+    "start_component": 5,
+    "safe_goals": 804,
+    "covered_goals": 570,
+    "reachable_goals": 271,
+    "eligible_locks": 43,
+    "connected_locks": 8,
+    "cells": 364,
+    "nodes": 314,
+    "edges": 13124,
+    "targets": 8,
+    "geometry_status": "geometry_only",
+    "audit_s": 14.689998272806406,
+    "audit_rss_kib": 357208,
+    "screen_pass": false
+  },
+  "faces": [
+    14,
+    12,
+    14,
+    13,
+    10,
+    13,
+    10,
+    14
+  ],
+  "collision_examples": [
+    [
+      0.5290767646619057,
+      -1.3996260599375914,
+      2.7340667105052896
+    ]
+  ],
+  "checkpoint_sha256": "cd69624fce8b13fb07365017d6ffef2cf9a761a176d3dd6bc271df9998b57038",
+  "frozen_locks_sha256": "df4cbe83534862345a2b9dd87f5f8f2d2260c087ec9f523f4c2e5a4d1d769886"
+}

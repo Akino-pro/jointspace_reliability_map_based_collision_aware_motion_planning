@@ -1,0 +1,94 @@
+{
+  "backend": "zo",
+  "faces": [
+    17,
+    11,
+    15,
+    15,
+    13,
+    14,
+    11,
+    14
+  ],
+  "generation_peak_rss_kib": 357956,
+  "generation_seconds": 7.270251908106729,
+  "model": {
+    "geometry_version": 2,
+    "link_lengths": [
+      1,
+      1,
+      1
+    ],
+    "link_radius": 0.02,
+    "obstacles": [
+      {
+        "angle": 0.3934656287825571,
+        "center": [
+          0.8319974264053387,
+          1.0562103397492268
+        ],
+        "size": [
+          0.30167790892869417,
+          0.233800379419738
+        ],
+        "type": "rectangle"
+      },
+      {
+        "angle": 1.7642343442670665,
+        "center": [
+          1.080163475243359,
+          0.7972544269001696
+        ],
+        "size": [
+          0.2590347874071978,
+          0.20075196024057831
+        ],
+        "type": "rectangle"
+      }
+    ],
+    "self_collision": false
+  },
+  "rounds": [
+    {
+      "coverage": 0.5516874833909116,
+      "retained": 2,
+      "returned": 2,
+      "round": 1
+    },
+    {
+      "coverage": 0.8301886792452831,
+      "retained": 3,
+      "returned": 3,
+      "round": 2
+    },
+    {
+      "coverage": 0.8982195057135265,
+      "retained": 6,
+      "returned": 6,
+      "round": 3
+    },
+    {
+      "coverage": 0.9109752856763221,
+      "retained": 8,
+      "returned": 12,
+      "round": 4
+    }
+  ],
+  "scene": "rectangle_passage_01",
+  "settings": {
+    "budget": 8,
+    "drake": "1.60.0",
+    "edge_step": 0.02,
+    "generator_sha256": "68d7cac1455a11e8352ed7a879cf03d9762e76f809670c688e28a478d0879bd5",
+    "iterations": 3,
+    "margin": 0.02,
+    "points": 70,
+    "rounds": 8,
+    "seed": 31000,
+    "threads": 1,
+    "threshold": 0.9
+  },
+  "stop_reason": "region_budget",
+  "warnings": [],
+  "bytes": 6336
+}

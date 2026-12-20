@@ -11,9 +11,9 @@ from scripts.planar3R_iris_regions import load_iris_checkpoint
 from scripts.planar3R_collision import is_collision_free
 
 
-def probe(name, backend):
-    _, meta = load_iris_checkpoint(Path("results/planar3r/obstacle_benchmark")/(name+".npz"))
-    model = meta["model"]
+def make_checker(model):
+    if model["self_collision"] or model["geometry_version"] != 2:
+        raise ValueError("Expected the frozen planar 3R collision model")
     builder = RobotDiagramBuilder(time_step=0.)
     plant = builder.plant()
     urdf = make_planar3r_urdf(model["link_lengths"], model["obstacles"], model["link_radius"])
@@ -24,8 +24,14 @@ def probe(name, backend):
         plant.GetBodyByName(f"link{i}", robot))]
     builder.scene_graph().collision_filter_manager().Apply(
         CollisionFilterDeclaration().ExcludeWithin(GeometrySet(ids)))
-    checker = SceneGraphCollisionChecker(model=builder.Build(), robot_model_instances=[robot],
+    return SceneGraphCollisionChecker(model=builder.Build(), robot_model_instances=[robot],
          edge_step_size=0.02, implicit_context_parallelism=Parallelism(1))
+
+
+def probe(name, backend):
+    _, meta = load_iris_checkpoint(Path("results/planar3r/obstacle_benchmark")/(name+".npz"))
+    model = meta["model"]
+    checker = make_checker(model)
     qs = np.random.default_rng(31000).uniform(-np.pi, np.pi, (500, 3))
     mask = np.array([checker.CheckConfigCollisionFree(q) for q in qs])
     analytic = np.array([is_collision_free(q, model["obstacles"], link_radius=model["link_radius"])
