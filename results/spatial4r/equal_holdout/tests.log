@@ -1,0 +1,23 @@
+..length stub 2.615898847579956e-05
+connected stub 0.0017451629973948002
+length stub 1.127202995121479e-05
+connected stub 1.2282980605959892e-05
+................INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 9 duplicate paths.
+......................Spatial post-failure: joint 1 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 2 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 3 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 4 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+.........
+----------------------------------------------------------------------
+Ran 49 tests in 2.417s
+
+OK

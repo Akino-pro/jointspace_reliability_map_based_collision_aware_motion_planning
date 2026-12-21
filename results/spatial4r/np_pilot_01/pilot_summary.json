@@ -1,0 +1,93 @@
+{
+  "length": {
+    "nominal": 3,
+    "length": 0.809495762906316,
+    "query_s": 12.900667952373624,
+    "with_setup_s": 18.192676384390023,
+    "direct_extra": 10,
+    "trials": 120,
+    "statuses": {
+      "ik_search_failed": 62,
+      "success": 48,
+      "no_path_in_iris_coverage": 10
+    },
+    "joints": [
+      4,
+      14,
+      0,
+      30
+    ],
+    "latency_ms": [
+      46.15118994843215,
+      64.10426886286587
+    ]
+  },
+  "kinematic": {
+    "nominal": 3,
+    "length": 1.079486295620754,
+    "query_s": 10.370257231717309,
+    "with_setup_s": 15.662265663733706,
+    "direct_extra": 6,
+    "trials": 120,
+    "statuses": {
+      "ik_search_failed": 40,
+      "success": 74,
+      "no_path_in_iris_coverage": 6
+    },
+    "joints": [
+      10,
+      23,
+      11,
+      30
+    ],
+    "latency_ms": [
+      53.44851058907807,
+      67.24527929909527
+    ]
+  },
+  "collision": {
+    "nominal": 3,
+    "length": 1.079486295620754,
+    "query_s": 10.461080711878216,
+    "with_setup_s": 15.753089143894613,
+    "direct_extra": 6,
+    "trials": 120,
+    "statuses": {
+      "ik_search_failed": 40,
+      "success": 74,
+      "no_path_in_iris_coverage": 6
+    },
+    "joints": [
+      10,
+      23,
+      11,
+      30
+    ],
+    "latency_ms": [
+      54.896879591979086,
+      66.88774928916246
+    ]
+  },
+  "connected": {
+    "nominal": 3,
+    "length": 0.9781572068449775,
+    "query_s": 12.392351505657038,
+    "with_setup_s": 17.684359937673435,
+    "direct_extra": 0,
+    "trials": 120,
+    "statuses": {
+      "ik_search_failed": 37,
+      "success": 83
+    },
+    "joints": [
+      6,
+      27,
+      20,
+      30
+    ],
+    "latency_ms": [
+      55.3698365110904,
+      69.20362421078607
+    ]
+  }
+}

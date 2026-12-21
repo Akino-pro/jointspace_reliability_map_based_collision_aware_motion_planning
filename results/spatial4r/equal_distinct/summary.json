@@ -1,0 +1,210 @@
+{
+  "scheduled": 5,
+  "matched": {
+    "tasks": 5,
+    "trials_per_method": 200,
+    "mean_length_rad": {
+      "length": 0.8828667430355089,
+      "kinematic": 0.9911047606619308,
+      "collision": 1.2371120369659194,
+      "connected": 1.0594023610824976
+    },
+    "successes": {
+      "length": 79,
+      "kinematic": 96,
+      "collision": 113,
+      "connected": 119
+    },
+    "mean_length_increase_pct": 19.99572635843283,
+    "task_length_increase_pct": {
+      "median": 18.17922164062089,
+      "p90": 22.32430767639937,
+      "max": 24.084389966540876
+    },
+    "vs_length": {
+      "delta_pp": 20.0,
+      "wins": 5,
+      "ties": 0,
+      "losses": 0
+    },
+    "vs_kinematic": {
+      "delta_pp": 11.5,
+      "wins": 3,
+      "ties": 2,
+      "losses": 0
+    },
+    "vs_collision": {
+      "delta_pp": 3.0,
+      "wins": 1,
+      "ties": 4,
+      "losses": 0
+    }
+  },
+  "methods": {
+    "length": {
+      "nominal": 5,
+      "query_s": 221.2823523798492,
+      "with_setup_s": 227.68074954729528,
+      "statuses": {
+        "unreachable": 1,
+        "ik_search_failed": 103,
+        "success": 79,
+        "no_path_in_iris_coverage": 17
+      },
+      "joints": [
+        7,
+        12,
+        19,
+        41
+      ],
+      "median_p95_ms": [
+        51.34134110994637,
+        82.02986827818673
+      ]
+    },
+    "kinematic": {
+      "nominal": 5,
+      "query_s": 207.16962144132702,
+      "with_setup_s": 213.56801860877312,
+      "statuses": {
+        "unreachable": 2,
+        "no_path_in_iris_coverage": 36,
+        "ik_search_failed": 57,
+        "success": 96,
+        "all_found_goals_in_collision": 9
+      },
+      "joints": [
+        13,
+        20,
+        23,
+        40
+      ],
+      "median_p95_ms": [
+        55.775068583898246,
+        86.04283261811332
+      ]
+    },
+    "collision": {
+      "nominal": 5,
+      "query_s": 217.8768301561009,
+      "with_setup_s": 224.275227323547,
+      "statuses": {
+        "unreachable": 1,
+        "ik_search_failed": 55,
+        "success": 113,
+        "no_path_in_iris_coverage": 31
+      },
+      "joints": [
+        12,
+        27,
+        34,
+        40
+      ],
+      "median_p95_ms": [
+        61.10497494228184,
+        87.7602925756946
+      ]
+    },
+    "connected": {
+      "nominal": 5,
+      "query_s": 271.49239441752434,
+      "with_setup_s": 277.89079158497043,
+      "statuses": {
+        "unreachable": 1,
+        "ik_search_failed": 65,
+        "success": 119,
+        "no_path_in_iris_coverage": 15
+      },
+      "joints": [
+        16,
+        28,
+        35,
+        40
+      ],
+      "median_p95_ms": [
+        61.109121539629996,
+        89.87508543068539
+      ]
+    }
+  },
+  "eligible_ten": {
+    "tasks": 10,
+    "trials_per_method": 400,
+    "mean_length_rad": {
+      "length": 0.9206646214670748,
+      "kinematic": 1.121882355500474,
+      "collision": 1.1984257786840777,
+      "connected": 1.1306447029375533
+    },
+    "successes": {
+      "length": 156,
+      "kinematic": 210,
+      "collision": 233,
+      "connected": 248
+    },
+    "mean_length_increase_pct": 22.807445466501818,
+    "task_length_increase_pct": {
+      "median": 19.97463364026727,
+      "p90": 30.403022963912093,
+      "max": 45.572168632880164
+    },
+    "vs_length": {
+      "delta_pp": 23.0,
+      "wins": 10,
+      "ties": 0,
+      "losses": 0
+    },
+    "vs_kinematic": {
+      "delta_pp": 9.5,
+      "wins": 6,
+      "ties": 4,
+      "losses": 0
+    },
+    "vs_collision": {
+      "delta_pp": 3.75,
+      "wins": 3,
+      "ties": 7,
+      "losses": 0
+    }
+  },
+  "without_repaired_task": {
+    "tasks": 9,
+    "trials_per_method": 360,
+    "mean_length_rad": {
+      "length": 0.9402003424622468,
+      "kinematic": 1.1381628341613332,
+      "collision": 1.2187970013875313,
+      "connected": 1.1584663569923306
+    },
+    "successes": {
+      "length": 154,
+      "kinematic": 203,
+      "collision": 222,
+      "connected": 237
+    },
+    "mean_length_increase_pct": 23.214840994258434,
+    "task_length_increase_pct": {
+      "median": 20.26508303934742,
+      "p90": 32.08848359379744,
+      "max": 45.572168632880164
+    },
+    "vs_length": {
+      "delta_pp": 23.055555555555557,
+      "wins": 9,
+      "ties": 0,
+      "losses": 0
+    },
+    "vs_kinematic": {
+      "delta_pp": 9.444444444444445,
+      "wins": 5,
+      "ties": 4,
+      "losses": 0
+    },
+    "vs_collision": {
+      "delta_pp": 4.166666666666667,
+      "wins": 3,
+      "ties": 6,
+      "losses": 0
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "scheduled": 4,
+  "matched": {
+    "tasks": 4,
+    "trials_per_method": 160,
+    "mean_length_rad": {
+      "length": 1.106875069669324,
+      "kinematic": 1.1015784499094323,
+      "collision": 1.2058135819879745,
+      "connected": 1.7596064820466797
+    },
+    "successes": {
+      "length": 56,
+      "kinematic": 72,
+      "collision": 84,
+      "connected": 95
+    },
+    "mean_length_increase_pct": 58.97064901573379,
+    "task_length_increase_pct": {
+      "median": 9.049827722674042,
+      "p90": 220.3584750511692,
+      "max": 307.90043335357575
+    },
+    "vs_length": {
+      "delta_pp": 24.375,
+      "wins": 3,
+      "ties": 0,
+      "losses": 1
+    },
+    "vs_kinematic": {
+      "delta_pp": 14.375,
+      "wins": 2,
+      "ties": 1,
+      "losses": 1
+    },
+    "vs_collision": {
+      "delta_pp": 6.875,
+      "wins": 2,
+      "ties": 1,
+      "losses": 1
+    }
+  },
+  "methods": {
+    "length": {
+      "nominal": 4,
+      "query_s": 11.404921499197371,
+      "with_setup_s": 15.884994673193432,
+      "statuses": {
+        "ik_search_failed": 80,
+        "success": 56,
+        "unreachable": 2,
+        "no_path_in_iris_coverage": 17,
+        "all_found_goals_in_collision": 5
+      },
+      "joints": [
+        4,
+        11,
+        11,
+        30
+      ],
+      "median_p95_ms": [
+        46.11255438067019,
+        76.52921244734897
+      ]
+    },
+    "kinematic": {
+      "nominal": 4,
+      "query_s": 9.928718881332316,
+      "with_setup_s": 14.408792055328377,
+      "statuses": {
+        "unreachable": 6,
+        "ik_search_failed": 49,
+        "success": 72,
+        "no_path_in_iris_coverage": 27,
+        "all_found_goals_in_collision": 6
+      },
+      "joints": [
+        3,
+        20,
+        19,
+        30
+      ],
+      "median_p95_ms": [
+        51.58629303332418,
+        78.54092334164307
+      ]
+    },
+    "collision": {
+      "nominal": 4,
+      "query_s": 9.662440288288053,
+      "with_setup_s": 14.142513462284114,
+      "statuses": {
+        "unreachable": 6,
+        "ik_search_failed": 45,
+        "success": 84,
+        "no_path_in_iris_coverage": 25
+      },
+      "joints": [
+        5,
+        23,
+        21,
+        35
+      ],
+      "median_p95_ms": [
+        55.66393805202097,
+        79.01534753618762
+      ]
+    },
+    "connected": {
+      "nominal": 4,
+      "query_s": 9.746831069001928,
+      "with_setup_s": 14.226904242997989,
+      "statuses": {
+        "unreachable": 6,
+        "ik_search_failed": 55,
+        "success": 95,
+        "no_path_in_iris_coverage": 4
+      },
+      "joints": [
+        8,
+        34,
+        15,
+        38
+      ],
+      "median_p95_ms": [
+        55.78644701745361,
+        78.96780577721073
+      ]
+    }
+  }
+}

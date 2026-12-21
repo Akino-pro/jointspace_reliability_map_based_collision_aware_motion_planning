@@ -1,0 +1,113 @@
+{
+  "length": {
+    "nominal": 1,
+    "query_s": 5.803973006084561,
+    "with_setup_s": 10.214936529984698,
+    "length": 0.960324307180805,
+    "trials": 40,
+    "success": 13,
+    "statuses": {
+      "ik_search_failed": 22,
+      "direct_success": 10,
+      "no_path_in_iris_coverage": 2,
+      "all_found_goals_in_collision": 3,
+      "success": 3
+    },
+    "joints": [
+      0,
+      2,
+      1,
+      10
+    ],
+    "median_p95_ms": [
+      43.58939453959465,
+      76.44282130058855
+    ]
+  },
+  "kinematic": {
+    "nominal": 1,
+    "query_s": 4.691132714040577,
+    "with_setup_s": 9.102096237940714,
+    "length": 1.297664155331122,
+    "trials": 40,
+    "success": 25,
+    "statuses": {
+      "ik_search_failed": 8,
+      "no_path_in_iris_coverage": 4,
+      "direct_success": 12,
+      "all_found_goals_in_collision": 3,
+      "success": 13
+    },
+    "joints": [
+      4,
+      6,
+      5,
+      10
+    ],
+    "median_p95_ms": [
+      46.869405545294285,
+      60.3136831545271
+    ]
+  },
+  "collision": {
+    "nominal": 1,
+    "query_s": 5.350709061138332,
+    "with_setup_s": 9.761672585038468,
+    "length": 1.318283327876356,
+    "trials": 40,
+    "success": 27,
+    "statuses": {
+      "ik_search_failed": 8,
+      "direct_success": 17,
+      "no_path_in_iris_coverage": 4,
+      "all_found_goals_in_collision": 1,
+      "success": 10
+    },
+    "joints": [
+      4,
+      5,
+      8,
+      10
+    ],
+    "median_p95_ms": [
+      45.2509525930509,
+      60.38997091818601
+    ]
+  },
+  "connected": {
+    "nominal": 1,
+    "query_s": 5.141477953875437,
+    "with_setup_s": 9.552441477775574,
+    "length": 1.1162836134865195,
+    "trials": 40,
+    "success": 23,
+    "statuses": {
+      "ik_search_failed": 14,
+      "direct_success": 13,
+      "no_path_in_iris_coverage": 3,
+      "success": 10
+    },
+    "joints": [
+      1,
+      4,
+      8,
+      10
+    ],
+    "median_p95_ms": [
+      44.41815288737416,
+      57.196322234813124
+    ]
+  },
+  "fixed_slice": {
+    "before": 17,
+    "after": 28,
+    "gained": 11,
+    "lost": 0
+  },
+  "fixed_total": {
+    "before": 86,
+    "after": 86,
+    "gained": 0,
+    "lost": 0
+  }
+}

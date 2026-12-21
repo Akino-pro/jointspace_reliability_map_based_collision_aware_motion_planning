@@ -1,0 +1,102 @@
+{
+  "length": {
+    "nominal": 3,
+    "query_s": 6.696282453136519,
+    "with_setup_s": 10.523670865766084,
+    "length": 0.8387925810813123,
+    "trials": 120,
+    "success": 70,
+    "statuses": {
+      "ik_search_failed": 50,
+      "success": 70
+    },
+    "joints": [
+      4,
+      29,
+      7,
+      30
+    ],
+    "median_p95_ms": [
+      57.838709093630314,
+      233.28800159506494
+    ]
+  },
+  "kinematic": {
+    "nominal": 3,
+    "query_s": 6.551251615708073,
+    "with_setup_s": 10.378640028337637,
+    "length": 0.9544000142909264,
+    "trials": 120,
+    "success": 77,
+    "statuses": {
+      "ik_search_failed": 43,
+      "success": 77
+    },
+    "joints": [
+      6,
+      29,
+      12,
+      30
+    ],
+    "median_p95_ms": [
+      58.660458540543914,
+      74.31945654097944
+    ]
+  },
+  "collision": {
+    "nominal": 3,
+    "query_s": 6.729364630610992,
+    "with_setup_s": 10.556753043240557,
+    "length": 0.9544000142909264,
+    "trials": 120,
+    "success": 77,
+    "statuses": {
+      "ik_search_failed": 43,
+      "success": 77
+    },
+    "joints": [
+      6,
+      29,
+      12,
+      30
+    ],
+    "median_p95_ms": [
+      58.793614502064884,
+      73.577666352503
+    ]
+  },
+  "connected": {
+    "nominal": 3,
+    "query_s": 5.606947350005309,
+    "with_setup_s": 9.434335762634873,
+    "length": 0.9529146803352365,
+    "trials": 120,
+    "success": 73,
+    "statuses": {
+      "ik_search_failed": 47,
+      "success": 73
+    },
+    "joints": [
+      8,
+      26,
+      9,
+      30
+    ],
+    "median_p95_ms": [
+      61.54606805648655,
+      73.4168715425767
+    ]
+  },
+  "fixed_slice": {
+    "before": 279,
+    "after": 301,
+    "gained": 22,
+    "lost": 0
+  },
+  "fixed_total": {
+    "before": 301,
+    "after": 301,
+    "gained": 0,
+    "lost": 0
+  }
+}

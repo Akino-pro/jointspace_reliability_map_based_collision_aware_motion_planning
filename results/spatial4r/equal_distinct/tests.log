@@ -1,0 +1,122 @@
+............Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 3 targets
+Stage 1: solving target 1/3
+Stage 1: target 1/3 finished in 0.00s; no solution
+Stage 1: solving target 2/3
+Stage 1: target 2/3 finished in 0.00s; no solution
+Stage 1: solving target 3/3
+Stage 1: target 3/3 finished in 0.00s; no solution
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 3 targets
+Stage 1: solving target 1/3
+Stage 1: target 1/3 finished in 0.00s; cost=3.0000000000
+Stage 1: solving target 2/3
+Stage 1: target 2/3 finished in 0.00s; cost=1.0000000000
+Stage 1: solving target 3/3
+Stage 1: target 3/3 finished in 0.00s; cost=2.0000000000
+Stage 2: replanning to projected goal from target 2; stage 1 best cost=1.0000000000
+..Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 3 targets
+Stage 1: solving target 1/3
+Stage 1: target 1/3 finished in 0.00s; no solution
+Stage 1: solving target 2/3
+Stage 1: target 2/3 finished in 0.00s; cost=2.0000000000
+Stage 1: solving target 3/3
+Stage 1: target 3/3 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 3; stage 1 best cost=1.0000000000
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 3 targets
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+Stage 1: solving target 1/1
+Stage 1: target 1/1 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 1; stage 1 best cost=1.0000000000
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 3 targets
+Stage 1: solving target 1/3
+Stage 1: target 1/3 finished in 0.00s; cost=3.0000000000
+Stage 1: solving target 2/3
+Stage 1: target 2/3 finished in 0.00s; cost=2.0000000000
+Stage 1: solving target 3/3
+Stage 1: target 3/3 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 3; stage 1 best cost=1.0000000000
+..Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+..Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+Stage 1: solving target 1/1
+Stage 1: target 1/1 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 1; stage 1 best cost=1.0000000000
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+Stage 1: solving target 1/1
+Stage 1: target 1/1 finished in 0.00s; cost=1.0000000000
+..Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+Stage 1: solving target 1/1
+Stage 1: target 1/1 finished in 0.00s; no solution
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 4 targets
+Stage 1: solving target 1/4
+Stage 1: target 1/4 finished in 0.00s; cost=4.0000000000
+Stage 1: solving target 2/4
+Stage 1: target 2/4 finished in 0.00s; cost=3.0000000000
+Stage 1: solving target 3/4
+Stage 1: target 3/4 finished in 0.00s; cost=2.0000000000
+Stage 1: solving target 4/4
+Stage 1: target 4/4 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 4; stage 1 best cost=1.0000000000
+.Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 1 targets
+Stage 1: solving target 1/1
+Stage 1: target 1/1 finished in 0.00s; cost=1.0000000000
+Stage 2: replanning to projected goal from target 1; stage 1 best cost=1.0000000000
+..Geometry: 0 reliability branches; 0 -> 0 boxes after equal-reliability merging; 1 free regions, 0 directed edges; 5 SSM samples, 2 targets
+Stage 1: solving target 1/2
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 149 duplicate paths.
+Stage 1: target 1/2 finished in 0.04s; cost=0.0016173774
+Stage 1: solving target 2/2
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 149 duplicate paths.
+Stage 1: target 2/2 finished in 0.03s; cost=0.0017500746
+Stage 2: replanning to projected goal from target 1; stage 1 best cost=0.0016173774
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 149 duplicate paths.
+...INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 99 duplicate paths.
+..INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 29 duplicate paths.
+.INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 10 duplicate paths.
+...........length stub 2.28129792958498e-05
+connected stub 1.171184703707695e-05
+length stub 1.1692056432366371e-05
+connected stub 9.607989341020584e-06
+................INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 9 duplicate paths.
+......................Spatial post-failure: joint 1 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 2 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 3 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 4 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+.........
+----------------------------------------------------------------------
+Ran 99 tests in 3.146s
+
+OK

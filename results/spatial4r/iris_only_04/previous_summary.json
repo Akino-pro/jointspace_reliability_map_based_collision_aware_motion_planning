@@ -1,0 +1,294 @@
+{
+  "original": {
+    "length": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "slice": 73,
+      "direct": 0,
+      "total": 73,
+      "vs_m4": -10,
+      "best_slice": 91,
+      "slice_regret": 18,
+      "query_s": 6.473205091373529,
+      "with_setup_s": 10.446487281820737,
+      "length": 0.8691755126061855
+    },
+    "kinematic": {
+      "trials": 160,
+      "choices": [
+        "kinematic",
+        "kinematic",
+        "kinematic",
+        "kinematic"
+      ],
+      "slice": 90,
+      "direct": 0,
+      "total": 90,
+      "vs_m4": 7,
+      "best_slice": 91,
+      "slice_regret": 1,
+      "query_s": 6.086221890291199,
+      "with_setup_s": 10.059504080738407,
+      "length": 1.0402160495509754
+    },
+    "collision": {
+      "trials": 160,
+      "choices": [
+        "collision",
+        "collision",
+        "collision",
+        "collision"
+      ],
+      "slice": 87,
+      "direct": 0,
+      "total": 87,
+      "vs_m4": 4,
+      "best_slice": 91,
+      "slice_regret": 4,
+      "query_s": 6.384700738242827,
+      "with_setup_s": 10.357982928690035,
+      "length": 1.0453708426872836
+    },
+    "connected": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "connected",
+        "connected",
+        "connected"
+      ],
+      "slice": 83,
+      "direct": 0,
+      "total": 83,
+      "vs_m4": 0,
+      "best_slice": 91,
+      "slice_regret": 8,
+      "query_s": 5.490580000972841,
+      "with_setup_s": 9.463862191420048,
+      "length": 0.9937569136230573
+    },
+    "weighted_cost": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "kinematic",
+        "kinematic",
+        "connected"
+      ],
+      "slice": 86,
+      "direct": 0,
+      "total": 86,
+      "vs_m4": 3,
+      "best_slice": 91,
+      "slice_regret": 5,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 0.9636529073509227
+    },
+    "normalized_cost": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "kinematic",
+        "kinematic",
+        "connected"
+      ],
+      "slice": 86,
+      "direct": 0,
+      "total": 86,
+      "vs_m4": 3,
+      "best_slice": 91,
+      "slice_regret": 5,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 0.9636529073509227
+    },
+    "arc_connected": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "kinematic",
+        "kinematic",
+        "kinematic"
+      ],
+      "slice": 91,
+      "direct": 0,
+      "total": 91,
+      "vs_m4": 8,
+      "best_slice": 91,
+      "slice_regret": 0,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 1.0438259534222154
+    },
+    "arc_safe": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "kinematic",
+        "kinematic",
+        "collision"
+      ],
+      "slice": 88,
+      "direct": 0,
+      "total": 88,
+      "vs_m4": 5,
+      "best_slice": 91,
+      "slice_regret": 3,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 1.0489807465585237
+    }
+  },
+  "shifted": {
+    "length": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "slice": 77,
+      "direct": 0,
+      "total": 77,
+      "vs_m4": -6,
+      "best_slice": 90,
+      "slice_regret": 13,
+      "query_s": 6.473205091373529,
+      "with_setup_s": 10.446487281820737,
+      "length": 0.8691755126061855
+    },
+    "kinematic": {
+      "trials": 160,
+      "choices": [
+        "kinematic",
+        "kinematic",
+        "kinematic",
+        "kinematic"
+      ],
+      "slice": 89,
+      "direct": 0,
+      "total": 89,
+      "vs_m4": 6,
+      "best_slice": 90,
+      "slice_regret": 1,
+      "query_s": 6.086221890291199,
+      "with_setup_s": 10.059504080738407,
+      "length": 1.0402160495509754
+    },
+    "collision": {
+      "trials": 160,
+      "choices": [
+        "collision",
+        "collision",
+        "collision",
+        "collision"
+      ],
+      "slice": 86,
+      "direct": 0,
+      "total": 86,
+      "vs_m4": 3,
+      "best_slice": 90,
+      "slice_regret": 4,
+      "query_s": 6.384700738242827,
+      "with_setup_s": 10.357982928690035,
+      "length": 1.0453708426872836
+    },
+    "connected": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "connected",
+        "connected",
+        "connected"
+      ],
+      "slice": 83,
+      "direct": 0,
+      "total": 83,
+      "vs_m4": 0,
+      "best_slice": 90,
+      "slice_regret": 7,
+      "query_s": 5.490580000972841,
+      "with_setup_s": 9.463862191420048,
+      "length": 0.9937569136230573
+    },
+    "weighted_cost": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "kinematic",
+        "kinematic",
+        "connected"
+      ],
+      "slice": 87,
+      "direct": 0,
+      "total": 87,
+      "vs_m4": 4,
+      "best_slice": 90,
+      "slice_regret": 3,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 0.9636529073509227
+    },
+    "normalized_cost": {
+      "trials": 160,
+      "choices": [
+        "length",
+        "kinematic",
+        "kinematic",
+        "connected"
+      ],
+      "slice": 87,
+      "direct": 0,
+      "total": 87,
+      "vs_m4": 4,
+      "best_slice": 90,
+      "slice_regret": 3,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 0.9636529073509227
+    },
+    "arc_connected": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "kinematic",
+        "kinematic",
+        "kinematic"
+      ],
+      "slice": 90,
+      "direct": 0,
+      "total": 90,
+      "vs_m4": 7,
+      "best_slice": 90,
+      "slice_regret": 0,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 1.0438259534222154
+    },
+    "arc_safe": {
+      "trials": 160,
+      "choices": [
+        "connected",
+        "kinematic",
+        "kinematic",
+        "collision"
+      ],
+      "slice": 87,
+      "direct": 0,
+      "total": 87,
+      "vs_m4": 4,
+      "best_slice": 90,
+      "slice_regret": 3,
+      "query_s": 24.435299171251245,
+      "with_setup_s": 28.408581361698452,
+      "length": 1.0489807465585237
+    }
+  }
+}

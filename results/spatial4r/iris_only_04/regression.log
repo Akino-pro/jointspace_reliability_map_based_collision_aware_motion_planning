@@ -1,0 +1,21 @@
+..................Adjacency retry 0,1: minimum violation 0
+Adjacency retry 0,1: minimum violation 0.1
+..........INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 9 duplicate paths.
+......................Spatial post-failure: joint 1 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 2 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 3 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 2 unique paths, discarded 298 duplicate paths.
+Spatial post-failure: joint 4 locked, 1 3D regions, 2 found IK goals; one GCS solve
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 1 unique paths, discarded 299 duplicate paths.
+.........
+----------------------------------------------------------------------
+Ran 59 tests in 2.588s
+
+OK

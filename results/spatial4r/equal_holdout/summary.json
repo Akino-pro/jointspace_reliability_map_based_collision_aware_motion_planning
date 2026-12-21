@@ -1,0 +1,170 @@
+{
+  "scheduled": 6,
+  "matched": {
+    "tasks": 6,
+    "trials_per_method": 240,
+    "mean_length_rad": {
+      "length": 0.8334184341998508,
+      "kinematic": 1.0217835704443818,
+      "collision": 1.0129599951669122,
+      "connected": 1.0336324914986939
+    },
+    "successes": {
+      "length": 111,
+      "kinematic": 152,
+      "collision": 153,
+      "connected": 155
+    },
+    "mean_length_increase_pct": 24.023233598266238,
+    "task_length_increase_pct": {
+      "median": 19.755345412610037,
+      "p90": 39.64218688504002,
+      "max": 45.572168632880164
+    },
+    "vs_length": {
+      "delta_pp": 18.333333333333332,
+      "wins": 6,
+      "ties": 0,
+      "losses": 0
+    },
+    "vs_kinematic": {
+      "delta_pp": 1.25,
+      "wins": 3,
+      "ties": 3,
+      "losses": 0
+    },
+    "vs_collision": {
+      "delta_pp": 0.8333333333333334,
+      "wins": 2,
+      "ties": 4,
+      "losses": 0
+    }
+  },
+  "methods": {
+    "length": {
+      "nominal": 6,
+      "query_s": 125.56743044355729,
+      "with_setup_s": 130.9862081333607,
+      "statuses": {
+        "unreachable": 10,
+        "ik_search_failed": 119,
+        "success": 111
+      },
+      "joints": [
+        2,
+        38,
+        11,
+        60
+      ],
+      "median_p95_ms": [
+        53.881059400737286,
+        94.2946926108561
+      ]
+    },
+    "kinematic": {
+      "nominal": 6,
+      "query_s": 87.43244027195033,
+      "with_setup_s": 92.85121796175372,
+      "statuses": {
+        "unreachable": 15,
+        "ik_search_failed": 70,
+        "success": 152,
+        "no_path_in_iris_coverage": 1,
+        "all_found_goals_in_collision": 2
+      },
+      "joints": [
+        8,
+        49,
+        35,
+        60
+      ],
+      "median_p95_ms": [
+        65.73440495412797,
+        94.31262774160132
+      ]
+    },
+    "collision": {
+      "nominal": 6,
+      "query_s": 85.57521168061066,
+      "with_setup_s": 90.99398937041406,
+      "statuses": {
+        "unreachable": 14,
+        "ik_search_failed": 70,
+        "success": 153,
+        "no_path_in_iris_coverage": 1,
+        "all_found_goals_in_collision": 2
+      },
+      "joints": [
+        9,
+        49,
+        35,
+        60
+      ],
+      "median_p95_ms": [
+        65.95685996580869,
+        90.40210237726569
+      ]
+    },
+    "connected": {
+      "nominal": 6,
+      "query_s": 103.76168735457274,
+      "with_setup_s": 109.18046504437613,
+      "statuses": {
+        "unreachable": 13,
+        "ik_search_failed": 70,
+        "success": 155,
+        "all_found_goals_in_collision": 2
+      },
+      "joints": [
+        10,
+        49,
+        36,
+        60
+      ],
+      "median_p95_ms": [
+        66.60942791495472,
+        93.35113911656663
+      ]
+    }
+  },
+  "pooled_exploratory": {
+    "tasks": 10,
+    "trials_per_method": 400,
+    "mean_length_rad": {
+      "length": 0.9278964857253194,
+      "kinematic": 1.12214817572351,
+      "collision": 1.0756879607551197,
+      "connected": 1.1267158100548482
+    },
+    "successes": {
+      "length": 172,
+      "kinematic": 242,
+      "collision": 248,
+      "connected": 259
+    },
+    "mean_length_increase_pct": 21.4268862301074,
+    "task_length_increase_pct": {
+      "median": 21.136155728129424,
+      "p90": 47.846456992577885,
+      "max": 68.31505222985747
+    },
+    "vs_length": {
+      "delta_pp": 21.75,
+      "wins": 10,
+      "ties": 0,
+      "losses": 0
+    },
+    "vs_kinematic": {
+      "delta_pp": 4.25,
+      "wins": 6,
+      "ties": 3,
+      "losses": 1
+    },
+    "vs_collision": {
+      "delta_pp": 2.75,
+      "wins": 5,
+      "ties": 4,
+      "losses": 1
+    }
+  }
+}
