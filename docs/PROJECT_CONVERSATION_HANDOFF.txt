@@ -2,6 +2,18 @@ PROJECT AND CONVERSATION HANDOFF
 Updated: 2026-12-21
 Language: English, following the user's instruction that project documentation be in English.
 
+RESULTS DEDUPLICATION | 2026-12-21
+
+On 2026-12-21, cleanup removed 43 duplicate nonempty logs and
+replaced 280 identical JSON, NPZ and CSV copies with hard links.
+All unique contents and data paths were verified. Local allocation
+fell by 2,744,320 bytes (2.62 MiB). Git and cloud tools may store
+linked paths separately. See docs/storage_audit/cleanup.csv for the
+retained file and SHA-256 of each entry. In-place writes to a linked
+file change every alias. Use a fresh output directory, or replace
+the path atomically before editing it independently. Scripts, locks,
+empty files and run-status records remain independent.
+
 4R CORRIDOR SCREEN AND STORAGE AUDIT | 2026-12-21
 
 See results/spatial4r/equal_corridor/README.md. Offline screening
@@ -22,8 +34,7 @@ Both cases had actual path exposure. M4 tied M3 once and won once,
 but lost to M2 on 7. No general superiority claim. Minimum sampled
 available memory was 40.66 GiB.
 
-Storage. See docs/storage_audit/README.md. No original result was
-deleted or changed. A verified temporary archive reduced the 902
+Storage. See docs/storage_audit/README.md. The initial audit preceded the cleanup above. A verified temporary archive reduced the 902
 3R JSON files from 235.86 to 15.90 MiB. Raw paths remain required
 by current tools. The design-only alternative overlaps this estimate.
 
