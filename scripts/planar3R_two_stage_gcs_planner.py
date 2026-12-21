@@ -53,7 +53,7 @@ def solve_target_sets(regions, edges, start, targets, weights, rounding=True,
                       mip_relative_gap=0.01, solver_backend=None,
                       nonlinear_task=None, restriction_solver_backend="snopt", diagnostics=None,
                       compact_constraints=False, mosek_solve_form=None, retain_rounded_results=True,
-                      mosek_threads=None):
+                      mosek_threads=None, validate_rounded=False):
     """Use a direct terminal vertex for a single target; charge physical motion."""
     from pydrake.geometry.optimization import Point
     from pydrake.solvers import L2NormCost
@@ -163,6 +163,21 @@ def solve_target_sets(regions, edges, start, targets, weights, rounding=True,
     if len(edges) >= 1000:
         print(f"GCS terminals attached; starting relaxation and rounding after "
               f"{time.perf_counter()-build_began:.2f}s of model construction", flush=True)
+    if validate_rounded:
+        from scripts.periodic_graph import path_in_regions
+
+        def valid_candidate(candidate, result):
+            endpoint = candidate[-1].u() if multiple_targets else candidate[-1].v()
+            target = targets[target_vertices[endpoint.name()]]["polytope"]
+            points, _ = lift_path(candidate, result, planner.edge_shifts, dimension)
+            active = [edge for edge in candidate if edge.u().name() in planner.names]
+            route = [planner.names.index(edge.u().name()) for edge in active]
+            shifts = [planner.edge_shifts.get(edge.name(), np.zeros(dimension)) for edge in active]
+            solved = dict(waypoints=points[:-1] if multiple_targets else points,
+                          region_route=route, route_spec=dict(shifts=shifts))
+            return path_in_regions(solved, regions, start, target)
+
+        planner.rounded_candidate_validator = valid_candidate
     waypoints, results = planner.SolvePath(rounding=rounding, preprocessing=True)
     if diagnostics is not None:
         relaxed = results.get("relaxation_result")
@@ -175,6 +190,7 @@ def solve_target_sets(regions, edges, start, targets, weights, rounding=True,
                 key: float(getattr(details, key)) for key in ("rescode", "solution_status", "optimizer_time")
                 if hasattr(details, key)}
         diagnostics.update(
+            rejected_improvements=results.get("rejected_improvements", 0),
             rounded_path_count=results.get("rounded_path_count", 0),
             successful_rounded_path_count=results.get("successful_rounded_path_count", 0),
             max_rounded_paths=max_rounded_paths, max_rounding_trials=max_rounding_trials,

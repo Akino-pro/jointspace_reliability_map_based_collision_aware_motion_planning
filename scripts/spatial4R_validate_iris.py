@@ -44,7 +44,7 @@ def validate(checkpoint=None, samples=5000, seed=2026, model_module=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--robot", choices=["ftwmax", "rcmax"], default="ftwmax")
+    parser.add_argument("--robot", choices=["ftwmax", "rcmax", "equal"], default="ftwmax")
     parser.add_argument("--iris-regions", default=None)
     parser.add_argument("--samples", type=int, default=5000)
     parser.add_argument("--output", default=None)

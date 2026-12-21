@@ -220,6 +220,8 @@ class BaseGCS:
             best_path, best_result, best_cost = None, None, np.inf
             rounded_results = []
             successful_count = 0
+            validate_candidate = getattr(self, "rounded_candidate_validator", None)
+            rejected_improvements = 0
             for candidate in paths:
                 result = self.gcs.SolveConvexRestriction(candidate, self.options,
                                                         initial_guess=relaxed)
@@ -228,9 +230,13 @@ class BaseGCS:
                 success = result.is_success()
                 successful_count += int(success)
                 if success and result.get_optimal_cost() < best_cost:
+                    if validate_candidate is not None and not validate_candidate(candidate, result):
+                        rejected_improvements += 1
+                        continue
                     best_path, best_result = candidate, result
                     best_cost = result.get_optimal_cost()
             results_dict.update(best_path=best_path, best_result=best_result,
+                                rejected_improvements=rejected_improvements,
                                 rounded_paths=paths, rounded_results=rounded_results,
                                 rounded_path_count=len(paths),
                                 successful_rounded_path_count=successful_count,

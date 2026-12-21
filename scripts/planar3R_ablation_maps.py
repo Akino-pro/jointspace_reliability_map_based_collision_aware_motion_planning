@@ -35,15 +35,22 @@ def common_regions(parents, ssms, model, reliabilities):
     lookup = build_reliability_lookup(*reliabilities)
     kin, safe = projections(ssms, model)
     reach = recovery_intervals(ssms, parents, model, list(overlaps(parents)), clip=True)
+    return partition_masks(parents, kin, safe, reach, lookup)
+
+
+def partition_masks(parents, kin, safe, reach, lookup, box_limit=None):
+    """Refine parents at all changes of three joint masks in the same chart."""
     children = []
     for i, parent in enumerate(parents):
         axes = []
-        for j in range(3):
+        for j in range(len(kin)):
             spans = (kin[j], safe[j], reach[j][i])
             cuts = sorted({-np.pi, np.pi, *(v for ranges in spans for a,b in ranges
                                            if b-a > 1e-10 for v in (a,b))})
             axes.append([(a,b,tuple(any(lo <= (a+b)/2 <= hi for lo,hi in ranges)
                                     for ranges in spans)) for a,b in zip(cuts,cuts[1:])])
+        if box_limit is not None and np.prod([len(axis) for axis in axes]) > box_limit:
+            raise ValueError("Candidate box budget exceeded")
         boxes = []
         for cell in product(*axes):
             masks = [frozenset(j+1 for j,x in enumerate(cell) if x[2][k]) for k in range(3)]
@@ -71,8 +78,9 @@ def face_edges(regions):
     from scripts.periodic_graph import RegionEdge
     from scripts.planar3R_iris_regions import interior_point
     from scipy.optimize import linprog
-    upper = np.array([p.b[-6:-3] for p in regions])
-    lower = np.array([-p.b[-3:] for p in regions])
+    dim = regions[0].A.shape[1] if regions else 3
+    upper = np.array([p.b[-2*dim:-dim] for p in regions])
+    lower = np.array([-p.b[-dim:] for p in regions])
     edges = []
     for i,p in enumerate(regions):
         widths = np.minimum(upper[i],upper)-np.maximum(lower[i],lower)
@@ -83,12 +91,12 @@ def face_edges(regions):
             if p.parents & q.parents:
                 if np.count_nonzero(widths[k]==0) != 1:
                     continue
-                lp = linprog(np.zeros(3),A_ub=A,b_ub=b,bounds=(None,None),method="highs")
+                lp = linprog(np.zeros(dim),A_ub=A,b_ub=b,bounds=(None,None),method="highs")
                 if lp.status == 2:
                     continue
                 if not lp.success:
                     raise RuntimeError(lp.message)
             elif np.any(widths[k]<=0) or interior_point(A,b) is None:
                 continue
-            edges.extend([RegionEdge(i,k,np.zeros(3)), RegionEdge(k,i,np.zeros(3))])
+            edges.extend([RegionEdge(i,k,np.zeros(dim)), RegionEdge(k,i,np.zeros(dim))])
     return edges

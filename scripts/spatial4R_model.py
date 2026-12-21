@@ -33,8 +33,11 @@ def _constant_expression(node):
 
 def reference_parameters(path=REFERENCE_FILE, parameter_set="ftwmax"):
     """Read first (ftwmax) or last (rcmax) assignments without running the script."""
+    if parameter_set=="equal":
+        return dict(a=[1.0]*4,d=[0.,0.,0.,1.],alpha=np.deg2rad([90.,-60.,-90.,0.]).tolist(),
+                    reliabilities=[.75]*4,reference_CA=None)
     if parameter_set not in ("ftwmax", "rcmax"):
-        raise ValueError("Robot parameter set must be ftwmax or rcmax")
+        raise ValueError("Robot parameter set must be ftwmax, rcmax or equal")
     names = {"alpha", "d", "l", "CA", "r1", "r2", "r3", "r4"}
     assignments = {}
     for node in ast.parse(Path(path).read_text(encoding="utf-8")).body:
@@ -57,6 +60,8 @@ def select_robot(parameter_set="ftwmax"):
     D = np.array(PARAMETERS["d"])
     A = np.array(PARAMETERS["a"])
     JOINT_RELIABILITIES = np.array(PARAMETERS["reliabilities"])
+    if "OBSTACLES" in globals():
+        OBSTACLES[:] = midpoint_obstacles()
 
 
 select_robot("ftwmax")

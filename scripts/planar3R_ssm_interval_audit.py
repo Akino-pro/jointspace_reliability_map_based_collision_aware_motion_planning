@@ -39,12 +39,16 @@ def propagate(seeds, edges, j):
     return current
 
 
-def recovery_intervals(ssms, regions, model, edges, clip=False):
-    seeds = [[[] for _ in regions] for _ in range(3)]
+def recovery_intervals(ssms, regions, model, edges, clip=False, *, free=None, step=STEP_SIZE):
+    dim = regions[0].A.shape[1] if regions else 3
+    if free is None:
+        def free(q):
+            return is_collision_free(q, model["obstacles"], link_radius=model["link_radius"])
+    seeds = [[[] for _ in regions] for _ in range(dim)]
     for points in ssms:
-        safe = np.array([is_collision_free(q, model["obstacles"], link_radius=model["link_radius"])
+        safe = np.array([free(q)
                          for q in points])
-        jumps = np.linalg.norm(np.diff(points, axis=0), axis=1) > 2*STEP_SIZE
+        jumps = np.linalg.norm(np.diff(points, axis=0), axis=1) > 2*step
         for i, p in enumerate(regions):
             inside = safe & np.all(points @ p.A.T <= p.b+1e-9, axis=1)
             if clip:
@@ -67,9 +71,9 @@ def recovery_intervals(ssms, regions, model, edges, clip=False):
             gaps = (np.diff(indices) != 1) | jumps[indices[:-1]]
             for run in np.split(indices, np.flatnonzero(gaps)+1):
                 lo, hi = points[run].min(axis=0), points[run].max(axis=0)
-                for j in range(3):
+                for j in range(dim):
                     seeds[j][i].append((lo[j], hi[j]))
-    return [propagate(seeds[j], edges, j) for j in range(3)]
+    return [propagate(seeds[j], edges, j) for j in range(dim)]
 
 
 def main():

@@ -262,7 +262,7 @@ def main():
     state.add_argument("--path", help="Saved pre-failure report; defaults to the current ftwmax midpoint result")
     parser.add_argument("--waypoint-index", type=int, default=0)
     parser.add_argument("--goal", type=float, nargs=3)
-    parser.add_argument("--robot", choices=["ftwmax", "rcmax"])
+    parser.add_argument("--robot", choices=["ftwmax", "rcmax", "equal"])
     parser.add_argument("--iris-regions")
     parser.add_argument("--ik-starts", type=int, default=IK_MAX_STARTS)
     parser.add_argument("--ik-seed", type=int, default=0)

@@ -27,7 +27,8 @@ def overlaps(regions):
         A = np.vstack([regions[i].A for i in (a, b)])
         B = np.concatenate([regions[i].b for i in (a, b)])
         limits = []
-        for axis in np.vstack([np.eye(3), -np.eye(3)]):
+        dim = A.shape[1]
+        for axis in np.vstack([np.eye(dim), -np.eye(dim)]):
             r = linprog(axis, A_ub=A, b_ub=B, bounds=(None, None))
             if r.status == 2 and not limits:
                 break
@@ -35,7 +36,7 @@ def overlaps(regions):
                 raise RuntimeError(r.message)
             limits.append(r.fun)
         if limits:
-            yield a, b, np.array(limits[:3]), -np.array(limits[3:])
+            yield a, b, np.array(limits[:dim]), -np.array(limits[dim:])
 
 
 def reachable(regions, edges, model, angles, goals, j):

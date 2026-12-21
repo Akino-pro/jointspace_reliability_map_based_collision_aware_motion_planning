@@ -15,12 +15,14 @@ def result(cost, success=True):
 
 
 class RoundingHistoryTests(unittest.TestCase):
-    def run_candidates(self, retain, candidates):
+    def run_candidates(self, retain, candidates, validator=None):
         planner = BaseGCS.__new__(BaseGCS)
         planner.options = SimpleNamespace(max_rounded_paths=3)
         planner.source, planner.target = object(), object()
         planner.rounding_fn = []
         planner.retain_rounded_results = retain
+        if validator is not None:
+            planner.rounded_candidate_validator = validator
         planner.gcs = Mock()
         planner.gcs.SolveShortestPath.return_value = result(.5)
         planner.gcs.SamplePaths.return_value = [["early-best"], ["failed"], ["later-worse"]]
@@ -28,6 +30,22 @@ class RoundingHistoryTests(unittest.TestCase):
         answer = planner.solveGCS(True, True, False)
         self.assertEqual(planner.gcs.SolveConvexRestriction.call_count, 3)
         return answer
+
+    def test_invalid_minimum_does_not_discard_valid_alternatives(self):
+        for costs in ((1., 2., 3.), (3., 1., 2.)):
+            path, best, stats = self.run_candidates(
+                False, [result(c) for c in costs],
+                lambda path, solution: solution.get_optimal_cost() >= 2.)
+            self.assertEqual(best.get_optimal_cost(), 2.)
+            self.assertEqual(stats["rejected_improvements"], 1)
+            self.assertEqual(stats["successful_rounded_path_count"], 3)
+
+    def test_no_valid_alternative_returns_no_path(self):
+        path, best, stats = self.run_candidates(
+            False, [result(c) for c in (3., 2., 1.)], lambda path, solution: False)
+        self.assertIsNone(path)
+        self.assertIsNone(best)
+        self.assertEqual(stats["rejected_improvements"], 3)
 
     def test_bounded_history_keeps_early_best_and_exact_success_count(self):
         best = result(1.)

@@ -304,7 +304,7 @@ def plan_before_failure(start=model.START_CONFIGURATION, goal=None,
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--robot", choices=["ftwmax", "rcmax"], default="ftwmax")
+    parser.add_argument("--robot", choices=["ftwmax", "rcmax", "equal"], default="ftwmax")
     parser.add_argument("--q", type=float, nargs=4, default=model.START_CONFIGURATION.tolist())
     parser.add_argument("--goal", type=float, nargs=3)
     parser.add_argument("--iris-regions", default=None,
