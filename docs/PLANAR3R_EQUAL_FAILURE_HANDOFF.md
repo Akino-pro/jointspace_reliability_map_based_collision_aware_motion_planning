@@ -168,6 +168,18 @@ run_connected "$np" "$base/np"
 
 ## 新设备离线覆盖对照：VCC + IRIS-NP2 vs. VCC + IRIS-ZO
 
+**2026-12-20 四方法同图消融预实验已完成。** [复现说明](../results/planar3r/ablation_3r_01/README.md) · [逐场数据](../results/planar3r/ablation_3r_01/scenes.csv) · [按关节统计](../results/planar3r/ablation_3r_01/joints.csv) · [独立离线检查](../results/planar3r/ablation_3r_01/independent_summary.json)。后续统一使用安全内缩、保留起点的 IRIS-NP。复用下方六场，未加桥。按 M1 长度、M2 运动学、M3 安全目标投影、M4 锁定切片连通排列，纯切片成功 54、55、72、101 次，含后备成功 103、118、129、120 次，各 180 次。24 条名义路径全部成功，四法图与候选目标哈希逐场一致。共用各地图分界和稀疏邻接，不能与下方旧图结果合并。
+
+独立 1,152 个锁定条件，301/501 网格找到 553 条路径。M4 检出 339 条，漏判 214 条中 52 条无覆盖内安全目标，162 条端点覆盖但切片不连通。J3 占 145 条漏判。M3 最终成功最多，M4 后备调用最少，未证实 M4 全面占优。矩形窄通道 M1 路长 7.709 rad，M4 为 6.358 rad，正式 30 场前先核对候选舍入和终点选择。并行两场，主服务采样峰值 17.98 GiB，主机最低可用 27.60 GiB，无 OOM。
+
+**2026-12-20 六个新场景的 IRIS-NP 验证。** [方法和复现](../results/planar3r/heldout_3r_01_start/README.md) · [逐场结果](../results/planar3r/heldout_3r_01_start/scenes.csv) · [加桥配对](../results/planar3r/heldout_3r_01_start/paired.csv)。[统一内缩组](../results/planar3r/heldout_3r_01/README.md)在两组偏置和矩形窄通道丢失起点，另外三场的连通性、运动学、长度法最终分别成功 64、44、42 次，各 90 次。求解前另设保留起点组，复用同一批原始区域，对包含起点的区域把各面内缩量限制在起点余量的一半以内。两组不可合并计数。
+
+保留起点组 18 条名义路径均成功。按上述方法顺序，纯切片分别成功 104、54、42 次，含后备成功 130、113、99 次，各 180 次。连通性法在两组偏置均落后于运动学法。运动学法独立分区，比较包含图结构差异。四场共 360 对固定锁定状态，桥接使网格调用从 138 降为 113，减少的 25 次均为 J3，最终成败全部不变。下一步优先分析偏置场景的各关节失败与路径绕行，再用独立种子验证。此批为探索性结果，不能代替 VCC 正式对照。
+
+两组并行，每组限 24 GiB、禁用本组 swap，系统可用内存最低约 20 GiB，系统 swap 一度用满，无实验 OOM。圆形窄通道连通性图 5,032 边，保留起点组两阶段共 684 秒，运动学图 658 边、4.64 秒。共享主机建议串行跑这类大图。
+
+**2026-12-20 第 11 轮固定轨迹恢复对照。** [结果与命令](../results/planar3r/formal_connected_v1/vcc_pilot_11/README.md) · [逐次配对](../results/planar3r/formal_connected_v1/vcc_pilot_11/replay/paired.csv)。第 08 轮全部 240 个条件和第 10 轮窄通道 120 个条件各用两套覆盖重新恢复，360 对最终成败均一致。ZO 可靠性法在窄通道上，固定第 08 轮轨迹时两套均为 18/30，固定第 10 轮轨迹时均为 21/30。第 10 轮轨迹的 J3 前七处由网格救回转为纯切片成功。下一步建议在未参与调参的场景上检验名义路径选择与后备依赖，不将两场景结果外推到 30 组。
+
 **2026-12-20 第 10 轮几何桥接。** [方法与复现](../results/planar3r/formal_connected_v1/vcc_pilot_10/README.md) · [第 08 / 10 轮对比](../results/planar3r/formal_connected_v1/vcc_pilot_10/bridge_comparison.csv)。保留第 08 轮全部父区域。圆形场景受第一连杆碰撞面阻隔，非周期图表下不桥接。窄通道每个后端加一个保守验证的关节空间盒。ZO 冻结连通数 3→8/43，新增均为 J3；NP2 仍为 8/43。两套桥接后均有 23 个条件在三维图上连通、锁定后断开。下一步可固定名义路径，仅在故障恢复阶段引入桥接，区分轨迹变化与切片收益。仍为预试。
 
 **2026-12-20 锁定条件筛选与连通分量对照。** [第 08、09 轮复现与诊断](../results/planar3r/formal_connected_v1/vcc_pilot_09/README.md) · [汇总](../results/planar3r/formal_connected_v1/vcc_pilot_09/pilot_summary.csv)。第 08 轮用每场景 384 个独立锁定条件筛选，可靠性法 NP2、ZO 分别恢复 38/60、37/60。第 09 轮再要求全部父区域与名义起点连通，分别为 36/60、34/60，求解变慢。原 NP 同两场景为 42/60。窄通道 ZO 候选池已有多个分量，建议下一步从场景几何构造桥接区域，继续隔离冻结评估样本。暂未冻结正式参数。
@@ -256,6 +268,7 @@ done
 | 2026-12-20 / Ryzen 9950X3D | 目标引导、图规模筛选和在线试跑 | NP2 和 ZO 各 2/2 配对 | 窄通道锁定目标覆盖不足 | 独立锁定角目标覆盖筛选 | results/planar3r/formal_connected_v1/vcc_pilot_07 |
 | 2026-12-20 / Ryzen 9950X3D | 08 独立锁定条件评分、09 全连通对照 | 16 条名义路径、480 次锁定 | 09 目标覆盖下降，ZO 耗时增加 | 评估跨分量桥接候选 | results/planar3r/formal_connected_v1/vcc_pilot_08、09 |
 | 2026-12-20 / Ryzen 9950X3D | 10 几何桥接 | 8 条名义路径、240 次锁定 | 窄通道 ZO 可靠性法含后备 18→21/30，求解时间增加 | 固定名义路径的恢复对照 | results/planar3r/formal_connected_v1/vcc_pilot_10 |
+| 2026-12-20 / Ryzen 9950X3D | 11 固定路径交叉复跑 | 360 对、720 次恢复 | 最终成败无变化，7 次免用后备 | 在新场景复核 | results/planar3r/formal_connected_v1/vcc_pilot_11 |
 
 ### Original NP formal run on 9950X3D
 

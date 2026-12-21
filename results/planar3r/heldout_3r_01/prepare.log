@@ -1,0 +1,394 @@
+Using Python 3.12.13 environment at: /home/yuchen/.venvs/planar3r-drake
+2026-12-20 16:30:18.510405-05:00 ['/home/yuchen/.venvs/planar3r-drake/bin/python', '-B', '-u', '-m', 'scripts.planar3R_holdout', 'results/planar3r/heldout_3r_01', 'prepare']
+prepare circle_direct_970001
+candidate seeds: 25, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=0.975s
+seed 1: starting IRIS at [0.6356, -0.6824, 1.9275]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 1: region 2, time=1.783s
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 15: region 3, time=1.421s
+seed 16: starting IRIS at [1.8008966087998193, -1.2561065296180085, -2.2430925556165593]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 16: region 4, time=0.857s
+seed 17: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 17: region 5, time=1.550s
+seed 18: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 6, time=1.412s
+seed 19: already covered
+seed 20: already covered
+seed 21: already covered
+seed 22: already covered
+seed 23: already covered
+seed 24: already covered
+saved 6 IRIS regions to results/planar3r/heldout_3r_01/circle_direct_970001/raw.npz
+SCREEN {'scene': 'circle_direct_970001', 'raw': 6, 'parents': 6, 'start': True, 'covered_safe_goals': 780, 'bridge': {'components': [[0, 1, 4], [2, 3, 5]], 'barriers': [{'left_max': 0.6649267543000994, 'right_min': 0.8603728404433943, 'blocked_angle': 0.7168421209319121}], 'lines': 0, 'attempts': 0, 'status': 'first_link_barrier'}, 'files': {'base': {'coverage': 0.8401029594381996, 'global_bad': 0, 'local_bad': 0, 'vertices': 146, 'vertex_bad': 0, 'sha256': '5f444e8288c4a8f9407ca02340c5b86f69a1bb32d6c0d0f1c1ea3fd6b5920fc6'}, 'bridge': {'coverage': 0.8401029594381996, 'global_bad': 0, 'local_bad': 0, 'vertices': 146, 'vertex_bad': 0, 'sha256': 'd6559968cb9ba7af4385d782b531aa446ba23b63335068e4e44e813fd5367245'}}, 'passed': True}
+prepare circle_offset_970002
+candidate seeds: 26, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.00012331966795904337 is below the threshold 0.02.
+seed 0: region 1, time=1.621s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=0.987s
+seed 17: starting IRIS at [1.8008966087998193, -1.2561065296180085, -2.2430925556165593]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 17: region 3, time=0.412s
+seed 18: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 4, time=1.200s
+seed 19: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 19: region 5, time=1.830s
+seed 20: already covered
+seed 21: already covered
+seed 22: already covered
+seed 23: already covered
+seed 24: already covered
+seed 25: starting IRIS at [0.2745197320547845, 1.719720004708071, -1.6714263559279159]
+INFO:drake:IrisNp iteration 0
+seed 25 failed: The current center of the IRIS region is within options.configuration_space_margin of being infeasible.  Check your sample point and/or any additional constraints you've passed in via the options. The configuration space surrounding the sample point must have an interior.
+saved 5 IRIS regions to results/planar3r/heldout_3r_01/circle_offset_970002/raw.npz
+SCREEN {'scene': 'circle_offset_970002', 'raw': 5, 'parents': 5, 'start': False, 'covered_safe_goals': 820, 'bridge': {'components': [[0, 3], [1, 2, 4]], 'barriers': [], 'lines': 1666, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.2313857748077348, -2.417039543879257, -1.7240943132036204], 'upper': [2.6564374607398493, -2.1570395438792573, -1.0840943132036203], 'design_connected': 0.7135416666666666, 'volume': 0.2371286005391037}}, 'files': {'base': {'coverage': 0.865707304054843, 'global_bad': 0, 'local_bad': 0, 'vertices': 90, 'vertex_bad': 0, 'sha256': 'b695dac9634822d8afd9bafd3bbe2dafe73382fff6a248d50829a8bf06c654a3'}, 'bridge': {'coverage': 0.8664829116140977, 'global_bad': 0, 'local_bad': 0, 'vertices': 98, 'vertex_bad': 0, 'sha256': '416d0573a61372d6854b7d416a69c93a7042c035c4f7a9b75fae39461361a7fc'}}, 'passed': False}
+prepare circle_passage_970003
+candidate seeds: 26, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=1.406s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=1.878s
+seed 17: starting IRIS at [1.8008966087998193, -1.2561065296180085, -2.2430925556165593]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 17: region 3, time=0.773s
+seed 18: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 4, time=2.360s
+seed 19: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 19: region 5, time=2.930s
+seed 20: already covered
+seed 21: already covered
+seed 22: starting IRIS at [-0.34332367011583154, 1.3345084511573182, 0.5689513711246836]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.004648546146277075 is below the threshold 0.02.
+seed 22: region 6, time=1.753s
+seed 23: already covered
+seed 24: already covered
+seed 25: starting IRIS at [0.2745197320547845, 1.719720004708071, -1.6714263559279159]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 25: region 7, time=0.473s
+saved 7 IRIS regions to results/planar3r/heldout_3r_01/circle_passage_970003/raw.npz
+SCREEN {'scene': 'circle_passage_970003', 'raw': 7, 'parents': 7, 'start': True, 'covered_safe_goals': 394, 'bridge': {'components': [[0, 3, 5], [1, 2, 4, 6]], 'barriers': [], 'lines': 1954, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.0894987275929766, -2.4980321078719063, -1.4117136832358275], 'upper': [2.9174363456231194, -2.2380321078719065, -0.7717136832358273], 'design_connected': 0.3359375, 'volume': 0.3041688196402156}}, 'files': {'base': {'coverage': 0.8667465636370716, 'global_bad': 0, 'local_bad': 0, 'vertices': 120, 'vertex_bad': 0, 'sha256': '7b4b59154c5cc4635c398be8d63242df773135f30979e707c6091a026d52137c'}, 'bridge': {'coverage': 0.8677092211776006, 'global_bad': 0, 'local_bad': 0, 'vertices': 128, 'vertex_bad': 0, 'sha256': '415ad7d50c871604ed706725ef6d9932f0b289a5c25057b788db296b266a670f'}}, 'passed': True}
+prepare rectangle_direct_970004
+candidate seeds: 26, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=0.419s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=0.576s
+seed 17: starting IRIS at [1.8008966087998193, -1.2561065296180085, -2.2430925556165593]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 17: region 3, time=0.346s
+seed 18: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 4, time=0.507s
+seed 19: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.0069661110180071085 is below the threshold 0.02.
+seed 19: region 5, time=0.449s
+seed 20: already covered
+seed 21: already covered
+seed 22: already covered
+seed 23: already covered
+seed 24: starting IRIS at [1.91053579029583, -1.9062728826877695, 0.5815723886720492]
+INFO:drake:IrisNp iteration 0
+seed 24 failed: The current center of the IRIS region is within options.configuration_space_margin of being infeasible.  Check your sample point and/or any additional constraints you've passed in via the options. The configuration space surrounding the sample point must have an interior.
+seed 25: already covered
+saved 5 IRIS regions to results/planar3r/heldout_3r_01/rectangle_direct_970004/raw.npz
+SCREEN {'scene': 'rectangle_direct_970004', 'raw': 5, 'parents': 5, 'start': True, 'covered_safe_goals': 758, 'bridge': {'components': [[0, 3], [1, 2, 4]], 'barriers': [{'left_max': 0.7973730648066509, 'right_min': 0.918698963270709, 'blocked_angle': 0.8585099433295552}], 'lines': 0, 'attempts': 0, 'status': 'first_link_barrier'}, 'files': {'base': {'coverage': 0.8278854597245722, 'global_bad': 0, 'local_bad': 0, 'vertices': 116, 'vertex_bad': 0, 'sha256': 'f44d0a5f06457fb66f230b4e8b4015fb9d3299dd298da8a237da657ea8099229'}, 'bridge': {'coverage': 0.8278854597245722, 'global_bad': 0, 'local_bad': 0, 'vertices': 116, 'vertex_bad': 0, 'sha256': '9b5c45f36c3d6cd94d82b84f04519c47fc92fde7c62d57de4a5c09a240c8e195'}}, 'passed': True}
+prepare rectangle_offset_970005
+candidate seeds: 24, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=0.567s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=0.461s
+seed 17: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 17: region 3, time=0.556s
+seed 18: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.017702401861988962 is below the threshold 0.02.
+seed 18: region 4, time=0.827s
+seed 19: already covered
+seed 20: already covered
+seed 21: already covered
+seed 22: already covered
+seed 23: already covered
+saved 4 IRIS regions to results/planar3r/heldout_3r_01/rectangle_offset_970005/raw.npz
+SCREEN {'scene': 'rectangle_offset_970005', 'raw': 4, 'parents': 4, 'start': False, 'covered_safe_goals': 776, 'bridge': {'components': [[0, 2], [1, 3]], 'barriers': [], 'lines': 1156, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.0862840844799553, -2.7055010883127473, -1.419894384594987], 'upper': [2.9337165957634688, -2.4455010883127475, -0.7798943845949868], 'design_connected': 0.6796875, 'volume': 0.3074127698775765}}, 'files': {'base': {'coverage': 0.8513719849291209, 'global_bad': 0, 'local_bad': 0, 'vertices': 80, 'vertex_bad': 0, 'sha256': '430a1800db90522438539f292c2a5d910e41182de8a6faedd045d310e13d64cd'}, 'bridge': {'coverage': 0.852557689918138, 'global_bad': 0, 'local_bad': 0, 'vertices': 88, 'vertex_bad': 0, 'sha256': '23fe57dc65c504aa434b7ec9cf15aacadfa85d8c2b14de1c58925e0eac3221ce'}}, 'passed': False}
+prepare rectangle_passage_970006
+candidate seeds: 25, cached regions: 0
+seed 0: starting IRIS at [-2.973, -2.2695, -1.2364]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=1.215s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [3.023358258715221, -2.0817737081269603, -1.3821497352497316]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=1.233s
+seed 17: starting IRIS at [1.8008966087998193, -1.2561065296180085, -2.2430925556165593]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 17: region 3, time=0.876s
+seed 18: starting IRIS at [-0.6629058153788745, 1.5296154244947493, 1.9138864584077844]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 4, time=1.540s
+seed 19: starting IRIS at [1.458837258741073, 2.6686129954709727, 2.502659172910427]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 19: region 5, time=1.758s
+seed 20: already covered
+seed 21: already covered
+seed 22: starting IRIS at [-0.34332367011583154, 1.3345084511573182, 0.5689513711246836]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 22: region 6, time=0.196s
+seed 23: already covered
+seed 24: already covered
+saved 6 IRIS regions to results/planar3r/heldout_3r_01/rectangle_passage_970006/raw.npz
+SCREEN {'scene': 'rectangle_passage_970006', 'raw': 6, 'parents': 6, 'start': False, 'covered_safe_goals': 490, 'bridge': {'components': [[0, 3, 5], [1, 2, 4]], 'barriers': [], 'lines': 1739, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 2], 'axis': 1, 'lower': [0.9724210908745833, -2.3780354780416606, -1.7561795732600423], 'upper': [2.4014697929262034, -2.118035478041661, -1.1161795732600421], 'design_connected': 0.5104166666666666, 'volume': 0.23779370402138947}}, 'files': {'base': {'coverage': 0.8481955924663646, 'global_bad': 0, 'local_bad': 0, 'vertices': 102, 'vertex_bad': 0, 'sha256': '7b2a123845479159246eb02cdd6dd31004dbaadc261f2345d78bef15c10b9c5f'}, 'bridge': {'coverage': 0.8492228272460968, 'global_bad': 0, 'local_bad': 0, 'vertices': 110, 'vertex_bad': 0, 'sha256': '77ea3b9d9876a72add82bf2f0c31d7d08f5058905969ebb5b6f3ab9674b86331'}}, 'passed': False}
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+

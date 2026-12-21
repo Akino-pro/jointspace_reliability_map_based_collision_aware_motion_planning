@@ -1,0 +1,33 @@
+Using Python 3.12.13 environment at: /home/yuchen/.venvs/planar3r-drake
+2026-12-20 16:32:28.325408-05:00 ['/home/yuchen/.venvs/planar3r-drake/bin/python', '-B', '-u', '-m', 'scripts.planar3R_holdout', 'results/planar3r/heldout_3r_01_start', 'prepare', '--preserve-start']
+prepare circle_direct_970001
+candidate seeds: 25, cached regions: 6
+saved 6 IRIS regions to results/planar3r/heldout_3r_01_start/circle_direct_970001/raw.npz
+SCREEN {'scene': 'circle_direct_970001', 'raw': 6, 'parents': 6, 'start': True, 'covered_safe_goals': 780, 'bridge': {'components': [[0, 1, 4], [2, 3, 5]], 'barriers': [{'left_max': 0.6649267543000994, 'right_min': 0.8603728404433943, 'blocked_angle': 0.7168421209319121}], 'lines': 0, 'attempts': 0, 'status': 'first_link_barrier'}, 'files': {'base': {'coverage': 0.8401029594381996, 'global_bad': 0, 'local_bad': 0, 'vertices': 146, 'vertex_bad': 0, 'sha256': '5f444e8288c4a8f9407ca02340c5b86f69a1bb32d6c0d0f1c1ea3fd6b5920fc6'}, 'bridge': {'coverage': 0.8401029594381996, 'global_bad': 0, 'local_bad': 0, 'vertices': 146, 'vertex_bad': 0, 'sha256': 'd6559968cb9ba7af4385d782b531aa446ba23b63335068e4e44e813fd5367245'}}, 'passed': True}
+prepare circle_offset_970002
+candidate seeds: 26, cached regions: 5
+saved 5 IRIS regions to results/planar3r/heldout_3r_01_start/circle_offset_970002/raw.npz
+SCREEN {'scene': 'circle_offset_970002', 'raw': 5, 'parents': 5, 'start': True, 'covered_safe_goals': 820, 'bridge': {'components': [[0, 3], [1, 2, 4]], 'barriers': [], 'lines': 1666, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.2313857748077348, -2.417039543879257, -1.7240943132036204], 'upper': [2.6564374607398493, -2.1570395438792573, -1.0840943132036203], 'design_connected': 0.7161458333333334, 'volume': 0.2371286005391037}}, 'files': {'base': {'coverage': 0.8663453038213267, 'global_bad': 0, 'local_bad': 0, 'vertices': 90, 'vertex_bad': 0, 'sha256': 'f596286f2f9ede3690cb3fee6e8c9351b67eab5ea523a0b83a69522c4301fbc5'}, 'bridge': {'coverage': 0.8671209113805814, 'global_bad': 0, 'local_bad': 0, 'vertices': 98, 'vertex_bad': 0, 'sha256': '9a636397dff4806e56aaed3bd4ba6425f70e4d481fc110a9c2c3c30567eb815c'}}, 'passed': True}
+prepare circle_passage_970003
+candidate seeds: 26, cached regions: 7
+saved 7 IRIS regions to results/planar3r/heldout_3r_01_start/circle_passage_970003/raw.npz
+SCREEN {'scene': 'circle_passage_970003', 'raw': 7, 'parents': 7, 'start': True, 'covered_safe_goals': 394, 'bridge': {'components': [[0, 3, 5], [1, 2, 4, 6]], 'barriers': [], 'lines': 1954, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.0894987275929766, -2.4980321078719063, -1.4117136832358275], 'upper': [2.9174363456231194, -2.2380321078719065, -0.7717136832358273], 'design_connected': 0.3359375, 'volume': 0.3041688196402156}}, 'files': {'base': {'coverage': 0.8668374212026946, 'global_bad': 0, 'local_bad': 0, 'vertices': 120, 'vertex_bad': 0, 'sha256': '9f36f469c46950a67d0154895421397be5e94c47fb15d0c7690fa8aebc0ad0b3'}, 'bridge': {'coverage': 0.8678000787432235, 'global_bad': 0, 'local_bad': 0, 'vertices': 128, 'vertex_bad': 0, 'sha256': '43bdfcb50d7cd2adf505030fb713616fc181fc35105d8ab0e252db351e2802cc'}}, 'passed': True}
+prepare rectangle_direct_970004
+candidate seeds: 26, cached regions: 5
+saved 5 IRIS regions to results/planar3r/heldout_3r_01_start/rectangle_direct_970004/raw.npz
+SCREEN {'scene': 'rectangle_direct_970004', 'raw': 5, 'parents': 5, 'start': True, 'covered_safe_goals': 758, 'bridge': {'components': [[0, 3], [1, 2, 4]], 'barriers': [{'left_max': 0.7973730648066509, 'right_min': 0.918698963270709, 'blocked_angle': 0.8585099433295552}], 'lines': 0, 'attempts': 0, 'status': 'first_link_barrier'}, 'files': {'base': {'coverage': 0.8278854597245722, 'global_bad': 0, 'local_bad': 0, 'vertices': 116, 'vertex_bad': 0, 'sha256': 'f44d0a5f06457fb66f230b4e8b4015fb9d3299dd298da8a237da657ea8099229'}, 'bridge': {'coverage': 0.8278854597245722, 'global_bad': 0, 'local_bad': 0, 'vertices': 116, 'vertex_bad': 0, 'sha256': '9b5c45f36c3d6cd94d82b84f04519c47fc92fde7c62d57de4a5c09a240c8e195'}}, 'passed': True}
+prepare rectangle_offset_970005
+candidate seeds: 24, cached regions: 4
+saved 4 IRIS regions to results/planar3r/heldout_3r_01_start/rectangle_offset_970005/raw.npz
+SCREEN {'scene': 'rectangle_offset_970005', 'raw': 4, 'parents': 4, 'start': True, 'covered_safe_goals': 776, 'bridge': {'components': [[0, 2], [1, 3]], 'barriers': [], 'lines': 1156, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 1], 'axis': 1, 'lower': [1.0862840844799553, -2.7055010883127473, -1.419894384594987], 'upper': [2.9337165957634688, -2.4455010883127475, -0.7798943845949868], 'design_connected': 0.6822916666666666, 'volume': 0.3074127698775765}}, 'files': {'base': {'coverage': 0.8521364803305653, 'global_bad': 0, 'local_bad': 0, 'vertices': 80, 'vertex_bad': 0, 'sha256': 'e7a097413c188284e29786d7ca8c427aa60257906a7115ebf15ed11ffcbf74fb'}, 'bridge': {'coverage': 0.8533221853195823, 'global_bad': 0, 'local_bad': 0, 'vertices': 88, 'vertex_bad': 0, 'sha256': '1f0cf94bf4bae1c53e9b735497415e733a448c337e3a824ed76171a058063e05'}}, 'passed': True}
+prepare rectangle_passage_970006
+candidate seeds: 25, cached regions: 6
+saved 6 IRIS regions to results/planar3r/heldout_3r_01_start/rectangle_passage_970006/raw.npz
+SCREEN {'scene': 'rectangle_passage_970006', 'raw': 6, 'parents': 6, 'start': True, 'covered_safe_goals': 490, 'bridge': {'components': [[0, 3, 5], [1, 2, 4]], 'barriers': [], 'lines': 1739, 'attempts': 20, 'certified': 20, 'status': 'bridged', 'selected': {'parents': [0, 2], 'axis': 1, 'lower': [0.9724210908745833, -2.3780354780416606, -1.7561795732600423], 'upper': [2.4014697929262034, -2.118035478041661, -1.1161795732600421], 'design_connected': 0.5130208333333334, 'volume': 0.23779370402138947}}, 'files': {'base': {'coverage': 0.8490922465537579, 'global_bad': 0, 'local_bad': 0, 'vertices': 102, 'vertex_bad': 0, 'sha256': '8a39e0d09b35fa6ee0568dc655fd44025f20f028f32731b2959c492f6d3b3705'}, 'bridge': {'coverage': 0.85011948133349, 'global_bad': 0, 'local_bad': 0, 'vertices': 110, 'vertex_bad': 0, 'sha256': '133a412d711ec21019a6fa24e797b5165b0657434d89ce9b8e1f60af66b251b5'}}, 'passed': True}
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+

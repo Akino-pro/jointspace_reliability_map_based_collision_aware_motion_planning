@@ -1,0 +1,64 @@
+{
+  "scene": "rectangle_passage_970006",
+  "raw": 6,
+  "parents": 6,
+  "start": true,
+  "covered_safe_goals": 490,
+  "bridge": {
+    "components": [
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    "barriers": [],
+    "lines": 1739,
+    "attempts": 20,
+    "certified": 20,
+    "status": "bridged",
+    "selected": {
+      "parents": [
+        0,
+        2
+      ],
+      "axis": 1,
+      "lower": [
+        0.9724210908745833,
+        -2.3780354780416606,
+        -1.7561795732600423
+      ],
+      "upper": [
+        2.4014697929262034,
+        -2.118035478041661,
+        -1.1161795732600421
+      ],
+      "design_connected": 0.5130208333333334,
+      "volume": 0.23779370402138947
+    }
+  },
+  "files": {
+    "base": {
+      "coverage": 0.8490922465537579,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 102,
+      "vertex_bad": 0,
+      "sha256": "8a39e0d09b35fa6ee0568dc655fd44025f20f028f32731b2959c492f6d3b3705"
+    },
+    "bridge": {
+      "coverage": 0.85011948133349,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 110,
+      "vertex_bad": 0,
+      "sha256": "133a412d711ec21019a6fa24e797b5165b0657434d89ce9b8e1f60af66b251b5"
+    }
+  },
+  "passed": true
+}

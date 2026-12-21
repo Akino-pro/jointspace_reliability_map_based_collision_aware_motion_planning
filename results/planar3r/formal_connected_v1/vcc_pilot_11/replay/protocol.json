@@ -1,0 +1,37 @@
+{
+  "nominal_sources": [
+    "08",
+    "10"
+  ],
+  "recovery_covers": [
+    "08",
+    "10"
+  ],
+  "fallback_seconds": 0.5,
+  "relative_gap": 0.0001,
+  "threads": 2,
+  "versions": {
+    "drake": "1.60.0",
+    "mosek": "11.1.11",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "order": "Alternate first cover at each lock, invert for second method",
+  "script_sha256": "a966215360486e123aa476721cd7ff59384f683de4c7a7e8a1dfbb5059b9aae5",
+  "inputs": {
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/np2/circle_direct_01.npz": "f36d3cc4e352a3ae5b6a5ef06a9c242c5ef1e55ed4bebffbbffa9d100d4fe9cb",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/np2/circle_direct_01.npz": "26c0dd6118144cebcc970e0c43647475060bd61d2c5787b69e84141611bbeb93",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/online_np2/circle_direct_01.json": "83ada7158b90a8324d58158b7689c5a9c36202bba82c3c0676ed20491dc7cf96",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/np2/rectangle_passage_01.npz": "26b07066ce08c5549d827c803799d892b115bbfc61e2642fb201a7680b5fdf2f",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/np2/rectangle_passage_01.npz": "d617b77cac8b20db6d607c9f0dce077288b3154c1416fe0e3f8806b6b4fc24d3",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/online_np2/rectangle_passage_01.json": "c0287dda5c0078a06cceec338f9ef54f916cb67e63490bdcae1811ef63c96357",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/online_np2/rectangle_passage_01.json": "fca84628360c2ca41921597b55d26584db8a3db6bdf8f168fb794410cd132210",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/zo/circle_direct_01.npz": "95ddaa87e63c62b70294b91d1cd4c95418e6860de4f041e60f1ff747116022ec",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/zo/circle_direct_01.npz": "d611a5d5e92970189a9b8b7b8781993fd8f45c8fd8a79c41beae2f2ca67d5101",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/online_zo/circle_direct_01.json": "192494e0f4c8db06b8c72c8da7e44340b6ccd7415d6b42ec6b22c87f1b5c13d7",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/zo/rectangle_passage_01.npz": "7e26d9b3b0d2ef390889e5381c602dc794c5f47e177c5e8a8799dc7ff4e01b41",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/zo/rectangle_passage_01.npz": "5bd0dc8cb785768bd94c7422ac2ee4875bbb0fb726df51bba6558c6de874b00a",
+    "results/planar3r/formal_connected_v1/vcc_pilot_08/online_zo/rectangle_passage_01.json": "80ba5a62dbdd4fe441a215b3aa50456d84b9bb69513868b1c2cbd6738de4403a",
+    "results/planar3r/formal_connected_v1/vcc_pilot_10/online_zo/rectangle_passage_01.json": "6c96fd47bab3ea0d3291985e44645f3eef6c55c41bce56c51a7c00e7be7cd94a"
+  }
+}

@@ -36,6 +36,30 @@ study. The manuscript is in overleaf paper/main.tex.
 
 Completed on 9950X3D: use one frozen protocol with --connectivity-map and
 --require-goal-sample on ALL 30 scenes from scratch. Original NP completed 30/30 with 29 pairs.
+
+Four-way shared-graph pilot completed on the same six scenes.
+See results/planar3r/ablation_3r_01/README.md. Use start-preserving inset
+IRIS-NP. Length, kinematic, collision and connected scored 103, 118, 129
+and 120 of 180 with fallback. Connected used 26 grid calls vs 78 for
+collision. Validate M1 rounding and target selection before the 30-scene
+run. M1 returned a longer route than M4 on rectangle passage. Independent
+grid witnesses showed 162 disconnected slices and 52 uncovered goals among
+214 connected-map misses. This is exploratory and uses a new sparse graph.
+
+Six new IRIS-NP scenes, 2026-12-20. See results/planar3r/heldout_3r_01_start/README.md.
+Uniform inset lost three starts. A separate start-preserving protocol fixed
+before planning admitted all six. Do not pool the two protocols. Connected,
+kinematic and length recovered 130, 113 and 99 of 180 including fallback.
+Kinematic won both offsets and used its own partition. Recovery-only bridges
+replaced 25 grid rescues on J3 with no final outcome changes in 360 pairs.
+Investigate the offset losses next. Keep this separate from formal VCC work.
+
+Pilot 11 completed 360 matched lock pairs (720 fresh recovery attempts).
+See results/planar3r/formal_connected_v1/vcc_pilot_11/README.md.
+Changing only recovery coverage changed no final outcomes. It replaced
+seven grid rescues with slice solutions. The ZO passage 18 to 21 gain
+followed the nominal path in this example. Validate on held-out scenes.
+
 Pilot 10 tested one additional geometric bridge per passage cover.
 See results/planar3r/formal_connected_v1/vcc_pilot_10/README.md.
 ZO connected five more frozen J3 locks, with increased nominal costs.

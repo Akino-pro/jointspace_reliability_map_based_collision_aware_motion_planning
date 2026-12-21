@@ -286,7 +286,8 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
                    geometry_only=False, ssm_arc_spacing=SSM_ARC_SPACING, periodic=False,
                    compare_union_hulls=False, compare_nonlinear_goal=False, nonlinear_solver="snopt",
                    stage1_total_paths=None, stage1_total_trials=None, union_hulls_only=False, length_only=False,
-                   joint_reliabilities=None, geometry_cache=None, connectivity_map=False, require_goal_sample=False):
+                   joint_reliabilities=None, geometry_cache=None, connectivity_map=False, require_goal_sample=False,
+                   ablation_method=None):
     started = time.perf_counter()
     supplied = np.asarray(start, dtype=float)
     goal = np.asarray(goal, dtype=float)
@@ -365,7 +366,13 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
     from scripts.planar3R_two_point_ssm_views import compute_ssms_for_target, refine_ik_configuration
 
     setup_started = time.perf_counter()
-    cache_key = (str(checkpoint_path), tuple(start), tuple(goal), reliability_source, connectivity_map, require_goal_sample,
+    if ablation_method is not None:
+        from scripts.planar3R_ablation_maps import METHODS, common_regions, face_edges
+        if (ablation_method not in METHODS or periodic or connectivity_map or min_reliability
+                or reliability_source != "goal" or joint_reliabilities is None
+                or length_only != (ablation_method == "length")):
+            raise ValueError("Invalid common-graph ablation settings")
+    cache_key = (ablation_method is not None, str(checkpoint_path), tuple(start), tuple(goal), reliability_source, connectivity_map, require_goal_sample,
                  reliability_branch, seed, min_reliability, periodic, geometric_epsilon,
                  samples_per_branch, ssm_arc_spacing,
                  tuple(joint_reliabilities) if joint_reliabilities is not None else None)
@@ -387,7 +394,10 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
         report["reliability_partition_count"] = len(partition["regions"] or [])
         report["unmerged_reliability_partition_count"] = partition.get(
             "unmerged_partition_count", report["reliability_partition_count"])
-        if connectivity_map:
+        if ablation_method is not None:
+            regions = common_regions(original, partition["ssms"], model, joint_reliabilities)
+            report["common_cell_count"] = len(regions)
+        elif connectivity_map:
             if periodic or reliability_source != "goal" or joint_reliabilities is None:
                 raise ValueError("Use nonperiodic goal chart with explicit joint reliabilities")
             from scripts.planar3R_ssm_interval_audit import connected_regions
@@ -400,7 +410,8 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
         graph = nx.Graph()
         graph.add_nodes_from(range(len(regions)))
         adjacency_statistics = {}
-        edges = polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics)
+        edges = (face_edges(regions) if ablation_method is not None else
+                 polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics))
         report.update(periodic_connections=periodic, adjacency_statistics=adjacency_statistics)
         graph.add_edges_from(edges)
         sources = [i for i, region in enumerate(regions) if region.contains(start)]
@@ -445,6 +456,13 @@ def plan_two_stage(start, goal, obstacles, checkpoint_path='data/iris/planar3R_i
             fields = {key: value for key, value in report.items() if key not in previous_fields}
             geometry_cache[cache_key] = (regions, edges, envelopes, targets, fields)
         report["geometry_cache_hit"] = False
+    if ablation_method is not None:
+        report["reliability_rule"] = ablation_method
+        report["geometry_sha256"] = graph_task_fingerprint(
+            regions, edges, start, [1.0]*len(regions), goal.tolist())
+        if not length_only:
+            from dataclasses import replace
+            regions = [replace(r, reliability=r.scores[ablation_method]) for r in regions]
     weights = ([1.0] * len(regions) if length_only else
                [reliability_cost_weight(r.reliability, reliability_epsilon) for r in regions])
     report["objective"] = "length_only" if length_only else "reliability_weighted"

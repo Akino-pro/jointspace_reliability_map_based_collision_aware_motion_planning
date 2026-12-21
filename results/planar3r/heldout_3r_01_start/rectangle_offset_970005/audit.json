@@ -1,0 +1,62 @@
+{
+  "scene": "rectangle_offset_970005",
+  "raw": 4,
+  "parents": 4,
+  "start": true,
+  "covered_safe_goals": 776,
+  "bridge": {
+    "components": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "barriers": [],
+    "lines": 1156,
+    "attempts": 20,
+    "certified": 20,
+    "status": "bridged",
+    "selected": {
+      "parents": [
+        0,
+        1
+      ],
+      "axis": 1,
+      "lower": [
+        1.0862840844799553,
+        -2.7055010883127473,
+        -1.419894384594987
+      ],
+      "upper": [
+        2.9337165957634688,
+        -2.4455010883127475,
+        -0.7798943845949868
+      ],
+      "design_connected": 0.6822916666666666,
+      "volume": 0.3074127698775765
+    }
+  },
+  "files": {
+    "base": {
+      "coverage": 0.8521364803305653,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 80,
+      "vertex_bad": 0,
+      "sha256": "e7a097413c188284e29786d7ca8c427aa60257906a7115ebf15ed11ffcbf74fb"
+    },
+    "bridge": {
+      "coverage": 0.8533221853195823,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 88,
+      "vertex_bad": 0,
+      "sha256": "1f0cf94bf4bae1c53e9b735497415e733a448c337e3a824ed76171a058063e05"
+    }
+  },
+  "passed": true
+}

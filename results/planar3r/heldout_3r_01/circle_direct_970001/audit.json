@@ -1,0 +1,50 @@
+{
+  "scene": "circle_direct_970001",
+  "raw": 6,
+  "parents": 6,
+  "start": true,
+  "covered_safe_goals": 780,
+  "bridge": {
+    "components": [
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "barriers": [
+      {
+        "left_max": 0.6649267543000994,
+        "right_min": 0.8603728404433943,
+        "blocked_angle": 0.7168421209319121
+      }
+    ],
+    "lines": 0,
+    "attempts": 0,
+    "status": "first_link_barrier"
+  },
+  "files": {
+    "base": {
+      "coverage": 0.8401029594381996,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 146,
+      "vertex_bad": 0,
+      "sha256": "5f444e8288c4a8f9407ca02340c5b86f69a1bb32d6c0d0f1c1ea3fd6b5920fc6"
+    },
+    "bridge": {
+      "coverage": 0.8401029594381996,
+      "global_bad": 0,
+      "local_bad": 0,
+      "vertices": 146,
+      "vertex_bad": 0,
+      "sha256": "d6559968cb9ba7af4385d782b531aa446ba23b63335068e4e44e813fd5367245"
+    }
+  },
+  "passed": true
+}
