@@ -13,6 +13,12 @@ as a separate pilot including two passages. The new 3D solver disables
 optional preprocessing and intermediate result retention. This can change
 rounded paths. The 2D solver is unchanged.
 
+The planned IRIS-NP D12 study is complete. Older requests for full
+VCC+NP2 and VCC+ZO batches are optional historical proposals. Only pilots
+were run for those alternatives. No formal backend ranking is claimed.
+Use the screened results only for direct and offset layouts. Consult
+results/planar3r/formal_d12_30/REPRODUCE.md for the current commands.
+
 ### Offline
 
 Audited task-specific IRIS-NP construction averaged 21.72 s. Mean sampled
@@ -20,6 +26,9 @@ free-space coverage was 89.66%. On 5,760 independent covered locks, grid
 agreement for M2, M3 and M4 was 87.55%, 88.19% and 93.72%. M4 recall was
 86.48%. Both grid-negative M4 positives yielded validated paths. Of the
 360 misses, 312 lacked connected slices and 48 lacked covered goals.
+
+M4 precision against the grid was 99.91%. Joint 3 accounted for 220
+of the 360 missed recoveries. Sampling cannot certify the entire cover.
 
 ### Online
 
@@ -33,6 +42,20 @@ M1 to M4 recovered 442, 546, 563 and 635 of 900 locks each. M4 recovery
 median was 11.57 ms and P95 was 117.25 ms including grid fallback. Gains
 over M3 were concentrated in joints 2 and 3. Joint 1 fell from 171 to
 144 of 300. Preserve task-level paired analysis when extending this work.
+
+Prepared mean times for M1 length, M2 kinematic, M3 collision and M4
+connected were 11.71, 9.27, 9.24 and 8.64 s. Mean lengths were 5.55,
+6.86, 7.25 and 6.81 rad. M1 uses approximate rounding. Another method
+found a shorter path in 7 tasks.
+
+Final recovery rates were 49.11%, 60.67%, 62.56% and 70.56%. M4 beat M3
+by 8.00 percentage points (20 wins, 3 ties, 7 losses, paired task bootstrap
+95% interval +2.33 to +13.33 points) with 6.1% shorter mean paths. M4
+had 604 slice successes and 31 rescues from 90 grid calls. Mean response
+was 35.97 ms across all attempts. Of 265 failures, 203 were unreachable,
+3 had only colliding goals and 59 had no route found. A search failure
+does not prove infeasibility. See online_summary.json and joints.csv in
+results/planar3r/formal_d12_30/ for paired and per-joint results.
 
 Online M4 weight comparison on the same 30 tasks is complete. For epsilon
 0.01, 0.10, 0.50 and 1.00, mean lengths were 6.81, 6.33, 5.78 and 5.52 rad
@@ -73,7 +96,7 @@ D12 的两个窄通道分别有 8,418 和 15,006 条边，四个直达与偏置�
 
 **实测依据。** 代码 `5430327`，60 份冻结输入校验通过，MOSEK 许可及混合整数锥求解通过，指定测试 50/50 通过。原 NP 双开关单组 `circle_direct_01`（56 节点、1156 条有向边）用时 35.95 秒，进程峰值 RSS 3.34 GiB，两法名义成功，第二法命中缓存。纯切片为 19/30 与 6/30，含后备为 19/30 与 7/30。该峰值仅适用于本次验收，不能作为第 20 组、VCC 或整批上限。试跑目录保留在工作站，正式实验已从第一组另开目录完成。
 
-## 当前进度与下一台设备的任务
+## 历史任务清单（以文首 2026-12-21 的结论为准）
 
 | 顺序 | 任务 | 完成条件 |
 |---|---|---|
@@ -261,7 +284,7 @@ done
 
 预试设置为 seed 31000、单线程、35 个可见性采样点、单轮 VCC 和单轮膨胀、边检查步长 0.02、配置空间裕度 0.02。每个场景用 500 个共同位形抽查解析与 Drake 碰撞判定。本机四次各返回一个区域，圆形场景 NP2 有最近碰撞子问题求解警告。正式覆盖预算尚未确定。批量程序要保存后端、随机种子、停止条件、实际停止原因、求解警告、用时和内存，使用独立随机样本检验每套区域并排查误收的碰撞点。区域数相同不能说明无碰撞覆盖相同。检查固定起点、目标样本覆盖和起点分量，避免只比较总体积。
 
-目的：在允许较高离线开销的前提下，测试使用哪种凸区域膨胀后端，能够用相近的区域预算得到更好的锁定切片连通性，并控制后续 GCS 的时间和峰值内存。VCC 指 Drake 的 IrisInConfigurationSpaceFromCliqueCover。两种后端分别使用 IrisNp2Options 和 IrisZoOptions。此项是待跑实验，当前等失败概率脚本已支持读取外部检查点，批量入口为 scripts/planar3R_vcc_batch.py。
+目的：在允许较高离线开销的前提下，测试使用哪种凸区域膨胀后端，能够用相近的区域预算得到更好的锁定切片连通性，并控制后续 GCS 的时间和峰值内存。VCC 指 Drake 的 IrisInConfigurationSpaceFromCliqueCover。两种后端分别使用 IrisNp2Options 和 IrisZoOptions。此项仅完成预试，正式批次为可选扩展，当前等失败概率脚本已支持读取外部检查点，批量入口为 scripts/planar3R_vcc_batch.py。
 
 1. 先在一个圆形和一个双矩形窄通道场景做预试。用 Drake 的实际场景碰撞模型构造 VCC CollisionChecker，沿用机器人几何、障碍物尺寸与姿态、关节角图表、连杆碰撞裕量和自碰撞设置。把生成的三维凸多面体通过现有 save_iris_checkpoint 写成同名 NPZ，保留场景匹配所需的 model 元数据。两种后端各自保存到独立目录。
 2. 主比较固定 VCC 的随机种子、采样与可见性检测设置、覆盖停止阈值、轮数或区域数量预算，以及两后端可对齐的安全裕量和统计验证设置。记录实际区域数量和停止原因，不把覆盖阈值当作已经达到的覆盖率。如需严格隔离单区域膨胀效果，可额外固定相同的 clique 或初始椭球分别调用两个后端；完整 VCC 的后续采样可能因前面生成的区域不同而分叉。

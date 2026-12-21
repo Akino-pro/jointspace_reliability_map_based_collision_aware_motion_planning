@@ -7,11 +7,22 @@ See results/planar3r/formal_d12_30/README.md. This screened study varies
 starts and goals across 30 direct and offset tasks. Keep the old six-scene
 pilot separate. Report offline and online measurements separately.
 
+The planned IRIS-NP D12 study is complete. Older requests for full
+VCC+NP2 and VCC+ZO batches are optional historical proposals. Only pilots
+were run for those alternatives. No formal backend ranking is claimed.
+Use the screened results only for direct and offset layouts. Consult
+results/planar3r/formal_d12_30/REPRODUCE.md for the current commands.
+
 Offline IRIS-NP D12 generation with design and checks averaged 21.72 s.
 Mean sampled free-space coverage was 89.66%. M4 matched grid labels on
 93.72% of 5,760 independent covered locks. The grid missed two validated
 paths. The design depends on the task, so changed endpoints can require
 regeneration.
+
+M2 and M3 agreed with the grid on 87.55% and 88.19% of locks.
+M4 precision was 99.91% and recall was 86.48%. Of 360 misses, 312 lacked
+a connected slice and 48 a covered goal. Joint 3 accounted for 220 misses.
+Sampling cannot certify the entire cover.
 
 Online M4 averaged 8.64 s prepared, 22.03 s with geometry setup, 43.75 s
 including offline generation. All 120 nominal plans passed. Final recovery
@@ -19,6 +30,20 @@ counts were 442, 546, 563 and 635 of 900 for M1 through M4. M4 recovery
 median was 11.57 ms, P95 117.25 ms. M4 gained 8.00 percentage points over
 M3 overall but lost 27 of 300 on joint 1. New nominal solver settings can
 change rounded solutions. Reproduce with scripts.planar3R_formal.
+
+Prepared mean times for M1 length, M2 kinematic, M3 collision and M4
+connected were 11.71, 9.27, 9.24 and 8.64 s. Mean lengths were 5.55,
+6.86, 7.25 and 6.81 rad. M1 uses approximate rounding. Another method
+found a shorter path in 7 tasks.
+
+Final recovery rates were 49.11%, 60.67%, 62.56% and 70.56%. M4 beat M3
+by 8.00 percentage points (20 wins, 3 ties, 7 losses, paired task bootstrap
+95% interval +2.33 to +13.33 points) with 6.1% shorter mean paths. M4
+had 604 slice successes and 31 rescues from 90 grid calls. Mean response
+was 35.97 ms across all attempts. Of 265 failures, 203 were unreachable,
+3 had only colliding goals and 59 had no route found. A search failure
+does not prove infeasibility. See online_summary.json and joints.csv in
+results/planar3r/formal_d12_30/ for paired and per-joint results.
 
 Online M4 weight comparison on the same 30 tasks is complete. For epsilon
 0.01, 0.10, 0.50 and 1.00, mean lengths were 6.81, 6.33, 5.78 and 5.52 rad
@@ -132,8 +157,7 @@ segment checks despite collision witnesses in the original passage cover.
 scripts/planar3R_vcc_probe.py only checks compatibility. A larger memory
 allocation is recommended after an OOM in the 7.57 GiB container. The new
 device completed the formal NP run (606 vs 441 of 870 paired recoveries with
-fallback). Scene 20 still failed for reliability without OOM. VCC batches
-are pending. Synchronize the
+fallback). Scene 20 still failed for reliability without OOM. Full VCC batches were later made optional. Synchronize the
 actual working tree including new scripts and frozen inputs. Keep credentials
 local. Record each new run in the handoff progress table.
 
