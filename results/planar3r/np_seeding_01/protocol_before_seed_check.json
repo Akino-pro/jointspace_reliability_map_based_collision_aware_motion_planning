@@ -1,0 +1,31 @@
+{
+  "budgets": [
+    8,
+    12,
+    16,
+    24
+  ],
+  "seeds": {
+    "design": 791341,
+    "evaluation": 791342,
+    "pool": 791343,
+    "audit": 791344
+  },
+  "source": "e6132471b490a88ffffd6d71e0569a7f68c85ed697fd5d94dc9771a83d33338f",
+  "policies": {
+    "A": "fixed",
+    "B": "free",
+    "C": "goal/free",
+    "D": "gap/goal/free"
+  },
+  "inset": 0.04,
+  "per_stratum": 32,
+  "grid_sizes": [
+    301,
+    501
+  ],
+  "pool": 32768,
+  "audit_global": 500000,
+  "audit_local_per_parent": 1000,
+  "attempt_limit": 80
+}

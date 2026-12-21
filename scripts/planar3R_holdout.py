@@ -181,7 +181,8 @@ def run_scene(out,s,cfg):
         if check(m["waypoints"],model)!="passed":
             raise ValueError("Nominal path segment check failed")
         m["path_length"] = float(np.linalg.norm(np.diff(m["waypoints"],axis=0),axis=1).sum())
-        recover(m,checkpoint,s["goal"],cfg["fallback_seconds"],save)
+        recover(m,checkpoint,s["goal"],cfg["fallback_seconds"],save,
+                optimize_slice=cfg.get("optimize_slice",False))
         trials = m["recovery"]
         if len(trials)!=30:
             raise ValueError("Missing lock conditions")

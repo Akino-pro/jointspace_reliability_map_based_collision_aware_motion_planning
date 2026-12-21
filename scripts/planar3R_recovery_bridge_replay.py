@@ -69,9 +69,9 @@ def checked_covers(backend, scene):
     return paths,a["model"],len(augmented)>len(original)
 
 
-def solve(t, path, goal):
+def solve(t, path, goal, optimize_slice=False):
     began = time.monotonic()
-    r = plan_after_failure(t["failure_configuration"],t["failed_joint"],goal,checkpoint_path=path)
+    r = plan_after_failure(t["failure_configuration"],t["failed_joint"],goal,checkpoint_path=path,optimize_slice=optimize_slice)
     r.update(progress_fraction=t["progress_fraction"],slice_success=r["success"],
              slice_seconds=r["total_seconds"],slice_status=r["status"])
     bounded_fallback(r,DEFAULT_FALLBACK_SECONDS)

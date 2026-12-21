@@ -2,6 +2,13 @@ PROJECT AND CONVERSATION HANDOFF
 Updated: 2026-12-20
 Language: English, following the user's instruction that project documentation be in English.
 
+Future comparisons should prioritize manageable geometry. Screen common graphs
+before solving and record exclusion reasons before inspecting recovery outcomes.
+For the current 3R D12 setup, use about 1,000 nodes and 5,000 directed edges
+as provisional upper targets. Keep large cases as separate optional stress
+tests. Calibrate 4R and 7R independently with a small pilot first. Preserve
+the existing six-scene cohort in the current comparison.
+
 START HERE FOR THE 3R STUDY  |  2026-12-19
 ============================================
 The Ryzen 9 9950X3D workstation passed all 50 tests, a licensed MOSEK
@@ -36,6 +43,20 @@ study. The manuscript is in overleaf paper/main.tex.
 
 Completed on 9950X3D: use one frozen protocol with --connectivity-map and
 --require-goal-sample on ALL 30 scenes from scratch. Original NP completed 30/30 with 29 pairs.
+
+Fixed-path replay completed. See results/planar3r/np_seeding_replay_01/README.md.
+All 2,880 runs verified. A and filtered D12/D16/D24 recovered identical
+470/720 states. D24 replaced 131 grid rescues but mean latency increased
+from 26.8 to 249.0 ms. Keep A for latency and investigate D12 slice pruning.
+Nominal planning with the new covers has not been tested.
+
+Offline IRIS-NP seed comparison completed on the six pilot scenes.
+See results/planar3r/np_seeding_01/README.md. Use only filtered12.npz,
+filtered16.npz or filtered24.npz for the new lock-gap policy. Raw D24
+admitted collisions in two scenes. After three region exclusions the
+new lock draw reached 510/573 vs 342/573 original grid witnesses.
+The largest common graph has 38,524 edges. Replay the frozen 24 nominal
+plans before launching any large nominal solve. No online claim yet.
 
 Four-way shared-graph pilot completed on the same six scenes.
 See results/planar3r/ablation_3r_01/README.md. Use start-preserving inset

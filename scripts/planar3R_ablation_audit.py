@@ -19,8 +19,8 @@ SEED = 842501
 SIZES = (301, 501)
 
 
-def sample(scene, model, parents, count=32):
-    rng = np.random.default_rng(SEED+scene["seed"])
+def sample(scene, model, parents, count=32, seed=SEED):
+    rng = np.random.default_rng(seed+scene["seed"])
     goals,_ = targets(scene,model)
     start = np.array(scene["start"])
     for kind in ("uniform","interpolation"):

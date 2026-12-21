@@ -118,7 +118,7 @@ def solve_to_any_goal(regions, edges, start, goals, source_indices, goal_indices
 
 def plan_after_failure(q_failure, failed_joint, goal_point,
                        checkpoint_path='data/iris/planar3R_iris_regions.npz', periodic=False,
-                       region_source="slice"):
+                       region_source="slice", optimize_slice=False):
     started = time.perf_counter()
     q_failure = np.asarray(q_failure, dtype=float)
     goal = np.asarray(goal_point, dtype=float)
@@ -180,8 +180,30 @@ def plan_after_failure(q_failure, failed_joint, goal_point,
         report["iris_regeneration"] = diagnostics
     else:
         raise ValueError(f"Unknown recovery region source: {region_source}")
+    if optimize_slice:
+        if periodic or region_source!="slice":
+            raise ValueError("Slice pruning requires a nonperiodic stored cover")
+        from scripts.planar3R_slice_pruning import maximal_regions, prune_edges, segment_covered
+        from scripts.planar3R_saved_path_audit import check
+        report.update(original_slices=len(regions),direct=False)
+        # Only the closest safe IK can certify optimality by a straight line.
+        nearest = min(safe_goals,key=lambda q: np.linalg.norm(q-q_failure))
+        if segment_covered(regions,q_failure[active],nearest[active]):
+            straight = np.array([supplied_configuration,nearest+winding_offsets])
+            error = float(np.linalg.norm(link_points(straight[-1])[-1]-goal))
+            if error<=1e-6 and check(straight,model)=="passed":
+                length = float(np.linalg.norm(nearest-q_failure))
+                return finish("success","Certified direct segment to nearest safe IK.",
+                              direct=True,success=True,waypoints=straight.tolist(),cost=length,
+                              path_length=length,endpoint_error=error,slice_region_count=len(regions))
+        regions = maximal_regions(regions)
+        report["removed_slices"] = report["original_slices"]-len(regions)
     adjacency_statistics = {}
     edges = polytope_adjacency(regions, periodic=periodic, statistics=adjacency_statistics)
+    if optimize_slice:
+        before = len(edges)
+        edges = prune_edges(regions,edges)
+        report["removed_edges"] = before-len(edges)
     report.update(periodic_connections=periodic, adjacency_statistics=adjacency_statistics)
     graph = nx.Graph()
     graph.add_nodes_from(range(len(regions)))

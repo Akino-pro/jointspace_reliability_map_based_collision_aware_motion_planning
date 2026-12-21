@@ -1,0 +1,107 @@
+{
+  "optimize_slice": true,
+  "scenes": [
+    "circle_direct_970001",
+    "circle_offset_970002",
+    "circle_passage_970003",
+    "rectangle_direct_970004",
+    "rectangle_offset_970005",
+    "rectangle_passage_970006"
+  ],
+  "methods": [
+    "length",
+    "kinematic",
+    "collision",
+    "connected"
+  ],
+  "covers": [
+    "A",
+    "D12",
+    "D16",
+    "D24"
+  ],
+  "inputs": {
+    "circle_direct_970001": {
+      "nominal": "97bf9285a860a0707846fa90fd4577df14057b9b514844cb0b82f3426570184e",
+      "A": "5f444e8288c4a8f9407ca02340c5b86f69a1bb32d6c0d0f1c1ea3fd6b5920fc6",
+      "D12": "cef4473b0430edb840041b250aefb3cbf8619d5f30a0b2495b519ccf354fbbf4",
+      "D16": "74ff4ab169086712dee5cb77e9eff65b3763c06fe3b9df5e9ebef44f29f6760a",
+      "D24": "c7ffb54a1c5c3dee8285663900a4afce2d4478cc4f46267600b0094977617fa9"
+    },
+    "circle_offset_970002": {
+      "nominal": "52ae1d5af9af12623e620d1d56a064bc6ea9ec80656e8227b09376875ac79fb1",
+      "A": "f596286f2f9ede3690cb3fee6e8c9351b67eab5ea523a0b83a69522c4301fbc5",
+      "D12": "c56a2c111aa1aa15938f76c6c9676976561b726635bccf2bff41c01609c7ce16",
+      "D16": "ce5917f0029d45159e91c59733288d981529459f69002e16c31923ea3afb8ca4",
+      "D24": "da3a7c61639846363bae5847d9110f947a52dc64bab3c223327e36f2b1d7ade0"
+    },
+    "circle_passage_970003": {
+      "nominal": "1cc84098c9801776b8c0b5638bc3616cd92835c15be26e9067be00b8ebbd2a96",
+      "A": "9f36f469c46950a67d0154895421397be5e94c47fb15d0c7690fa8aebc0ad0b3",
+      "D12": "de081e4969e41e47fa10ddc27004900f3c606a32efbb4207c0a338dec96efe5d",
+      "D16": "e87a5a5dbd93bb7c0362f19c2442ad273c21d6ddba3157e74ac38982cdf10098",
+      "D24": "01e0bbe0567a09c08e6edb7847db96ebcefafa37be9c85b43b7f9ff150726bca"
+    },
+    "rectangle_direct_970004": {
+      "nominal": "b76f5334b8776649dd569cefb2de66d09e87d7ffb9719cc6b2c1995f60f3a4d0",
+      "A": "f44d0a5f06457fb66f230b4e8b4015fb9d3299dd298da8a237da657ea8099229",
+      "D12": "bfd3e850f9e14574ee7fbb4521daafff1a40f845377c4ec79000762e18213bd5",
+      "D16": "6b2f15f4f4300d6e9a86a0187a96f1074779089a882fd73ffdfb81e750bbb519",
+      "D24": "7d2038b472bb3fb12b608d6e86a163af583c24dcf4d95a61e1ce9c02656f2eb6"
+    },
+    "rectangle_offset_970005": {
+      "nominal": "3fc0d4a9847a7abff6906948714a7538fcfa6694f18b0d60ae533fd8a2f6d83e",
+      "A": "e7a097413c188284e29786d7ca8c427aa60257906a7115ebf15ed11ffcbf74fb",
+      "D12": "db925e6a5d59725cdee4c0d68e9af001011fdf9a0cd437df16b7eaa4e9b7f95c",
+      "D16": "8612383d2dc12d12d5c18dfb412d6c5d185fd894f3588155fbaa58b5b7402a3f",
+      "D24": "100eb9b95c50bd827cf2b83ff7680ee609b2b45c56ab9f6b6c40d9a9dfa94f2a"
+    },
+    "rectangle_passage_970006": {
+      "nominal": "491ba4e257e7a668ff1d0990d4391c600bf90090091985143628ef0f3e003c8d",
+      "A": "8a39e0d09b35fa6ee0568dc655fd44025f20f028f32731b2959c492f6d3b3705",
+      "D12": "5725d9696e5a99ef0754d5a737a4b76ed68314fb6af581c7bb25bf68dd52e51e",
+      "D16": "9433fff97c83a6c419e1ca6468d243759c8ee244215d2a134d30518ada2e3b18",
+      "D24": "01789fe8bf43348e4146f5d9671dd67c694daface79492ac397c810d8c594dfe"
+    }
+  },
+  "threads": 2,
+  "relative_gap": 0.0001,
+  "fallback_seconds": 0.5,
+  "grid_sizes": [
+    121,
+    301
+  ],
+  "order": [
+    [
+      "A",
+      "D12",
+      "D24",
+      "D16"
+    ],
+    [
+      "D12",
+      "D16",
+      "A",
+      "D24"
+    ],
+    [
+      "D16",
+      "D24",
+      "D12",
+      "A"
+    ],
+    [
+      "D24",
+      "A",
+      "D16",
+      "D12"
+    ]
+  ],
+  "script_sha256": "fd0db7e927cdfcdedf4d442c35ba4ed01eda46ad06610d97d620421020251cc5",
+  "versions": {
+    "drake": "1.60.0",
+    "mosek": "11.1.11",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

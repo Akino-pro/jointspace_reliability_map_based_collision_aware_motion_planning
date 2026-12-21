@@ -84,7 +84,7 @@ def bounded_fallback(trial, seconds):
         trial["fallback_seconds"] = time.monotonic() - began
 
 
-def recover(result, checkpoint, goal, fallback_seconds, save):
+def recover(result, checkpoint, goal, fallback_seconds, save, optimize_slice=False):
     trials = result.setdefault("recovery", [])
     if not result["success"]:
         save()
@@ -98,7 +98,7 @@ def recover(result, checkpoint, goal, fallback_seconds, save):
             continue
         start = [float(np.interp(arc[-1] * fraction, arc, q)) for q in path[indices].T]
         began = time.monotonic()
-        trial = plan_after_failure(start, joint, goal, checkpoint_path=checkpoint)
+        trial = plan_after_failure(start, joint, goal, checkpoint_path=checkpoint, optimize_slice=optimize_slice)
         trial.update(progress_fraction=fraction, slice_success=trial["success"],
                      slice_seconds=trial["total_seconds"])
         bounded_fallback(trial, fallback_seconds)
