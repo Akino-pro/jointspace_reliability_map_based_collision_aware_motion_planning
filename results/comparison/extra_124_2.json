@@ -1,0 +1,488 @@
+{
+  "stats": {
+    "trace": {
+      "ik_attempts": 80,
+      "failed_traces": 0,
+      "ik_attempt_budget": 80,
+      "branch_limit": 4,
+      "branch_count": 1,
+      "failed_ik": 54,
+      "duplicate_starts": 25,
+      "random_seed": 1,
+      "duplicate_tolerance": 0.005,
+      "termination_reason": "ik_attempt_budget_exhausted",
+      "all_branches_certified": false,
+      "before_refinement": 231,
+      "after_refinement": 261
+    },
+    "trace_s": 0.6892212710808963,
+    "map_s": 0.062180854845792055,
+    "nodes": 208,
+    "edges": 1066,
+    "targets": 27,
+    "geometry_sha256": "01ecd1dbabe1da04407ab4c816d1da59823fcfb212f569f74a0d1b53bafa5c65",
+    "target_sha256": "f32e4ee5b0e7b3d90a5c0a5d9a1a10e3d71f41f29a8d441fc9d35ea32fe1ad34",
+    "setup_s": 5.168454420985654
+  },
+  "methods": {
+    "connected": {
+      "success": true,
+      "method": "one_graph_all_hull_targets_two_stage",
+      "gcs_solve_calls": 2,
+      "solver_settings": {
+        "max_rounded_paths": 400,
+        "max_rounding_trials": 600,
+        "solver_backend": "mosek",
+        "mosek_solve_form": "primal",
+        "retain_rounded_results": false,
+        "rounding_seed": 2
+      },
+      "global_optimality_certified": false,
+      "input_sha256": "b54d4dc13a672f3cc2bf56ae2ae44045bf4b436442d9098ac70ff36e39abad85",
+      "graph_task_sha256": "f3f43fc06533693dc6d6c0ff642fc197948b5b6a5e24fb4d1f50c516df9f581d",
+      "hull_targets_sha256": "f32e4ee5b0e7b3d90a5c0a5d9a1a10e3d71f41f29a8d441fc9d35ea32fe1ad34",
+      "task": {
+        "type": "position_3D",
+        "goal": [
+          -3.4932360760137273,
+          1.8721572435130174,
+          -0.38226812730195836
+        ]
+      },
+      "path_coordinates": "input_winding_restored",
+      "angle_winding_offsets": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stage2_solver_settings": {
+        "max_rounded_paths": 400,
+        "max_rounding_trials": 600,
+        "solver_backend": "mosek",
+        "mosek_solve_form": "primal",
+        "retain_rounded_results": false,
+        "rounding_seed": 2
+      },
+      "target_count": 27,
+      "scope": "same_hull_targets_projection_and_fixed_goal_replanning",
+      "stage1_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 6.024132455000654
+        },
+        "rejected_improvements": 0,
+        "rounded_path_count": 400,
+        "successful_rounded_path_count": 391,
+        "max_rounded_paths": 400,
+        "max_rounding_trials": 600,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 0,
+        "selected_path_cost": 0.47251407354479846
+      },
+      "stage1_seconds": 11.261145496973768,
+      "stage1_region_route": [
+        11,
+        36,
+        44,
+        52,
+        50,
+        74,
+        82,
+        104,
+        96,
+        94,
+        92
+      ],
+      "stage1_route_spec": {
+        "regions": [
+          11,
+          36,
+          44,
+          52,
+          50,
+          74,
+          82,
+          104,
+          96,
+          94,
+          92
+        ],
+        "shifts": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "stage1_waypoints": [
+        [
+          1.346365877815321,
+          -0.6321244157106738,
+          0.48647012422364055,
+          -0.4132687969970273
+        ],
+        [
+          1.421751335877117,
+          -0.5119175220719883,
+          0.46767479377200954,
+          -0.41073430135792893
+        ],
+        [
+          1.421751338131066,
+          -0.5119175185841289,
+          0.467674793200855,
+          -0.41073430128280336
+        ],
+        [
+          1.5603731123046618,
+          -0.2955308798011986,
+          0.4323052652516301,
+          -0.406140848082093
+        ],
+        [
+          2.2230498816310256,
+          0.1852337788105071,
+          0.2632223964186551,
+          -0.3841819930587246
+        ],
+        [
+          2.309380927829009,
+          0.24786601156612878,
+          0.24119492124078265,
+          -0.38132127657024584
+        ],
+        [
+          2.31070570129018,
+          0.2488271193102869,
+          0.24085690438819868,
+          -0.3812773780821259
+        ],
+        [
+          2.310705701551701,
+          0.24882711936654864,
+          0.24085690434843984,
+          -0.38127737807826656
+        ],
+        [
+          2.3107057015920778,
+          0.2488271193102869,
+          0.24085690427722511,
+          -0.3812773780727938
+        ],
+        [
+          2.3107057019572177,
+          0.2488271188506338,
+          0.2408569032743313,
+          -0.38127737800928535
+        ],
+        [
+          2.3107140855697814,
+          0.24684638206936638,
+          0.1929097161645756,
+          -0.3788365078820636
+        ],
+        [
+          2.3124764975853727,
+          -0.2946872699777481,
+          0.18924806074782435,
+          0.2884983834943451
+        ]
+      ],
+      "stage1_cost": 0.47251407354479846,
+      "stage1_quality": {
+        "lower_bound": 0.2812469382220731,
+        "upper_bound": 0.47251407354479846,
+        "absolute_gap": 0.19126713532272538,
+        "relative_gap": 0.6800683290343965,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": false,
+        "status": "gap_exceeds_tolerance"
+      },
+      "selected_hull_target": 0,
+      "selected_ssm_branch": 0,
+      "projection_seconds": 0.011486419010907412,
+      "estimated_goal": [
+        2.310744088387477,
+        -0.29507626363226463,
+        0.1925161594996723,
+        0.2899808810835058
+      ],
+      "stage2_rounding_diagnostics": {
+        "relaxation_success": true,
+        "relaxation_termination": "SolutionResult.kSolutionFound",
+        "relaxation_solver": "MOSEK",
+        "relaxation_solver_details": {
+          "rescode": 0.0,
+          "solution_status": 1.0,
+          "optimizer_time": 2.8035791770089418
+        },
+        "rejected_improvements": 0,
+        "rounded_path_count": 400,
+        "successful_rounded_path_count": 400,
+        "max_rounded_paths": 400,
+        "max_rounding_trials": 600,
+        "rounding_trials_attempted": null,
+        "trials_note": "Drake SamplePaths exposes a trial cap, not its actual attempt count",
+        "selected_path_valid": true,
+        "selected_target": 0,
+        "selected_path_cost": 0.3369785377894344
+      },
+      "stage2_seconds": 6.34364419686608,
+      "status": "success",
+      "collision_free": true,
+      "collision_samples": 209,
+      "task_error": 4.47545209131181e-16,
+      "graph_membership_valid": true,
+      "recomputed_cost": 0.3369785377894344,
+      "cost_valid": true,
+      "cost": 0.3369785377894344,
+      "quality": {
+        "lower_bound": 0.2841075626190244,
+        "upper_bound": 0.3369785377894344,
+        "absolute_gap": 0.05287097517040995,
+        "relative_gap": 0.18609492363745195,
+        "relative_tolerance": 0.01,
+        "absolute_tolerance": 1e-06,
+        "scope": "fixed_start_to_supplied_target_sets_graph",
+        "within_tolerance": false,
+        "status": "gap_exceeds_tolerance"
+      },
+      "waypoints": [
+        [
+          1.346365877815321,
+          -0.6321244157106738,
+          0.48647012422364055,
+          -0.4132687969970273
+        ],
+        [
+          1.4342782715329303,
+          -0.5228635359614933,
+          0.2632223964186551,
+          -0.4072558999951723
+        ],
+        [
+          1.4430855461666199,
+          -0.5119175195295281,
+          0.2408569032743313,
+          -0.4066535138804578
+        ],
+        [
+          1.4430855468060455,
+          -0.5119175185841289,
+          0.24085690180996128,
+          -0.4066535138366196
+        ],
+        [
+          1.4664528470130498,
+          -0.4664676067618717,
+          0.1929097209230215,
+          -0.40505527308299755
+        ],
+        [
+          1.4664528493154714,
+          -0.46646760275053517,
+          0.1929097161645756,
+          -0.40505527292985577
+        ],
+        [
+          1.5694494699569839,
+          -0.2955308798011986,
+          0.19290042467810428,
+          -0.39830271304036813
+        ],
+        [
+          2.309380927829009,
+          -0.295487714419367,
+          0.19286692226255853,
+          -0.3497920794717641
+        ],
+        [
+          2.310705701551701,
+          -0.29548763877441975,
+          0.19286686624747504,
+          -0.3497052260469653
+        ],
+        [
+          2.310744088387477,
+          -0.29507626363226463,
+          0.1925161594996723,
+          0.2899808810835058
+        ]
+      ],
+      "region_route": [
+        11,
+        8,
+        5,
+        17,
+        40,
+        38,
+        46,
+        70,
+        92
+      ],
+      "route_spec": {
+        "regions": [
+          11,
+          8,
+          5,
+          17,
+          40,
+          38,
+          46,
+          70,
+          92
+        ],
+        "shifts": [
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "endpoint": [
+        2.310744088387477,
+        -0.29507626363226463,
+        0.1925161594996723,
+        0.2899808810835058
+      ],
+      "selected_target": 0,
+      "rounded_path_count": 400,
+      "solver_name": "MOSEK",
+      "seconds": 17.62875599390827,
+      "query_s": 17.634032679954544,
+      "length": 1.9424387080855299
+    }
+  },
+  "cover_sha256": "91a463bcaccd50fe052bcfc94b9fae351ce8590e24667feb4c31991f9ab0478b",
+  "ik_starts": 24,
+  "failure_probabilities": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "epsilon": 0.01,
+  "relative_gap": 0.0001,
+  "restriction_tolerance": 1e-09
+}

@@ -2,6 +2,69 @@ PROJECT AND CONVERSATION HANDOFF
 Updated: 2026-12-21
 Language: English, following the user's instruction that project documentation be in English.
 
+FORMAL 4R COMPLETE AND 7R PILOT | 2026-12-21
+
+See results/comparison/README.md, summary.csv, paired.csv, scenes.csv
+and comparison.png. Both formal batches finished. Of 180 candidates,
+22 qualified and the first 20 were evaluated. M1 through M4 recovered
+229/300/324/489 of 800 locks per method. M4 vs M3 gained 20.625
+percentage points (paired scene bootstrap 95% CI 13.50 to 28.125,
+18 wins, one tie, one loss). Mean M4 nominal length 1.537 rad was
+50.0% above M1. On 163 common successes M4 and M3 recovery lengths
+were 1.114 and 1.112 rad. Nominal length, successful recovery length
+and matched-success length are distinct. For 3R without grid fallback
+M4 vs M3 was 604 vs 444 of 900, a 17.78 point gain. Preserve the
+historical grid-inclusive analysis separately.
+
+4R selected-task mean build 78.43 s, setup 4.78 s, M4 prepared
+59.93 s and lock response median 54.05 ms. Diagnostic reruns of
+83 and 124 found shorter, lower-cost solutions but recovered 34/40
+and 28/40 instead of 36/40 and 31/40. No formal results changed.
+For a fresh checkout restore both datasets using scripts/planar3r_archives.py
+and scripts/spatial4r_archives.py with --restore. All 5,384 spatial
+archive members verified, including a temporary clean restore.
+
+7R full-pose geometry pilot on existing reference DH only. See
+results/comparison/pilot7.py and both JSON reports. Five of 28 locks
+recovered at both IK budgets. Other searches failed to find IK, with
+no infeasibility proof. The reference defaults remain unequal. Only
+the lookup symmetry check used equal reliabilities. Next implement
+and validate a common equal-failure graph before 7R ablations.
+
+4R FORMAL EXTENSION | 2026-12-21
+
+Batch A finished with 7/60 eligible (25, 30, 36, 42, 49, 55, 56).
+All seven completed. M1 through M4 recovered 96, 111, 126 and 175
+of 280 locks each. For candidate 8 the optional extra IRIS seed failed
+the margin check. Its rejection was recorded and the prior cover retained.
+Batch B started at 14:52 EST under spatial4r-formal-b.service. See
+results/spatial4r/equal_formal_b. Its protocol includes the 60 original
+tasks for global indexing only. Screen indices 60 through 179 and run
+the first 13 eligible in order under unchanged criteria and budgets.
+Combine only the new result CSVs with the original seven. Report any
+shortfall. Check batch.log, memory.csv and decision.json in batch B.
+The 14 GiB cap and 20/12 GiB available-memory thresholds still apply.
+
+4R FORMAL COHORT STARTED | 2026-12-21
+
+results/spatial4r/equal_formal contains the frozen protocol and criteria.
+The first 20 eligible cases from 60 fresh goal-obstruction candidates
+are selected in index order, screening four at a time. Report a shortfall
+if the pool is exhausted. This cohort shares the pilot corridor family.
+Keep it separate from historical tasks. Report all intake decisions,
+planning failures and ties. Use paired scene-level statistics. Each
+successful plan gets 40 IRIS-only locks. All methods validate rounded
+candidates and select minimum native cost across 00/01/10/11 at 100/150.
+The high-budget reference is not part of this matched-budget batch.
+
+Local service spatial4r-formal runs batch.py under systemd --user.
+Check batch.log, memory.csv (available GiB), reserveN.json and decision.json.
+offlineN.csv separates cover build and graph setup. resultN.csv contains
+planning times excluding setup and median recovery times. The service
+stops on errors for review. Inspect partial outputs before restarting
+with bash results/spatial4r/equal_formal/start.sh from the repo root.
+The active service and unfinished raw files are local to this host.
+
 3R ARCHIVE RESTORE | 2026-12-21
 
 The current 3R working tree uses 13 ZIP archives for 1,472 frozen

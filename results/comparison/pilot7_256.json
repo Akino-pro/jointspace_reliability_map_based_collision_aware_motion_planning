@@ -1,0 +1,264 @@
+{
+  "checkpoint": "data/iris/spatial7R_60cm90deg_iris_regions.npz",
+  "regions": 3,
+  "samples_per_region": 5000,
+  "sampled_configurations": 15000,
+  "collisions": 0,
+  "seed": 86117,
+  "method": "7D hit-and-run sampling; not a continuous collision certificate",
+  "validation_s": 1.6509781698696315,
+  "trace_and_filter_s": 0.353015640983358,
+  "trace": {
+    "branch_limit": 8,
+    "branch_count": 1,
+    "ik_attempt_budget": 32,
+    "ik_attempts": 32,
+    "failed_ik": 14,
+    "failed_traces": 0,
+    "duplicate_starts": 17,
+    "all_branches_certified": false,
+    "termination_reason": "ik_attempt_budget_exhausted"
+  },
+  "safe_samples": 94,
+  "covered": 87,
+  "start_covered": true,
+  "equal_lookup_only": [
+    0.0,
+    0.5384615384615383,
+    0.6153846153846153,
+    0.6923076923076922,
+    0.7692307692307692,
+    0.846153846153846,
+    0.9230769230769229,
+    1.0
+  ],
+  "ik_max_starts": 256,
+  "connected_map_s": 0.04091939399950206,
+  "locks": [
+    {
+      "point": 0,
+      "joint": 1,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6182682290673256
+    },
+    {
+      "point": 0,
+      "joint": 2,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6339367011096328
+    },
+    {
+      "point": 0,
+      "joint": 3,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.4664368089288473
+    },
+    {
+      "point": 0,
+      "joint": 4,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5228000700008124
+    },
+    {
+      "point": 0,
+      "joint": 5,
+      "predicted": true,
+      "success": true,
+      "status": "success",
+      "seconds": 1.4842375901062042
+    },
+    {
+      "point": 0,
+      "joint": 6,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5200864460784942
+    },
+    {
+      "point": 0,
+      "joint": 7,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6196232410147786
+    },
+    {
+      "point": 1,
+      "joint": 1,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6159006480593234
+    },
+    {
+      "point": 1,
+      "joint": 2,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5901671189349145
+    },
+    {
+      "point": 1,
+      "joint": 3,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.4232616829685867
+    },
+    {
+      "point": 1,
+      "joint": 4,
+      "predicted": true,
+      "success": true,
+      "status": "success",
+      "seconds": 1.007520301034674
+    },
+    {
+      "point": 1,
+      "joint": 5,
+      "predicted": true,
+      "success": true,
+      "status": "success",
+      "seconds": 1.4309902780223638
+    },
+    {
+      "point": 1,
+      "joint": 6,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6808841859456152
+    },
+    {
+      "point": 1,
+      "joint": 7,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5598304311279207
+    },
+    {
+      "point": 2,
+      "joint": 1,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.7539489150512964
+    },
+    {
+      "point": 2,
+      "joint": 2,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5892566649708897
+    },
+    {
+      "point": 2,
+      "joint": 3,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.3705654179211706
+    },
+    {
+      "point": 2,
+      "joint": 4,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.9553688259329647
+    },
+    {
+      "point": 2,
+      "joint": 5,
+      "predicted": true,
+      "success": true,
+      "status": "success",
+      "seconds": 1.4442849869374186
+    },
+    {
+      "point": 2,
+      "joint": 6,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6727246879599988
+    },
+    {
+      "point": 2,
+      "joint": 7,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5927630360238254
+    },
+    {
+      "point": 3,
+      "joint": 1,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.4551842478103936
+    },
+    {
+      "point": 3,
+      "joint": 2,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.6272719241678715
+    },
+    {
+      "point": 3,
+      "joint": 3,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.2850876089651138
+    },
+    {
+      "point": 3,
+      "joint": 4,
+      "predicted": true,
+      "success": true,
+      "status": "success",
+      "seconds": 0.9725345969200134
+    },
+    {
+      "point": 3,
+      "joint": 5,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.8412151529919356
+    },
+    {
+      "point": 3,
+      "joint": 6,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.5000565429218113
+    },
+    {
+      "point": 3,
+      "joint": 7,
+      "predicted": false,
+      "success": false,
+      "status": "ik_search_failed",
+      "seconds": 1.8101110020652413
+    }
+  ],
+  "agreement": 28
+}
