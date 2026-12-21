@@ -6,8 +6,10 @@ from pathlib import Path, PurePosixPath
 import zipfile
 
 
-def verify(root, restore=False):
-    base = root / "results/spatial4r"
+def verify(root, restore=False, *, dataset="spatial4r"):
+    if dataset not in {"planar3r", "spatial4r"}:
+        raise ValueError(dataset)
+    base = root / "results" / dataset
     folder = base / "archives"
     index = json.loads((folder / "index.json").read_text())
     count = restored = 0

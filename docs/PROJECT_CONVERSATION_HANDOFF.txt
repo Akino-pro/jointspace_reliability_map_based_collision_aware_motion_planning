@@ -2,6 +2,17 @@ PROJECT AND CONVERSATION HANDOFF
 Updated: 2026-12-21
 Language: English, following the user's instruction that project documentation be in English.
 
+3R ARCHIVE RESTORE | 2026-12-21
+
+The current 3R working tree uses 13 ZIP archives for 1,472 frozen
+files. Before replay on a new checkout, run
+`python3 scripts/planar3r_archives.py --restore` from the project root.
+It creates missing files and rejects conflicting local content. The
+original raw paths are ignored by Git. Write new experiments to a new
+directory. See results/planar3r/archives/README.md. All 1,843 original
+files matched after restore. The 30-task offline, online and sweep
+summaries were reproduced. Earlier storage audits describe past layouts.
+
 RESULTS DEDUPLICATION | 2026-12-21
 
 On 2026-12-21, cleanup removed 43 duplicate nonempty logs and

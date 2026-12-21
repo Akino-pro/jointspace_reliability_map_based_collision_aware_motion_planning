@@ -2,6 +2,17 @@
 
 **2026-12-21 更新。先读本页，再读 [英文方法与论文笔记](PLANAR3R_CONNECTED_METHOD.md) 和 [SSM 修复日志](../SSM_FIX_LOG.md)。** 历史命令按各自批次保留，旧日志中的 800/1200 默认预算、旧概率和仅依赖包围盒的目标函数不适用于本批次。
 
+## 3R ARCHIVE RESTORE | 2026-12-21
+
+The current 3R working tree uses 13 ZIP archives for 1,472 frozen
+files. Before replay on a new checkout, run
+`python3 scripts/planar3r_archives.py --restore` from the project root.
+It creates missing files and rejects conflicting local content. The
+original raw paths are ignored by Git. Write new experiments to a new
+directory. See results/planar3r/archives/README.md. All 1,843 original
+files matched after restore. The 30-task offline, online and sweep
+summaries were reproduced. Earlier storage audits describe past layouts.
+
 ## RESULTS DEDUPLICATION | 2026-12-21
 
 On 2026-12-21, cleanup removed 43 duplicate nonempty logs and
