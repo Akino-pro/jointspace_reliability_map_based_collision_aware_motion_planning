@@ -143,7 +143,7 @@ def build_drake_plant(link_lengths, obstacle, link_radius=0.02, locked_joint=Non
     return diagram, plant, scene_graph, Path(urdf_path)
 
 
-def candidate_iris_seeds(max_per_point=5, link_radius=0.02, obstacles=OBSTACLES):
+def candidate_iris_seeds(max_per_point=5, link_radius=0.02, obstacles=OBSTACLES, task=None):
     # Include the most recent GCS waypoints as useful corridor seeds.
     corridor_waypoints = [
         [-2.9730, -2.2695, -1.2364],
@@ -155,13 +155,19 @@ def candidate_iris_seeds(max_per_point=5, link_radius=0.02, obstacles=OBSTACLES)
         [0.6356, -0.6824, 1.9275],
     ]
     # Prioritize both endpoints and corridor coverage before other SSM samples.
+    if task is not None:
+        corridor_waypoints[0] = task["start"]
     seeds = [np.asarray(corridor_waypoints[0]), np.asarray(corridor_waypoints[-1])]
     for q in corridor_waypoints[1:-1]:
         q = np.asarray(q, dtype=float)
         seeds.append(q)
     for first, second in zip(corridor_waypoints[:-1], corridor_waypoints[1:]):
         seeds.append(0.5 * (np.asarray(first) + np.asarray(second)))
-    for point, seed in [(START_POINT, 0), (GOAL_POINT, 1)]:
+    endpoints = (START_POINT,GOAL_POINT)
+    if task is not None:
+        from scripts.planar3R_collision import link_points
+        endpoints = (link_points(task["start"])[-1],task["goal"])
+    for seed,point in enumerate(endpoints):
         for ssm in compute_ssms_for_target(*point, seed=seed):
             stride = max(1, len(ssm) // max_per_point)
             seeds.extend(ssm[::stride][:max_per_point])
@@ -176,7 +182,7 @@ def candidate_iris_seeds(max_per_point=5, link_radius=0.02, obstacles=OBSTACLES)
 
 
 def generate_iris_regions(max_regions, output_path, resume=False, iteration_limit=5, link_radius=0.02,
-                          collision_samples=100, configuration_margin=0.02, obstacles=OBSTACLES):
+                          collision_samples=100, configuration_margin=0.02, obstacles=OBSTACLES, task=None):
     from pydrake.geometry.optimization import IrisOptions
     try:
         from pydrake.geometry.optimization import IrisInConfigurationSpace as inflate_region
@@ -203,7 +209,7 @@ def generate_iris_regions(max_regions, output_path, resume=False, iteration_limi
         regions, metadata = load_iris_checkpoint(output_path, allow_empty=True)
         if metadata.get("model") != model or metadata.get("options") != generation_options:
             raise ValueError("Checkpoint model/options differ; choose a new output path.")
-    seeds = candidate_iris_seeds(link_radius=link_radius, obstacles=obstacles)
+    seeds = candidate_iris_seeds(link_radius=link_radius, obstacles=obstacles, task=task)
     seed_signature = json.dumps([q.tolist() for q in seeds])
     if resume and metadata.get("seed_signature", seed_signature) != seed_signature:
         raise ValueError("Checkpoint seed sequence differs; choose a new output path.")

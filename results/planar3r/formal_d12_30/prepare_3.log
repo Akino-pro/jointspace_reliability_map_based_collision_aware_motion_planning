@@ -1,0 +1,79 @@
+candidate seeds: 20, cached regions: 0
+seed 0: starting IRIS at [-2.8744006047174957, -2.124504525352458, -0.9203972479256133]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.01697267219334858 is below the threshold 0.02.
+seed 0: region 1, time=0.357s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: starting IRIS at [-0.41811854139204296, 1.7715520941672533, 1.2867200667302772]
+seed 13 failed: The seed point is in collision; geometry planar3r::Box is in collision with geometry planar3r::Box
+seed 14: starting IRIS at [0.3327051138253583, 3.0468203165034335, -2.0917763596058876]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 14: region 2, time=0.246s
+seed 15: starting IRIS at [1.8412076589204984, -0.3703844271626666, -2.608241268797052]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.006233772782638017 is below the threshold 0.02.
+seed 15: region 3, time=0.355s
+seed 16: already covered
+seed 17: already covered
+seed 18: already covered
+seed 19: starting IRIS at [1.4035822937211027, -0.4393118676579437, -1.4089359258782952]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 19: region 4, time=0.259s
+saved 4 IRIS regions to results/planar3r/formal_d12_30/intake/rectangle_offset_1100003/raw.npz
+design 192 99
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.015773259285789952 is below the threshold 0.02.
+D 12 12 8 3.24
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 548 free regions, 3588 directed edges; 296 SSM samples, 36 targets
+SCREEN 3 rectangle_offset_1100003 accepted 3588

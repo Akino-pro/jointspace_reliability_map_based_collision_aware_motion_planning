@@ -1,0 +1,95 @@
+candidate seeds: 25, cached regions: 0
+seed 0: starting IRIS at [-2.783565532882333, -2.029897703480197, -1.271022738261438]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.001020050444439274 is below the threshold 0.02.
+seed 0: region 1, time=1.435s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: starting IRIS at [1.371842130043067, -1.8117622883595357, -2.9932432579420247]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 13: region 2, time=0.638s
+seed 14: already covered
+seed 15: already covered
+seed 16: already covered
+seed 17: starting IRIS at [2.2978292609218727, -1.0301437465719059, -2.302365028944676]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 17: region 3, time=1.014s
+seed 18: starting IRIS at [1.2898671663304926, 1.1011920194654108, 2.9632231616251037]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.007136393004842426 is below the threshold 0.02.
+seed 18: region 4, time=1.243s
+seed 19: already covered
+seed 20: starting IRIS at [-2.9250508362559025, 2.989449930201175, 1.3827266303084471]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 20: region 5, time=1.193s
+seed 21: starting IRIS at [-1.2649865871342902, 2.474270403142148, 0.896834982435057]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 21: region 6, time=1.272s
+seed 22: already covered
+seed 23: already covered
+seed 24: already covered
+saved 6 IRIS regions to results/planar3r/formal_d12_30/intake/circle_offset_1100025/raw.npz
+design 192 96
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.006285470507881471 is below the threshold 0.02.
+D 12 12 6 5.13
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 469 free regions, 2880 directed edges; 277 SSM samples, 39 targets
+SCREEN 25 circle_offset_1100025 accepted 2880

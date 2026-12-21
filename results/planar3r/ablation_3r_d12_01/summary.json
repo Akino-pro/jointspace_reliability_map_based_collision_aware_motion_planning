@@ -1,0 +1,242 @@
+{
+  "scheduled": 6,
+  "screened": 6,
+  "matched": [
+    "circle_direct_970001",
+    "circle_offset_970002",
+    "circle_passage_970003",
+    "rectangle_direct_970004",
+    "rectangle_offset_970005",
+    "rectangle_passage_970006"
+  ],
+  "methods": {
+    "length": {
+      "nominal": 6,
+      "mean_length": 5.650450161437269,
+      "mean_solve_seconds": 670.9434177277532,
+      "baseline": {
+        "trials": 180,
+        "slice": 78,
+        "attempts": 41,
+        "rescued": 23,
+        "timeouts": 0,
+        "total": 101,
+        "median_ms": 10.298902983777225,
+        "p95_ms": 129.51642598491148,
+        "max_ms": 212.8954262007028,
+        "joints": [
+          {
+            "trials": 60,
+            "slice": 12,
+            "attempts": 1,
+            "rescued": 1,
+            "timeouts": 0,
+            "total": 13,
+            "median_ms": 0.9854570962488651,
+            "p95_ms": 15.473793656565242,
+            "max_ms": 78.24542699381709
+          },
+          {
+            "trials": 60,
+            "slice": 24,
+            "attempts": 23,
+            "rescued": 7,
+            "timeouts": 0,
+            "total": 31,
+            "median_ms": 14.23301303293556,
+            "p95_ms": 94.79749763850114,
+            "max_ms": 212.8954262007028
+          },
+          {
+            "trials": 60,
+            "slice": 42,
+            "attempts": 17,
+            "rescued": 15,
+            "timeouts": 0,
+            "total": 57,
+            "median_ms": 26.802475447766483,
+            "p95_ms": 142.1616436680779,
+            "max_ms": 184.19929896481335
+          }
+        ]
+      },
+      "before": {
+        "trials": 0
+      },
+      "after": {
+        "trials": 0
+      }
+    },
+    "kinematic": {
+      "nominal": 6,
+      "mean_length": 6.343924391280609,
+      "mean_solve_seconds": 533.6607893473702,
+      "baseline": {
+        "trials": 180,
+        "slice": 67,
+        "attempts": 71,
+        "rescued": 39,
+        "timeouts": 0,
+        "total": 106,
+        "median_ms": 40.712274494580925,
+        "p95_ms": 118.21268280036746,
+        "max_ms": 317.08797300234437,
+        "joints": [
+          {
+            "trials": 60,
+            "slice": 19,
+            "attempts": 5,
+            "rescued": 5,
+            "timeouts": 0,
+            "total": 24,
+            "median_ms": 1.2432014336809516,
+            "p95_ms": 37.477708992082626,
+            "max_ms": 40.433487854897976
+          },
+          {
+            "trials": 60,
+            "slice": 20,
+            "attempts": 38,
+            "rescued": 10,
+            "timeouts": 0,
+            "total": 30,
+            "median_ms": 67.59406346827745,
+            "p95_ms": 110.48214399488641,
+            "max_ms": 123.52377898059785
+          },
+          {
+            "trials": 60,
+            "slice": 28,
+            "attempts": 28,
+            "rescued": 24,
+            "timeouts": 0,
+            "total": 52,
+            "median_ms": 82.76263438165188,
+            "p95_ms": 238.78939842106772,
+            "max_ms": 317.08797300234437
+          }
+        ]
+      },
+      "before": {
+        "trials": 0
+      },
+      "after": {
+        "trials": 0
+      }
+    },
+    "collision": {
+      "nominal": 6,
+      "mean_length": 7.067644668916404,
+      "mean_solve_seconds": 663.487489768498,
+      "baseline": {
+        "trials": 180,
+        "slice": 80,
+        "attempts": 58,
+        "rescued": 31,
+        "timeouts": 0,
+        "total": 111,
+        "median_ms": 15.087301493622363,
+        "p95_ms": 117.45685890782622,
+        "max_ms": 278.7893598433584,
+        "joints": [
+          {
+            "trials": 60,
+            "slice": 25,
+            "attempts": 6,
+            "rescued": 6,
+            "timeouts": 0,
+            "total": 31,
+            "median_ms": 8.615594473667443,
+            "p95_ms": 37.26957449689506,
+            "max_ms": 93.7394869979471
+          },
+          {
+            "trials": 60,
+            "slice": 25,
+            "attempts": 24,
+            "rescued": 5,
+            "timeouts": 0,
+            "total": 30,
+            "median_ms": 49.31542556732893,
+            "p95_ms": 116.78572192322463,
+            "max_ms": 278.7893598433584
+          },
+          {
+            "trials": 60,
+            "slice": 30,
+            "attempts": 28,
+            "rescued": 20,
+            "timeouts": 0,
+            "total": 50,
+            "median_ms": 74.0123629802838,
+            "p95_ms": 179.95823613600797,
+            "max_ms": 221.61764814518392
+          }
+        ]
+      },
+      "before": {
+        "trials": 0
+      },
+      "after": {
+        "trials": 0
+      }
+    },
+    "connected": {
+      "nominal": 6,
+      "mean_length": 8.122237752920283,
+      "mean_solve_seconds": 486.7108785378514,
+      "baseline": {
+        "trials": 180,
+        "slice": 115,
+        "attempts": 24,
+        "rescued": 14,
+        "timeouts": 0,
+        "total": 129,
+        "median_ms": 13.18398304283619,
+        "p95_ms": 107.70566961728028,
+        "max_ms": 223.4273380599916,
+        "joints": [
+          {
+            "trials": 60,
+            "slice": 32,
+            "attempts": 2,
+            "rescued": 2,
+            "timeouts": 0,
+            "total": 34,
+            "median_ms": 8.786186459474266,
+            "p95_ms": 38.27956814784556,
+            "max_ms": 52.92398785240948
+          },
+          {
+            "trials": 60,
+            "slice": 31,
+            "attempts": 14,
+            "rescued": 5,
+            "timeouts": 0,
+            "total": 36,
+            "median_ms": 13.757783570326865,
+            "p95_ms": 114.33095000684261,
+            "max_ms": 142.4212350975722
+          },
+          {
+            "trials": 60,
+            "slice": 52,
+            "attempts": 8,
+            "rescued": 7,
+            "timeouts": 0,
+            "total": 59,
+            "median_ms": 83.16158934030682,
+            "p95_ms": 121.33094922173768,
+            "max_ms": 223.4273380599916
+          }
+        ]
+      },
+      "before": {
+        "trials": 0
+      },
+      "after": {
+        "trials": 0
+      }
+    }
+  }
+}

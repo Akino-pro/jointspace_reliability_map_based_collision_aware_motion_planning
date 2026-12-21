@@ -1,0 +1,4865 @@
+{
+  "seed": 1942515,
+  "sizes": [
+    301,
+    501
+  ],
+  "map_seconds": 0.3839473989792168,
+  "rows": [
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7274123056067738,
+        -1.017366120206587,
+        0.23080194375328889
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.7274123056067738,
+          -1.0591837147516654,
+          -0.9891579998277553
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7274123056067738,
+        -1.017366120206587,
+        0.23080194375328889
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.6825176332154097,
+          -1.017366120206587,
+          2.048692871522224
+        ],
+        [
+          1.7069986389996448,
+          -1.017366120206587,
+          -1.0313267513156372
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7274123056067738,
+        -1.017366120206587,
+        0.23080194375328889
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5830584120098061,
+          1.6550925358981505,
+          0.23080194375328889
+        ],
+        [
+          1.9552085640182737,
+          -1.8858944796514392,
+          0.23080194375328889
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.7356288878484436,
+        1.9131028883787398,
+        2.3496796755363505
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.7356288878484436,
+        1.9131028883787398,
+        2.3496796755363505
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.5732909175795222,
+          1.9131028883787398,
+          -0.30284104598409556
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.7356288878484436,
+        1.9131028883787398,
+        2.3496796755363505
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.9156253344157277,
+        -1.2018283259223668,
+        -3.125378126213149
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.9156253344157277,
+        -1.2018283259223668,
+        -3.125378126213149
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.7794428554008141,
+          -1.2018283259223668,
+          2.0387298433611223
+        ],
+        [
+          1.7945356225300202,
+          -1.2018283259223668,
+          -0.8369015174387551
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.9156253344157277,
+        -1.2018283259223668,
+        -3.125378126213149
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.32139634759142366,
+        0.558443506387265,
+        -0.04006222553014016
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.32139634759142366,
+          -0.2744704507803588,
+          1.9026726099295646
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.32139634759142366,
+        0.558443506387265,
+        -0.04006222553014016
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.10013968642813298,
+          0.558443506387265,
+          1.4317986316756715
+        ],
+        [
+          0.9138463320493351,
+          0.558443506387265,
+          -1.9902421380629365
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.32139634759142366,
+        0.558443506387265,
+        -0.04006222553014016
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5962374821819862,
+          1.8023537160918854,
+          -0.04006222553014016
+        ],
+        [
+          1.968387634190453,
+          -1.762291490561745,
+          -0.04006222553014016
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.4576502497515014,
+        1.3356923806471794,
+        -1.4316018591487534
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.4576502497515014,
+        1.3356923806471794,
+        -1.4316018591487534
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.48046832494521663,
+          1.3356923806471794,
+          0.6805064752552239
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.4576502497515014,
+        1.3356923806471794,
+        -1.4316018591487534
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.4724248588062547,
+          -0.5587030437489777,
+          -1.4316018591487534
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.2633084155775887,
+        3.010021434236613,
+        1.8737515931260171
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.2633084155775887,
+          -1.853954259351108,
+          1.7006697690501955
+        ],
+        [
+          1.2633084155775887,
+          -0.15328449030091296,
+          -1.700669769050195
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.2633084155775887,
+        3.010021434236613,
+        1.8737515931260171
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.2633084155775887,
+        3.010021434236613,
+        1.8737515931260171
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.28531692586129953,
+          -0.2005354841072009,
+          1.8737515931260171
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7411417758051249,
+        2.649226878565633,
+        2.5371484816903314
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.7411417758051249,
+          -1.087653233870411,
+          -0.9598352916214292
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7411417758051249,
+        2.649226878565633,
+        2.5371484816903314
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.7411417758051249,
+        2.649226878565633,
+        2.5371484816903314
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07792003335686903,
+        -1.2873972898238795,
+        -1.6883348672035345
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          -0.07792003335686903,
+          0.51572705843365,
+          1.4637501520222571
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07792003335686903,
+        -1.2873972898238795,
+        -1.6883348672035345
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.827204531933881,
+          -1.2873972898238795,
+          2.026005354214802
+        ],
+        [
+          1.8323429098984656,
+          -1.2873972898238795,
+          -0.738608064390923
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07792003335686903,
+        -1.2873972898238795,
+        -1.6883348672035345
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.274216443120256,
+          -0.17473271268500845,
+          -1.6883348672035345
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.848687732998255,
+        2.0825052460496183,
+        1.8417476231045455
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.848687732998255,
+        2.0825052460496183,
+        1.8417476231045455
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.848687732998255,
+        2.0825052460496183,
+        1.8417476231045455
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.24834043649377158,
+          -0.12530212829148057,
+          1.8417476231045455
+        ],
+        [
+          1.123809715514695,
+          -1.716445494813065,
+          1.8417476231045455
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.247996602405789,
+        1.5734076712588312,
+        -1.9211526104579137
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.247996602405789,
+          -1.8407720314238536,
+          1.7176714424175508
+        ],
+        [
+          1.247996602405789,
+          -0.12310058900630283,
+          -1.7176714424175508
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.247996602405789,
+        1.5734076712588312,
+        -1.9211526104579137
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.5638104809647855,
+          1.5734076712588312,
+          0.3593717894426143
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.247996602405789,
+        1.5734076712588312,
+        -1.9211526104579137
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.0260049169875174,
+          0.32545924757160183,
+          -1.9211526104579137
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07950269109201136,
+        -1.2616769935035983,
+        0.09581811538883267
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          -0.07950269109201136,
+          0.5187703219411315,
+          1.4615023359119892
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07950269109201136,
+        -1.2616769935035983,
+        0.09581811538883267
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.8126134336741746,
+          -1.2616769935035983,
+          2.0304307139091007
+        ],
+        [
+          1.821213711837891,
+          -1.2616769935035983,
+          -0.7687537204055026
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.07950269109201136,
+        -1.2616769935035983,
+        0.09581811538883267
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.594301067302339,
+          1.732679724032625,
+          0.09581811538883267
+        ],
+        [
+          1.9664512193108061,
+          -1.8284978394214575,
+          0.09581811538883267
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.846056954963609,
+        -0.3230391183042154,
+        1.924207384435329
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.846056954963609,
+        -0.3230391183042154,
+        1.924207384435329
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.34497278404699827,
+          -0.3230391183042154,
+          1.9203025700592855
+        ],
+        [
+          1.3502164862656842,
+          -0.3230391183042154,
+          -1.59726345175507
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.846056954963609,
+        -0.3230391183042154,
+        1.924207384435329
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.3503880796853438,
+          -0.3342207890353306,
+          1.924207384435329
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.0439645744590473,
+        -2.2060248752439926,
+        2.69866788356118
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.0439645744590473,
+        -2.2060248752439926,
+        2.69866788356118
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.0439645744590473,
+        -2.2060248752439926,
+        2.69866788356118
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.6291424525127278,
+        -1.1522277540019146,
+        0.38742322575385657
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.6291424525127278,
+        -1.1522277540019146,
+        0.38742322575385657
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.7526779798591776,
+          -1.1522277540019146,
+          2.0436221168573763
+        ],
+        [
+          1.7716999261512036,
+          -1.1522277540019146,
+          -0.8913943628554621
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.6291424525127278,
+        -1.1522277540019146,
+        0.38742322575385657
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5585183218374863,
+          1.55457162366383,
+          0.38742322575385657
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.070767280842017,
+        -0.05711948644160447,
+        1.6986960029404043
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.070767280842017,
+        -0.05711948644160447,
+        1.6986960029404043
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.2145803108991582,
+          -0.05711948644160447,
+          1.810503009339123
+        ],
+        [
+          1.2146893275509134,
+          -0.05711948644160447,
+          -1.7533835228975188
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.070767280842017,
+        -0.05711948644160447,
+        1.6986960029404043
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.10708522226976536,
+          0.15674130919546148,
+          1.6986960029404043
+        ],
+        [
+          1.2650649297387018,
+          -1.855437312135866,
+          1.6986960029404043
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.253684261976347,
+        -0.3555711697636825,
+        0.7348962354160933
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.253684261976347,
+          -1.8457220350129362,
+          1.7113988404768996
+        ],
+        [
+          1.253684261976347,
+          -0.13432319453603636,
+          -1.7113988404769
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.253684261976347,
+        -0.3555711697636825,
+        0.7348962354160933
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.36071605098064374,
+          -0.3555711697636825,
+          1.9315028716823957
+        ],
+        [
+          1.3670052707915064,
+          -0.3555711697636825,
+          -1.5759317019187127
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.253684261976347,
+        -0.3555711697636825,
+        0.7348962354160933
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.46153441220444114,
+          1.2905327047940753,
+          0.7348962354160933
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.0429117139318418,
+        2.6876197513466478,
+        0.8003406115998626
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.0429117139318418,
+          0.29060447784761934,
+          -1.9086496468763927
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.0429117139318418,
+        2.6876197513466478,
+        0.8003406115998626
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.0429117139318418,
+        2.6876197513466478,
+        0.8003406115998626
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.4369590848450611,
+          1.234233483864008,
+          0.8003406115998626
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.739399035537617,
+        2.5371343988830173,
+        1.9838927952047056
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.739399035537617,
+        2.5371343988830173,
+        1.9838927952047056
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.739399035537617,
+        2.5371343988830173,
+        1.9838927952047056
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.4460183072963182,
+          -0.5328376125677017,
+          1.9838927952047056
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.6491121465934202,
+        -2.018764613902963,
+        2.008421143861627
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.6491121465934202,
+        -2.018764613902963,
+        2.008421143861627
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.543137571864989,
+          -2.018764613902963,
+          1.3239720623357556
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.6491121465934202,
+        -2.018764613902963,
+        2.008421143861627
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          0.49754199625942563,
+          -0.6401935739948188,
+          2.008421143861627
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.355070871002761,
+        1.099624343679281,
+        2.1310918529641647
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.355070871002761,
+        1.099624343679281,
+        2.1310918529641647
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.37472030422486036,
+          1.099624343679281,
+          0.9473527574689999
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.355070871002761,
+        1.099624343679281,
+        2.1310918529641647
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.23639644918887592,
+        -2.551174164999111,
+        -0.03322254122809287
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          -0.23639644918887592,
+          0.8216583380891236,
+          1.2154230649031312
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.23639644918887592,
+        -2.551174164999111,
+        -0.03322254122809287
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.23639644918887592,
+        -2.551174164999111,
+        -0.03322254122809287
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5963656443498859,
+          1.7990485762594588,
+          -0.03322254122809287
+        ],
+        [
+          1.9685157963583535,
+          -1.765826035031366,
+          -0.03322254122809287
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.7005161624300533,
+        -0.8262414404798224,
+        0.5665539386283633
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.7005161624300533,
+          -1.0525672709536953,
+          2.0484679483725206
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.7005161624300533,
+        -0.8262414404798224,
+        0.5665539386283633
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.5874987470042057,
+          -0.8262414404798224,
+          2.0375897471464155
+        ],
+        [
+          1.6108928454840843,
+          -0.8262414404798224,
+          -1.2113483066665933
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.7005161624300533,
+        -0.8262414404798224,
+        0.5665539386283633
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5156792232820946,
+          1.4256344489126418,
+          0.5665539386283633
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.414267540047309,
+        -2.495584448840673,
+        2.8104898855628537
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.414267540047309,
+        -2.495584448840673,
+        2.8104898855628537
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.414267540047309,
+        -2.495584448840673,
+        2.8104898855628537
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.3484993637150495,
+        1.5087121347440533,
+        1.1702361392947394
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.3484993637150495,
+        1.5087121347440533,
+        1.1702361392947394
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.5445103621932472,
+          1.5087121347440533,
+          0.4535652830032628
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        2.3484993637150495,
+        1.5087121347440533,
+        1.1702361392947394
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.26198536449400844,
+          0.8718094132260292,
+          1.1702361392947394
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.704317297186142,
+        -1.2207260924322927,
+        2.4008742861614145
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.704317297186142,
+          -1.0599516683106995,
+          2.0483253189283923
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.704317297186142,
+        -1.2207260924322927,
+        2.4008742861614145
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.789806232279763,
+          -1.2207260924322927,
+          2.0364013893503685
+        ],
+        [
+          1.8030700121609975,
+          -1.2207260924322927,
+          -0.815675296918076
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        0.704317297186142,
+        -1.2207260924322927,
+        2.4008742861614145
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.5646403964081679,
+        2.401255795484942,
+        2.5783787932690405
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.5646403964081679,
+        2.401255795484942,
+        2.5783787932690405
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.5646403964081679,
+        2.401255795484942,
+        2.5783787932690405
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.2092215537861577,
+        0.020251571728979734,
+        2.743701325959652
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          -0.2092215537861577,
+          0.7687625544108592,
+          1.2616693892035915
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.2092215537861577,
+        0.020251571728979734,
+        2.743701325959652
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.1759713417586246,
+          0.020251571728979734,
+          1.7724702404181514
+        ],
+        [
+          1.1759272385208632,
+          0.020251571728979734,
+          -1.7927218121471316
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -0.2092215537861577,
+        0.020251571728979734,
+        2.743701325959652
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.1725216752720287,
+        1.3464450870028255,
+        -0.6884978426179691
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.1725216752720287,
+        1.3464450870028255,
+        -0.6884978426179691
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.48486260602239994,
+          1.3464450870028255,
+          0.6672913421577462
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -1.1725216752720287,
+        1.3464450870028255,
+        -0.6884978426179691
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.47777182076896363,
+          2.01764644123935,
+          -0.6884978426179691
+        ],
+        [
+          1.8499219727774303,
+          -1.3291485986213807,
+          -0.6884978426179691
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.116270725223238,
+        0.9408707288240343,
+        2.60577761589939
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.116270725223238,
+        0.9408707288240343,
+        2.60577761589939
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.29685905327650897,
+          0.9408707288240343,
+          1.1058063006437235
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -3.116270725223238,
+        0.9408707288240343,
+        2.60577761589939
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.9997403954977333,
+        0.8089249122953377,
+        -0.14785813174012752
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.9997403954977333,
+        0.8089249122953377,
+        -0.14785813174012752
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.22987035657737032,
+          0.8089249122953377,
+          1.2266870256708469
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.9997403954977333,
+        0.8089249122953377,
+        -0.14785813174012752
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5910628618930218,
+          1.8516151834518952,
+          -0.14785813174012752
+        ],
+        [
+          1.9632130139014894,
+          -1.7037570517117677,
+          -0.14785813174012752
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.012596392332289,
+        -2.6720304673478967,
+        2.880557787854932
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.012596392332289,
+        -2.6720304673478967,
+        2.880557787854932
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        -2.012596392332289,
+        -2.6720304673478967,
+        2.880557787854932
+      ],
+      "joint": 3,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.3294043025046571,
+        -0.9904945742025073,
+        -0.8950255593257368
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          1.3294043025046571,
+          -1.905701620034025,
+          1.6230952864566834
+        ],
+        [
+          1.3294043025046571,
+          -0.2826063335773421,
+          -1.623095286456683
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.3294043025046571,
+        -0.9904945742025073,
+        -0.8950255593257368
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.6689031380713342,
+          -0.9904945742025073,
+          2.048368833160204
+        ],
+        [
+          1.6937415881396403,
+          -0.9904945742025073,
+          -1.057874258957697
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "uniform",
+      "q": [
+        1.3294043025046571,
+        -0.9904945742025073,
+        -0.8950255593257368
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.7701310458154902,
+          -1.1488661954884147,
+          -0.8950255593257368
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.8038939435378274,
+        -0.7496449802560632,
+        -0.226119737155413
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.8038939435378274,
+        -0.7496449802560632,
+        -0.226119737155413
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.5502827937679573,
+          -0.7496449802560632,
+          2.0276785659064522
+        ],
+        [
+          1.5715123384965732,
+          -0.7496449802560632,
+          -1.2780335856503884
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.8038939435378274,
+        -0.7496449802560632,
+        -0.226119737155413
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5836029481262242,
+          1.884043481798372,
+          -0.226119737155413
+        ],
+        [
+          1.9557531001346913,
+          -1.6579237446429589,
+          -0.226119737155413
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.7908646069503056,
+        -0.5889315639464998,
+        -0.2951661907232409
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.7908646069503056,
+        -0.5889315639464998,
+        -0.2951661907232409
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.47293167233170985,
+          -0.5889315639464998,
+          1.997395920290371
+        ],
+        [
+          1.488150043623257,
+          -0.5889315639464998,
+          -1.4084643563438715
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.7908646069503056,
+        -0.5889315639464998,
+        -0.2951661907232409
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.574455318208452,
+          1.910317850741361,
+          -0.2951661907232409
+        ],
+        [
+          1.9466054702169195,
+          -1.6151516600181202,
+          -0.2951661907232409
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.263993552530219,
+        -1.3069197338190446,
+        -0.6345501234222108
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.263993552530219,
+        -1.3069197338190446,
+        -0.6345501234222108
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.8384288551503083,
+          -1.3069197338190446,
+          2.022282462513477
+        ],
+        [
+          1.8406410306772036,
+          -1.3069197338190446,
+          -0.7153627286944317
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.263993552530219,
+        -1.3069197338190446,
+        -0.6345501234222108
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.49540007239127526,
+          2.0072693661068186,
+          -0.6345501234222108
+        ],
+        [
+          1.867550224399742,
+          -1.3727192426846075,
+          -0.6345501234222108
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.37246302103389,
+        -2.2614921032545925,
+        -0.28475284237189724
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.37246302103389,
+        -2.2614921032545925,
+        -0.28475284237189724
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.37246302103389,
+        -2.2614921032545925,
+        -0.28475284237189724
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5759881085605745,
+          1.906495690940675,
+          -0.28475284237189724
+        ],
+        [
+          1.948138260569042,
+          -1.6217428485687775,
+          -0.28475284237189724
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8950309937514049,
+        0.14865873178777056,
+        0.6222782185646802
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8950309937514049,
+        0.14865873178777056,
+        0.6222782185646802
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.11119129148340212,
+          0.14865873178777056,
+          1.7033024054472197
+        ],
+        [
+          1.112300128737294,
+          0.14865873178777056,
+          -1.8519611372349905
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8950309937514049,
+        0.14865873178777056,
+        0.6222782185646802
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.49922078345757104,
+          1.3824334710869248,
+          0.6222782185646802
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.349748506341634,
+        -1.8886363906058596,
+        -1.2392188208560593
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.349748506341634,
+        -1.8886363906058596,
+        -1.2392188208560593
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.3064106477705426,
+          -1.8886363906058596,
+          1.650851297431002
+        ],
+        [
+          1.9543758948437837,
+          -1.8886363906058596,
+          0.2377850931748582
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.349748506341634,
+        -1.8886363906058596,
+        -1.2392188208560593
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.5946899601274858,
+          -0.7946459040382514,
+          -1.2392188208560593
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.48138476576178624,
+        -0.28992534666532865,
+        -1.7153765725533785
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.48138476576178624,
+          -0.6065455654901064,
+          2.0013266494943336
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.48138476576178624,
+        -0.28992534666532865,
+        -1.7153765725533785
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.32890855118942497,
+          -0.28992534666532865,
+          1.908400471113218
+        ],
+        [
+          1.3331669474843704,
+          -0.28992534666532865,
+          -1.6184751244478897
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.48138476576178624,
+        -0.28992534666532865,
+        -1.7153765725533785
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.2500827973341853,
+          -0.12721843791555276,
+          -1.7153765725533785
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.3393678693419977,
+        -2.282081243369257,
+        -1.000963815007921
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.3393678693419977,
+        -2.282081243369257,
+        -1.000963815007921
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.3393678693419977,
+        -2.282081243369257,
+        -1.000963815007921
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.7217767862451883,
+          -1.047581536096903,
+          -1.000963815007921
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.7141311887534356,
+        1.6120135503049164,
+        -0.14203200675525995
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.7141311887534356,
+        1.6120135503049164,
+        -0.14203200675525995
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.5737106851547038,
+          1.6120135503049164,
+          0.3000965307467851
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.7141311887534356,
+        1.6120135503049164,
+        -0.14203200675525995
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5914939362612346,
+          1.8490887628628787,
+          -0.14203200675525995
+        ],
+        [
+          1.9636440882697022,
+          -1.7070567561076186,
+          -0.14203200675525995
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.5123289155714867,
+        -1.1923038719641934,
+        -1.4473488715240235
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.5123289155714867,
+        -1.1923038719641934,
+        -1.4473488715240235
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.7742558175115244,
+          -1.1923038719641934,
+          2.039804514009571
+        ],
+        [
+          1.7901982064611364,
+          -1.1923038719641934,
+          -0.847500642045377
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.5123289155714867,
+        -1.1923038719641934,
+        -1.4473488715240235
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.4615498252643437,
+          -0.5377982177497911,
+          -1.4473488715240235
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2121582940491407,
+        -1.5928725923186569,
+        0.44921856691524864
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2121582940491407,
+        -1.5928725923186569,
+        0.44921856691524864
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.941118636665066,
+          -1.5928725923186569,
+          -0.32979674755188126
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2121582940491407,
+        -1.5928725923186569,
+        0.44921856691524864
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5454965085046313,
+          1.511788468388759,
+          0.44921856691524864
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8651016044963304,
+        -2.359572546379768,
+        -1.027351018170422
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8651016044963304,
+        -2.359572546379768,
+        -1.027351018170422
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8651016044963304,
+        -2.359572546379768,
+        -1.027351018170422
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.7089570057818486,
+          -1.0213537037633218,
+          -1.027351018170422
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.3061414017763342,
+        0.06959676238097012,
+        -1.8419613311379996
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.3061414017763342,
+          -0.24314916241445728,
+          1.8907273602364656
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.3061414017763342,
+        0.06959676238097012,
+        -1.8419613311379996
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.1511798483154676,
+          0.06959676238097012,
+          1.7467830607974681
+        ],
+        [
+          1.1513735413120294,
+          0.06959676238097012,
+          -1.8163798231784385
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.3061414017763342,
+        0.06959676238097012,
+        -1.8419613311379996
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.1235714593075246,
+          0.125785056098632,
+          -1.8419613311379996
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2089088630405502,
+        0.6825429150000928,
+        -0.2592964273380469
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2089088630405502,
+        0.6825429150000928,
+        -0.2592964273380469
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.16463658611438214,
+          0.6825429150000928,
+          1.3340278017774017
+        ],
+        [
+          0.8542438231227569,
+          0.6825429150000928,
+          -2.016570716777494
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.2089088630405502,
+        0.6825429150000928,
+        -0.2592964273380469
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5795064266370531,
+          1.8969419076750942,
+          -0.2592964273380469
+        ],
+        [
+          1.9516565786455207,
+          -1.637645480337048,
+          -0.2592964273380469
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.5197740466655985,
+        -2.007796934308129,
+        -0.21651013469038383
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.5197740466655985,
+          -0.6864224507509267,
+          2.0172735082832993
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.5197740466655985,
+        -2.007796934308129,
+        -0.21651013469038383
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.5132076877983351,
+          -2.007796934308129,
+          1.3706712073768088
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.5197740466655985,
+        -2.007796934308129,
+        -0.21651013469038383
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5846858845552001,
+          1.8802130214659023,
+          -0.21651013469038383
+        ],
+        [
+          1.9568360365636668,
+          -1.6637028867755184,
+          -0.21651013469038383
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.1555369308147947,
+        -1.2049114979500264,
+        -0.5183060955175012
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.1555369308147947,
+        -1.2049114979500264,
+        -0.5183060955175012
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.7811270591286656,
+          -1.2049114979500264,
+          2.038367866348958
+        ],
+        [
+          1.7959345908298285,
+          -1.2049114979500264,
+          -0.8334563683989322
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.1555369308147947,
+        -1.2049114979500264,
+        -0.5183060955175012
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5287401846731576,
+          1.9801516006094566,
+          -0.5183060955175012
+        ],
+        [
+          1.9008903366816243,
+          -1.461845505091956,
+          -0.5183060955175012
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8537472744861914,
+        -2.36702368469877,
+        -1.0786027999466372
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8537472744861914,
+        -2.36702368469877,
+        -1.0786027999466372
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.8537472744861914,
+        -2.36702368469877,
+        -1.0786027999466372
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.6831719752485927,
+          -0.9692119773055068,
+          -1.0786027999466372
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.421414445712843,
+        -1.4464756743028722,
+        -0.8715261719598763
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.421414445712843,
+        -1.4464756743028722,
+        -0.8715261719598763
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.8954338945591482,
+          -1.4464756743028722,
+          -0.538964661860498
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.421414445712843,
+        -1.4464756743028722,
+        -0.8715261719598763
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.780179837973865,
+          -1.170495073957786,
+          -0.8715261719598763
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.615039648736825,
+        -0.6629985519031774,
+        -0.006454340218193355
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.615039648736825,
+        -0.6629985519031774,
+        -0.006454340218193355
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.5085031258540154,
+          -0.6629985519031774,
+          2.012918190817663
+        ],
+        [
+          1.5266455780576296,
+          -0.6629985519031774,
+          -1.3499196389144856
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.615039648736825,
+        -0.6629985519031774,
+        -0.006454340218193355
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.596637224255069,
+          1.7859075128291035,
+          -0.006454340218193355
+        ],
+        [
+          1.9687873762635357,
+          -1.7794531726109104,
+          -0.006454340218193355
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.0076179245428563,
+        -1.5553384742128038,
+        -0.24028021830969148
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.0076179245428563,
+        -1.5553384742128038,
+        -0.24028021830969148
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.930889455101216,
+          -1.5553384742128038,
+          -0.38629170776408817
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.0076179245428563,
+        -1.5553384742128038,
+        -0.24028021830969148
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5819222662520316,
+          1.8896106608010586,
+          -0.24028021830969148
+        ],
+        [
+          1.9540724182604983,
+          -1.649330442491367,
+          -0.24028021830969148
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.389492640601529,
+        -1.9360790382103445,
+        -0.5842865906641248
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.389492640601529,
+        -1.9360790382103445,
+        -0.5842865906641248
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.374095121592493,
+          -1.9360790382103445,
+          1.5667901585342472
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.389492640601529,
+        -1.9360790382103445,
+        -0.5842865906641248
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5106007413476172,
+          1.9963346228234835,
+          -0.5842865906641248
+        ],
+        [
+          1.882750893356084,
+          -1.4120480321593585,
+          -0.5842865906641248
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0821346724885093,
+        -1.4351008901877806,
+        -1.3408228089082972
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0821346724885093,
+        -1.4351008901877806,
+        -1.3408228089082972
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.891312017296313,
+          -1.4351008901877806,
+          -0.5540816109775637
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0821346724885093,
+        -1.4351008901877806,
+        -1.3408228089082972
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.5324663379513526,
+          -0.6742142349658593,
+          -1.3408228089082972
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.2370591193380833,
+        -2.003944576919624,
+        -0.4520714312074503
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.2370591193380833,
+        -2.003944576919624,
+        -0.4520714312074503
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.5036119818324565,
+          -2.003944576919624,
+          1.38528061712557
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.2370591193380833,
+        -2.003944576919624,
+        -0.4520714312074503
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5448503106547893,
+          1.9618418155668929,
+          -0.4520714312074503
+        ],
+        [
+          1.9170004626632569,
+          -1.5097703843594428,
+          -0.4520714312074503
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0265261399090655,
+        1.067813918448902,
+        -0.691507705309265
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0265261399090655,
+        1.067813918448902,
+        -0.691507705309265
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.3594392652936991,
+          1.067813918448902,
+          0.9803225716290669
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.0265261399090655,
+        1.067813918448902,
+        -0.691507705309265
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.47674856071992355,
+          2.0181835337516283,
+          -0.691507705309265
+        ],
+        [
+          1.8488987127283902,
+          -1.3266758284423628,
+          -0.691507705309265
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.895462497035601,
+        -2.364050517082526,
+        -1.050461846812833
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.895462497035601,
+        -2.364050517082526,
+        -1.050461846812833
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.895462497035601,
+        -2.364050517082526,
+        -1.050461846812833
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.6974747070767684,
+          -0.9980406403476341,
+          -1.050461846812833
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.19621035173295853,
+        -0.3482935288738016,
+        1.4327855235170106
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          -0.19621035173295853,
+          0.7435405161177351,
+          1.2832201457671228
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.19621035173295853,
+        -0.3482935288738016,
+        1.4327855235170106
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          0.35719731203199867,
+          -0.3482935288738016,
+          1.9290397458960529
+        ],
+        [
+          1.3632463688502696,
+          -0.3482935288738016,
+          -1.5807462170222515
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.19621035173295853,
+        -0.3482935288738016,
+        1.4327855235170106
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.09946217521864842,
+          0.5571411872681287,
+          1.4327855235170106
+        ],
+        [
+          1.471612327227116,
+          -1.9899267107851393,
+          1.4327855235170106
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.4912451408248533,
+        -2.2331381272967015,
+        -0.20049348074356055
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.4912451408248533,
+        -2.2331381272967015,
+        -0.20049348074356055
+      ],
+      "joint": 2,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.4912451408248533,
+        -2.2331381272967015,
+        -0.20049348074356055
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.5863871748235692,
+          1.873734449221372,
+          -0.20049348074356055
+        ],
+        [
+          1.9585373268320367,
+          -1.673240968477812,
+          -0.20049348074356055
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.484763548021472,
+        -1.8593823724824063,
+        -0.6957458972297283
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.484763548021472,
+        -1.8593823724824063,
+        -0.6957458972297283
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.2697722980593893,
+          -1.8593823724824063,
+          1.6933827094324636
+        ],
+        [
+          1.9617602264314842,
+          -1.8593823724824063,
+          0.16599966304994318
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -2.484763548021472,
+        -1.8593823724824063,
+        -0.6957458972297283
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.47530061672969204,
+          2.0189322643236673,
+          -0.6957458972297283
+        ],
+        [
+          1.8474507687381596,
+          -1.323186367093939,
+          -0.6957458972297283
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.29161241292612994,
+        -1.3204668220704368,
+        -1.142696436375055
+      ],
+      "joint": 1,
+      "goals": [
+        [
+          0.29161241292612994,
+          -0.21340018361147406,
+          1.8789642903073833
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.29161241292612994,
+        -1.3204668220704368,
+        -1.142696436375055
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.8463191085076627,
+          -1.3204668220704368,
+          -0.6990415519329645
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        0.29161241292612994,
+        -1.3204668220704368,
+        -1.142696436375055
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          1.649271905237045,
+          -0.9016702519153807,
+          -1.142696436375055
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8844271754738782,
+        1.2822369548133383,
+        -0.7780854107723888
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8844271754738782,
+        1.2822369548133383,
+        -0.7780854107723888
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.4579773723984091,
+          1.2822369548133383,
+          0.7446994005085514
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -0.8844271754738782,
+        1.2822369548133383,
+        -0.7780854107723888
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.44553463340147914,
+          2.0317076552254214,
+          -0.7780854107723888
+        ],
+        [
+          1.8176847854099467,
+          -1.2536222444530327,
+          -0.7780854107723888
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.320195687222707,
+        0.5048149783005678,
+        -0.3497037345997741
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.320195687222707,
+        0.5048149783005678,
+        -0.3497037345997741
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          -0.07224586146198719,
+          0.5048149783005678,
+          1.4717741767435122
+        ],
+        [
+          0.939581035169887,
+          0.5048149783005678,
+          -1.9765891550440802
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.320195687222707,
+        0.5048149783005678,
+        -0.3497037345997741
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.565544341012969,
+          1.9295189442704146,
+          -0.3497037345997741
+        ],
+        [
+          1.9376944930214366,
+          -1.5798152096706404,
+          -0.3497037345997741
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.6875394127356298,
+        -1.7860430376207574,
+        0.03151577587077625
+      ],
+      "joint": 1,
+      "goals": [],
+      "ik": false,
+      "safe_ik": false,
+      "kinematic": false,
+      "collision": false,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": false,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.6875394127356298,
+        -1.7860430376207574,
+        0.03151577587077625
+      ],
+      "joint": 2,
+      "goals": [
+        [
+          1.189406732542607,
+          -1.7860430376207574,
+          1.7793160027709867
+        ],
+        [
+          1.9687864570866171,
+          -1.7860430376207574,
+          0.006727034849770774
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": false,
+      "grid": false,
+      "size": null,
+      "goal_covered": true,
+      "slice_connected": false
+    },
+    {
+      "scene": "rectangle_direct_1100014",
+      "kind": "interpolation",
+      "q": [
+        -1.6875394127356298,
+        -1.7860430376207574,
+        0.03151577587077625
+      ],
+      "joint": 3,
+      "goals": [
+        [
+          -0.596393896881434,
+          1.766704702250375,
+          0.03151577587077625
+        ],
+        [
+          1.9685440488899006,
+          -1.7982204781211515,
+          0.03151577587077625
+        ]
+      ],
+      "ik": true,
+      "safe_ik": true,
+      "kinematic": true,
+      "collision": true,
+      "connected": true,
+      "grid": true,
+      "size": 301,
+      "goal_covered": true,
+      "slice_connected": true
+    }
+  ]
+}

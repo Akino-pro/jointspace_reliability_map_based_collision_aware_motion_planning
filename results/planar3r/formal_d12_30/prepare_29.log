@@ -1,0 +1,92 @@
+candidate seeds: 26, cached regions: 0
+seed 0: starting IRIS at [-3.0146535482614203, -2.419383583520595, -1.447665465573202]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=0.480s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [2.4458462953626787, -2.073884579348873, -1.605606766661607]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.005809131434129206 is below the threshold 0.02.
+seed 16: region 2, time=0.209s
+seed 17: starting IRIS at [1.232036386111874, -1.5151664011174704, -2.2110762000638426]
+INFO:drake:IrisNp iteration 0
+seed 17 failed: The current center of the IRIS region is within options.configuration_space_margin of being infeasible.  Check your sample point and/or any additional constraints you've passed in via the options. The configuration space surrounding the sample point must have an interior.
+seed 18: starting IRIS at [-1.4678562585035355, 1.7100998262979017, 1.9457108644240764]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 3, time=0.498s
+seed 19: already covered
+seed 20: starting IRIS at [2.1804562382026935, 2.6278203237005595, 1.7134288213099609]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 20: region 4, time=0.839s
+seed 21: already covered
+seed 22: starting IRIS at [-0.205713014421133, 1.5552406374481809, 2.582491325152377]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 22: region 5, time=0.418s
+seed 23: already covered
+seed 24: already covered
+seed 25: already covered
+saved 5 IRIS regions to results/planar3r/formal_d12_30/intake/rectangle_offset_1100029/raw.npz
+design 192 121
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.01463940148738703 is below the threshold 0.02.
+D 12 12 7 2.94
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 620 free regions, 4350 directed edges; 298 SSM samples, 46 targets
+SCREEN 29 rectangle_offset_1100029 accepted 4350

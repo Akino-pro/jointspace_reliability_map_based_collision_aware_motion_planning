@@ -1,0 +1,93 @@
+candidate seeds: 25, cached regions: 0
+seed 0: starting IRIS at [-2.943107596804224, -2.3820273196868955, -1.0917469215556128]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 0: region 1, time=0.531s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: already covered
+seed 14: already covered
+seed 15: already covered
+seed 16: starting IRIS at [2.9093567809035807, -2.0857908595272807, -1.3198246800287952]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 16: region 2, time=0.435s
+seed 17: starting IRIS at [1.6794865353533952, -1.1831307445675243, -2.253246396369043]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 17: region 3, time=0.098s
+seed 18: starting IRIS at [-0.7163902387862979, 1.4791008594233608, 1.9083373931276544]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 18: region 4, time=0.560s
+seed 19: starting IRIS at [1.3095772081626196, 2.726482771570385, 2.5532742268083766]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 19: region 5, time=0.819s
+seed 20: already covered
+seed 21: already covered
+seed 22: already covered
+seed 23: already covered
+seed 24: already covered
+saved 5 IRIS regions to results/planar3r/formal_d12_30/intake/rectangle_direct_1100014/raw.npz
+design 192 72
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.010245413802522361 is below the threshold 0.02.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.003701058751595081 is below the threshold 0.02.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+D 12 12 7 2.89
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 208 free regions, 1200 directed edges; 315 SSM samples, 25 targets
+SCREEN 14 rectangle_direct_1100014 accepted 1200

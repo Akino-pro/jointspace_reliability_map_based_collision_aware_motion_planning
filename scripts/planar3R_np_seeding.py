@@ -32,13 +32,14 @@ def inputs(scene):
     return ps,meta["model"]
 
 
-def make_samples(folder,scene,parents,model,eval_only=False,repeat_seed=None):
+def make_samples(folder,scene,parents,model,eval_only=False,repeat_seed=None,design_only=False):
     lengths = np.array(model["link_lengths"])
     obs,radius = model["obstacles"],model["link_radius"]
     configs = set()
     if eval_only and repeat_seed is None:
         configs.update(tuple(r["q"]) for r in json.loads((folder/"design.json").read_text())["rows"])
-    for group in (("evaluation",) if eval_only else ("design","evaluation")):
+    groups = ("evaluation",) if eval_only else ("design","evaluation")
+    for group in (("design",) if design_only else groups):
         t = perf_counter()
         rows = []
         for kind,q,j in sample(scene,model,parents,CONFIG["per_stratum"],repeat_seed or SEEDS[group]):
@@ -101,7 +102,7 @@ class Pool:
         return None
 
 
-def grow(folder,scene,base,model,policy,plant,context,options):
+def grow(folder,scene,base,model,policy,plant,context,options,budgets=BUDGETS):
     from pydrake.geometry.optimization import IrisNp
     from scripts.planar3R_iris_regions import ReliablePolytope
 
@@ -130,7 +131,7 @@ def grow(folder,scene,base,model,policy,plant,context,options):
         saved.add(n)
         print(policy,n,len(ps),len(log),round(perf_counter()-t,2),flush=True)
 
-    while len(ps)<max(BUDGETS) and len(log)<CONFIG["attempt_limit"]:
+    while len(ps)<max(budgets) and len(log)<CONFIG["attempt_limit"]:
         if policy=="D" and changed:
             _,hit = LockDesign(ps,rows).masks(range(len(ps)))
             pools["gap"].values[hit[ids]] = -np.inf
@@ -166,14 +167,14 @@ def grow(folder,scene,base,model,policy,plant,context,options):
         for pool in pools.values():
             pool.add(p)
         changed = True
-        if len(ps) in BUDGETS:
+        if len(ps) in budgets:
             save(len(ps))
-    for n in BUDGETS:
+    for n in budgets:
         if n not in saved:
             save(n)
 
 
-def generate(folder,scene,ps,model):
+def generate(folder,scene,ps,model,policies="BCD",budgets=BUDGETS):
     from scripts.planar3R_drake_iris import build_drake_plant
     from pydrake.geometry.optimization import IrisOptions
     options = IrisOptions()
@@ -188,9 +189,9 @@ def generate(folder,scene,ps,model):
     try:
         root = diagram.CreateDefaultContext()
         context = plant.GetMyMutableContextFromRoot(root)
-        for policy in "BCD":
-            if not (folder/f"{policy}24.npz").exists():
-                grow(folder,scene,ps,model,policy,plant,context,options)
+        for policy in policies:
+            if not (folder/f"{policy}{max(budgets)}.npz").exists():
+                grow(folder,scene,ps,model,policy,plant,context,options,budgets)
     finally:
         path.unlink(missing_ok=True)
 

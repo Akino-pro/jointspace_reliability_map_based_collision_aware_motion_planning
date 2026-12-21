@@ -1,6 +1,31 @@
 PROJECT AND CONVERSATION HANDOFF
-Updated: 2026-12-20
+Updated: 2026-12-21
 Language: English, following the user's instruction that project documentation be in English.
+
+CURRENT 3R RESULTS  |  2026-12-21
+See results/planar3r/formal_d12_30/README.md. This screened study varies
+starts and goals across 30 direct and offset tasks. Keep the old six-scene
+pilot separate. Report offline and online measurements separately.
+
+Offline IRIS-NP D12 generation with design and checks averaged 21.72 s.
+Mean sampled free-space coverage was 89.66%. M4 matched grid labels on
+93.72% of 5,760 independent covered locks. The grid missed two validated
+paths. The design depends on the task, so changed endpoints can require
+regeneration.
+
+Online M4 averaged 8.64 s prepared, 22.03 s with geometry setup, 43.75 s
+including offline generation. All 120 nominal plans passed. Final recovery
+counts were 442, 546, 563 and 635 of 900 for M1 through M4. M4 recovery
+median was 11.57 ms, P95 117.25 ms. M4 gained 8.00 percentage points over
+M3 overall but lost 27 of 300 on joint 1. New nominal solver settings can
+change rounded solutions. Reproduce with scripts.planar3R_formal.
+
+Online M4 weight comparison on the same 30 tasks is complete. For epsilon
+0.01, 0.10, 0.50 and 1.00, mean lengths were 6.81, 6.33, 5.78 and 5.52 rad
+and final recoveries were 635, 607, 539 and 528 of 900. Keep 0.01 primary.
+See results/planar3r/formal_d12_30/tradeoff.csv. All 210 nominal plans
+passed across both batches, with 6,300 fault trials. Minimum sampled
+available RAM was 39.28 GiB. The selected suite passed 101 tests.
 
 Future comparisons should prioritize manageable geometry. Screen common graphs
 before solving and record exclusion reasons before inspecting recovery outcomes.
@@ -8,6 +33,14 @@ For the current 3R D12 setup, use about 1,000 nodes and 5,000 directed edges
 as provisional upper targets. Keep large cases as separate optional stress
 tests. Calibrate 4R and 7R independently with a small pilot first. Preserve
 the existing six-scene cohort in the current comparison.
+
+Completed filtered D12 four-objective replanning and optimized slice replay.
+See results/planar3r/ablation_3r_d12_01/README.md and np_seeding_replay_02.
+M1 through M4 scored 101, 106, 111 and 129 of 180. M4 averaged 131 s per
+prepared query on four direct and offset cases, 487 s across all six.
+Vary start and goal in future small-case pilots. The original 24-path
+replay kept all 2,880 slice and final outcomes while D12 mean recovery
+fell from 91.9 to 28.6 ms.
 
 START HERE FOR THE 3R STUDY  |  2026-12-19
 ============================================

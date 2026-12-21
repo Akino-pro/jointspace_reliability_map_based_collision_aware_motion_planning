@@ -152,13 +152,23 @@ def run_scene(out,s,cfg):
 
     geometry = {}
     ablation = cfg.get("common_graph",False)
+    if cfg.get("prepare_geometry"):
+        setup = plan_two_stage(s["start"],s["goal"],s["obstacles"],checkpoint_path=checkpoint,
+                               joint_reliabilities=JOINT_RELIABILITIES,geometry_cache=geometry,
+                               geometry_only=True,union_hulls_only=True,ablation_method="connected",
+                               require_goal_sample=True)
+        if setup["status"]!="geometry_only":
+            raise ValueError("Failed to reproduce screened geometry")
+        data["shared_setup_seconds"] = setup["total_seconds"]
     for name in cfg["methods"]:
         if name not in data["methods"]:
             m = plan_two_stage(s["start"],s["goal"],s["obstacles"],checkpoint_path=checkpoint,
                                union_hulls_only=True,length_only=name=="length",
                                joint_reliabilities=JOINT_RELIABILITIES,geometry_cache=geometry,
                                connectivity_map=not ablation and name!="kinematic",require_goal_sample=True,
-                               ablation_method=name if ablation else None,
+                               ablation_method=("connected" if name in cfg.get("epsilon_sweep",{})
+                                                else name if ablation else None),
+                               reliability_epsilon=cfg.get("epsilon_sweep",{}).get(name,.01),
                                max_rounded_paths=cfg["paths"],max_rounding_trials=cfg["trials"],
                                stage2_max_rounded_paths=cfg["paths"],stage2_max_rounding_trials=cfg["trials"])
             m.update(mosek_threads=2,recovery=[],bridge_recovery=[])

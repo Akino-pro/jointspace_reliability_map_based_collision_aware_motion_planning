@@ -1,0 +1,95 @@
+candidate seeds: 26, cached regions: 0
+seed 0: starting IRIS at [-2.756236793602342, -2.248048702706029, -1.0151183423741559]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.0009886940016390008 is below the threshold 0.02.
+seed 0: region 1, time=0.796s
+seed 1: already covered
+seed 2: already covered
+seed 3: already covered
+seed 4: already covered
+seed 5: already covered
+seed 6: already covered
+seed 7: already covered
+seed 8: already covered
+seed 9: already covered
+seed 10: already covered
+seed 11: already covered
+seed 12: already covered
+seed 13: starting IRIS at [1.1822231648856052, -1.7945082190593966, -3.0435005414557406]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+seed 13: region 2, time=0.275s
+seed 14: already covered
+seed 15: already covered
+seed 16: already covered
+seed 17: starting IRIS at [2.02633791018644, -0.9221771254427331, -2.3528353683953873]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 17: region 3, time=0.419s
+seed 18: starting IRIS at [-0.11066073567547541, 1.3424160657913529, 1.8999321950761665]
+INFO:drake:IrisNp iteration 0
+seed 18 failed: The current center of the IRIS region is within options.configuration_space_margin of being infeasible.  Check your sample point and/or any additional constraints you've passed in via the options. The configuration space surrounding the sample point must have an interior.
+seed 19: starting IRIS at [1.1203172067556828, 0.9993972669365174, 3.018291652061908]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp: Terminating because the hyperellipsoid relative volume change 0.0021455360212611833 is below the threshold 0.02.
+seed 19: region 4, time=0.584s
+seed 20: already covered
+seed 21: already covered
+seed 22: starting IRIS at [-1.4464759902826745, 2.5123123444983033, 0.7900642461373186]
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+seed 22: region 5, time=0.520s
+seed 23: already covered
+seed 24: already covered
+seed 25: already covered
+saved 5 IRIS regions to results/planar3r/formal_d12_30/intake/rectangle_offset_1100027/raw.npz
+design 192 94
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp iteration 3
+INFO:drake:IrisNp iteration 4
+INFO:drake:IrisNp: Terminating because the iteration limit 5 has been reached.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+INFO:drake:IrisNp iteration 0
+INFO:drake:IrisNp iteration 1
+INFO:drake:IrisNp iteration 2
+INFO:drake:IrisNp: terminating iterations because the seed point is no longer in the region.
+D 12 12 7 2.79
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 560 free regions, 3404 directed edges; 252 SSM samples, 33 targets
+SCREEN 27 rectangle_offset_1100027 accepted 3404

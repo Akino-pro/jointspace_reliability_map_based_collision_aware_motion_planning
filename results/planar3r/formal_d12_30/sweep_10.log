@@ -1,0 +1,56 @@
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 336 free regions, 2162 directed edges; 248 SSM samples, 25 targets
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 336 free regions, 2162 directed edges; 248 SSM samples, 25 targets
+GCS model build: 336 regions, 2162 edges, 25 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+GCS model build: 336 regions, 2162 edges, 1 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+NOMINAL rectangle_direct_1100010 eps_050 success 2162
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 336 free regions, 2162 directed edges; 248 SSM samples, 25 targets
+GCS model build: 336 regions, 2162 edges, 25 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+GCS model build: 336 regions, 2162 edges, 1 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+NOMINAL rectangle_direct_1100010 eps_100 success 2162
+Geometry: 1 reliability branches; 27 -> 27 boxes after equal-reliability merging; 336 free regions, 2162 directed edges; 248 SSM samples, 25 targets
+GCS model build: 336 regions, 2162 edges, 25 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+GCS model build: 336 regions, 2162 edges, 1 targets
+GCS region graph built in 0.04s
+GCS terminals attached; starting relaxation and rounding after 0.04s of model construction
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=false and no rounding.
+INFO:drake:Found 100 unique paths, discarded 0 duplicate paths.
+NOMINAL rectangle_direct_1100010 eps_010 success 2162
+RECOVERY rectangle_direct_1100010 eps_050 13 15
+RECOVERY rectangle_direct_1100010 eps_100 13 15
+Post-failure GCS: 4 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 6 unique paths, discarded 294 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 6 unique paths, discarded 294 duplicate paths.
+Post-failure GCS: 3 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 6 unique paths, discarded 294 duplicate paths.
+Post-failure GCS: 4 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 10 unique paths, discarded 290 duplicate paths.
+Post-failure GCS: 4 2D regions, 1 IK goals
+INFO:drake:Solved GCS shortest path using MOSEK with convex_relaxation=true and preprocessing=true and no rounding.
+INFO:drake:Found 10 unique paths, discarded 290 duplicate paths.
+RECOVERY rectangle_direct_1100010 eps_010 12 14
+COMPLETE rectangle_direct_1100010

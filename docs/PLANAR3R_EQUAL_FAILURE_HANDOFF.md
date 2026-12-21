@@ -1,6 +1,45 @@
 # 3R 连通性可靠性规划与跨设备实验交接
 
-**2026-12-19 更新。先读本页，再读 [英文方法与论文笔记](PLANAR3R_CONNECTED_METHOD.md) 和 [SSM 修复日志](../SSM_FIX_LOG.md)。** 下面的命令用于下一批统一协议实验，旧日志中的 800/1200 默认预算、旧概率和仅依赖包围盒的目标函数不适用于本批次。
+**2026-12-21 更新。先读本页，再读 [英文方法与论文笔记](PLANAR3R_CONNECTED_METHOD.md) 和 [SSM 修复日志](../SSM_FIX_LOG.md)。** 历史命令按各自批次保留，旧日志中的 800/1200 默认预算、旧概率和仅依赖包围盒的目标函数不适用于本批次。
+
+## 2026-12-21 | Formal 3R benchmark
+
+[Report and reproduction](../results/planar3r/formal_d12_30/README.md) · [Offline](../results/planar3r/formal_d12_30/offline.csv) · [Online](../results/planar3r/formal_d12_30/online.csv)
+
+Use the 30-task D12 study for current direct and offset comparisons. Each
+task has a different start and goal. Geometry screening rejected 15 large
+graphs and one unsafe cover before enrollment. Retain the older six cases
+as a separate pilot including two passages. The new 3D solver disables
+optional preprocessing and intermediate result retention. This can change
+rounded paths. The 2D solver is unchanged.
+
+### Offline
+
+Audited task-specific IRIS-NP construction averaged 21.72 s. Mean sampled
+free-space coverage was 89.66%. On 5,760 independent covered locks, grid
+agreement for M2, M3 and M4 was 87.55%, 88.19% and 93.72%. M4 recall was
+86.48%. Both grid-negative M4 positives yielded validated paths. Of the
+360 misses, 312 lacked connected slices and 48 lacked covered goals.
+
+### Online
+
+120/120 nominal plans succeeded. A prepared M4 query averaged 8.64 s.
+Allow 13.39 s for shared task geometry when the cache is empty, for a
+mean of 22.03 s with a suitable cover or 43.75 s including cover generation.
+Changing endpoints can invalidate both preparations. The offline audit's
+standalone map timer and screening graph timer overlap this computation.
+
+M1 to M4 recovered 442, 546, 563 and 635 of 900 locks each. M4 recovery
+median was 11.57 ms and P95 was 117.25 ms including grid fallback. Gains
+over M3 were concentrated in joints 2 and 3. Joint 1 fell from 171 to
+144 of 300. Preserve task-level paired analysis when extending this work.
+
+Online M4 weight comparison on the same 30 tasks is complete. For epsilon
+0.01, 0.10, 0.50 and 1.00, mean lengths were 6.81, 6.33, 5.78 and 5.52 rad
+and final recoveries were 635, 607, 539 and 528 of 900. Keep 0.01 primary.
+See results/planar3r/formal_d12_30/tradeoff.csv. All 210 nominal plans
+passed across both batches, with 6,300 fault trials. Minimum sampled
+available RAM was 39.28 GiB. The selected suite passed 101 tests.
 
 ## 后续场景选择（2026-12-20）
 
@@ -173,6 +212,10 @@ run_connected "$np" "$base/np"
 
 
 ## 新设备离线覆盖对照：VCC + IRIS-NP2 vs. VCC + IRIS-ZO
+
+**2026-12-20 筛选后 D12 四法重新规划完成。** [结果与计时](../results/planar3r/ablation_3r_d12_01/README.md) · [逐场统计](../results/planar3r/ablation_3r_d12_01/scenes.csv)。24 条名义路径、720 次恢复全部核验。M1～M4 最终分别成功 101、106、111、129 次，各 180 次。排除最后矩形窄通道的前五场为 84、89、96、108 次，各 150 次。M4 比 M3 成功率高 10 个百分点，平均路径长约 14.9%。同一起终点、六场试验，不足以外推。M1 在圆形偏置和矩形直达未取得四法最短路径，保留舍入质量限制。
+
+M4 单次名义规划扣除几何准备后均值 486.8 秒、中位 152.1 秒，直达与偏置均值 131.2 秒。矩形窄通道 M4 用时 1,844.6 秒。总运行 3 小时 42 分 26 秒，主服务峰值 30.54 GiB，主机可用最低 15.92 GiB，无 OOM。下一轮按前述几何筛选原则，增加不同起终点的中小场景。
 
 **2026-12-20 二维切片优化。** [配置和复验](../results/planar3r/np_seeding_replay_02/README.md) · [优化对比](../results/planar3r/np_seeding_replay_02/comparison.csv)。启用最近安全逆解直达验证、包含区域去重和带替代连接的冗余边裁剪。2,880 次切片成败、最终成败均与原回放一致，成功路径均通过独立验证。D12 平均在线恢复 91.9 → 28.6 ms，D24 为 249.0 → 64.7 ms。此优化只适用于非周期二维故障切片。
 

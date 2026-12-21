@@ -1,0 +1,34 @@
+{
+  "scene": "rectangle_offset_1100003",
+  "passed": true,
+  "files": {
+    "base": {
+      "scene": "rectangle_offset_1100003",
+      "accepted": true,
+      "raw": 4,
+      "base_seconds": 1.414483373053372,
+      "design_seconds": 10.911297598853707,
+      "growth_seconds": 3.242095542838797,
+      "safety": {
+        "coverage": 0.8788443281028975,
+        "global_bad": 0,
+        "local_bad": 0,
+        "vertices": 198,
+        "vertex_bad": 0
+      },
+      "screen_seconds": 2.4698170870542526,
+      "geometry_seconds": 14.557649433147162,
+      "nodes": 548,
+      "edges": 3588,
+      "targets": 36,
+      "sha256": "bae1398a17f04bec4902d22894cf8874c6d0447a8deca3e9c349552c0a2b011f",
+      "geometry_sha256": "3cf9fef9f44de7e986a2d09178dbf351ad4210097334bb14516e73d0995beec5",
+      "hull_targets_sha256": "b7ea1ef6fd324480242a92a5b348b27fb6f6612382f230e2c9a7e768f613f4dc",
+      "reason": "accepted",
+      "elapsed": 32.5980187789537
+    }
+  },
+  "bridge": {
+    "status": "disabled"
+  }
+}
