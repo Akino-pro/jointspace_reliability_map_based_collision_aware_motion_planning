@@ -1,0 +1,51 @@
+{
+  "seed": 733000,
+  "order": "First 20 qualifying indices from 0 through 99, ordered by index regardless of completion time. Preserve ties and planning failures. No pilot tasks.",
+  "screen": "Full pose, safe reference corridor, bounded graph and sampled target, reachable hull, pairwise different M2/M3/M4 weight vectors after shared pruning (1e-9).",
+  "caps": {
+    "boxes": 600,
+    "nodes": 160,
+    "edges": 900,
+    "targets": 64
+  },
+  "pruning": {
+    "method": "centers",
+    "alpha": 1.2,
+    "trials": 100,
+    "seed": 0
+  },
+  "nominal": {
+    "max_paths": 100,
+    "max_trials": 150,
+    "seed_pair": "00",
+    "epsilon": 0.01,
+    "pad": 0.002
+  },
+  "retry": "Only if a method returns no valid plan, retry that method once on the same graph with MOSEK restriction REL_GAP, PFEAS and DFEAS 1e-9, no change to path validation. No label-based selection.",
+  "cover": {
+    "radius": 0.24,
+    "max_regions": 3,
+    "validation_per_region": 5000
+  },
+  "map_step": 0.0025,
+  "locks": {
+    "joints": 7,
+    "positions": 10,
+    "ik_starts": 24,
+    "paths": 100,
+    "trials": 150,
+    "fallback": false
+  },
+  "resources": {
+    "max_GiB": 8,
+    "high_GiB": 6,
+    "swap_GiB": 0,
+    "workers": 16
+  },
+  "expansion": {
+    "target_pct": 30,
+    "max_proposals": 18,
+    "policy": "equal_followup geometric intake, validate 5000 per parent. Screen weights and graph on expanded cover only. Retain initial parents for nominal domain."
+  },
+  "statistics": "All planned locks. Successful lengths and matched all-method successes by index, fraction and joint. Report mean, median and per-scene paired differences."
+}

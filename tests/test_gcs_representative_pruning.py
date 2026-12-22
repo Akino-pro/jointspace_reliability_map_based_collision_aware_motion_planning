@@ -59,3 +59,22 @@ class RepresentativePruningTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SharedPruningTests(unittest.TestCase):
+    def test_union_uses_original_indices_and_preserves_both_routes(self):
+        from scripts.gcs_representative_pruning import prune_shared_paths
+        regions = [box(9,9), box(0,0), box(1,0), box(0,1), box(1,1)]
+        edges = [(1,2),(2,4),(1,3),(3,4),(4,2),(4,3)]
+        target = dict(polytope=regions[4],region=4,regions=[4],envelope=9)
+        weights = {'first':[1,1,1,10,1], 'second':[1,1,10,1,1]}
+        rr,ee,tt,stats = prune_shared_paths(regions, edges, [.5,.5], [target], weights,
+                                            alpha=1., trials=3)
+        self.assertEqual(stats['retained_original_region_indices'],[1,2,3,4])
+        self.assertEqual(ee,[(0,1),(1,3),(0,2),(2,3)])
+        self.assertEqual(tt[0]['regions'], [3])
+        self.assertEqual(tt[0]['envelope'],9)
+        self.assertEqual(target['region'],4)
+        self.assertIs(rr[3],regions[4])
+        for report in stats['objectives'].values():
+            self.assertEqual(report['retained_edges'],2)

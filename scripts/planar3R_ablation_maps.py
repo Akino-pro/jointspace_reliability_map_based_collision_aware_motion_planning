@@ -38,15 +38,23 @@ def common_regions(parents, ssms, model, reliabilities):
     return partition_masks(parents, kin, safe, reach, lookup)
 
 
-def partition_masks(parents, kin, safe, reach, lookup, box_limit=None):
+def partition_masks(parents, kin, safe, reach, lookup, box_limit=None, *, parent_bounds=None):
     """Refine parents at all changes of three joint masks in the same chart."""
     children = []
     for i, parent in enumerate(parents):
         axes = []
+        bounds = parent_bounds(parent) if parent_bounds is not None else None
         for j in range(len(kin)):
             spans = (kin[j], safe[j], reach[j][i])
             cuts = sorted({-np.pi, np.pi, *(v for ranges in spans for a,b in ranges
                                            if b-a > 1e-10 for v in (a,b))})
+            # Keep the original cell boundaries. Only discard intervals disjoint
+            # from the outward-rounded LP projection of this IRIS parent.
+            if bounds is not None:
+                lo, hi = bounds[j]
+                left = max(0, np.searchsorted(cuts, lo)-1)
+                right = np.searchsorted(cuts, hi, side="right")+1
+                cuts = cuts[left:right]
             axes.append([(a,b,tuple(any(lo <= (a+b)/2 <= hi for lo,hi in ranges)
                                     for ranges in spans)) for a,b in zip(cuts,cuts[1:])])
         if box_limit is not None and np.prod([len(axis) for axis in axes]) > box_limit:

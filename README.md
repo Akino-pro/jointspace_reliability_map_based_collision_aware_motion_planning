@@ -1,5 +1,13 @@
 # Reliability-aware motion planning for planar 3R and spatial 4R/7R
 
+[Current results](results/comparison/README.md) · [Handoff](docs/PROJECT_CONVERSATION_HANDOFF.txt) · [Experiment storage](docs/storage_audit/README.md)
+
+Run `python3 scripts/experiment_records.py` to check the compact archives.
+The comparison tables and figure can be rebuilt with
+`python3 results/comparison/summarize.py`. For raw trajectories and
+individual study scripts, run `python3 scripts/experiment_records.py --restore`
+once from the project root.
+
 Experimental reliability-aware motion planning for planar three-joint and
 standard-DH spatial four- and seven-joint robots. The original planar pre-failure workflow is:
 

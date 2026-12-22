@@ -109,3 +109,39 @@ def prune_representative_paths(regions, edges, start, targets, weights,
                  retained_original_region_indices=keep, targets=target_stats,
                  preserves_full_graph_optimality=False, seconds=time.perf_counter()-began)
     return [regions[i] for i in keep], reduced_edges, reduced_targets, stats
+
+
+def prune_shared_paths(regions, edges, start, targets, objectives, *,
+                       alpha, trials, seed=0, method="centers"):
+    """Combine directed transitions in original indices before a shared solve."""
+    began = time.perf_counter()
+    if not objectives:
+        raise ValueError("At least one weight vector is required")
+    if method == "centers":
+        prune = prune_representative_paths
+    elif method == "intersection-slp":
+        from scripts.gcs_intersection_slp import prune_intersection_slp as prune
+    else:
+        raise ValueError("Unknown pruning method")
+    nodes, transitions, reports = set(), set(), {}
+    for name, weights in objectives.items():
+        _, reduced, _, report = prune(regions, edges, start, targets, weights,
+                                      alpha=alpha, trials=trials, seed=seed)
+        ids = report["retained_original_region_indices"]
+        nodes.update(ids)
+        transitions.update((ids[a], ids[b]) for a, b in reduced)
+        reports[name] = report
+    keep = sorted(nodes)
+    remap = {v: i for i, v in enumerate(keep)}
+    shared = [(remap[a], remap[b]) for a,b in edges if (a,b) in transitions]
+    if len(set(shared)) != len(transitions):
+        raise ValueError("Union contains an edge outside the original graph")
+    mapped = [dict(t, region=remap[t["region"]],
+                   regions=[remap[i] for i in t.get("regions", [t["region"]])]) for t in targets]
+    stats = dict(method=method, alpha=alpha, trials_per_target=trials, seed=seed,
+                 original_regions=len(regions), original_edges=len(edges),
+                 retained_regions=len(keep), retained_edges=len(shared),
+                 retained_original_region_indices=keep, original_transitions=sorted(transitions),
+                 objectives=reports, preserves_full_graph_optimality=False,
+                 seconds=time.perf_counter()-began)
+    return [regions[i] for i in keep], shared, mapped, stats

@@ -1,0 +1,6 @@
+# Preserve protocol digests and the exact CSV format across checkouts.
+comparison/paths_83.csv text eol=crlf
+comparison/paths_124.csv text eol=crlf
+spatial7r/equal_*/design.json text eol=lf
+planar3r/epsilon_small/protocol.json text eol=lf
+*.zip binary

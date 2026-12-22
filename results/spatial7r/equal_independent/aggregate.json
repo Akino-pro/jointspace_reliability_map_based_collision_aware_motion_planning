@@ -1,0 +1,76 @@
+{
+  "completed": 5,
+  "common": 252,
+  "methods": {
+    "length": {
+      "successes": 268,
+      "locks": 350,
+      "retries": 0,
+      "nominal_rad": 0.38060310202836345,
+      "query_s": 3.0273700996302066,
+      "successful_rad": 0.21058825283557334,
+      "common_rad": 0.20344095247354985,
+      "median_ms": 127.49285844620317,
+      "fp": 0,
+      "fn": 0,
+      "M4_wins_ties_losses": [
+        5,
+        0,
+        0
+      ]
+    },
+    "kinematic": {
+      "successes": 255,
+      "locks": 350,
+      "retries": 0,
+      "nominal_rad": 0.42439063510881264,
+      "query_s": 2.910659626638517,
+      "successful_rad": 0.22210972598418321,
+      "common_rad": 0.2222884918567239,
+      "median_ms": 129.98320499900728,
+      "fp": 0,
+      "fn": 0,
+      "M4_wins_ties_losses": [
+        5,
+        0,
+        0
+      ]
+    },
+    "collision": {
+      "successes": 258,
+      "locks": 350,
+      "retries": 0,
+      "nominal_rad": 0.42812477519653874,
+      "query_s": 2.6330551360268144,
+      "successful_rad": 0.224010808336919,
+      "common_rad": 0.22254688636739897,
+      "median_ms": 126.82269746437669,
+      "fp": 0,
+      "fn": 0,
+      "M4_wins_ties_losses": [
+        4,
+        1,
+        0
+      ]
+    },
+    "connected": {
+      "successes": 301,
+      "locks": 350,
+      "retries": 0,
+      "nominal_rad": 0.4632825230301903,
+      "query_s": 2.8216488301753997,
+      "successful_rad": 0.23580487376861925,
+      "common_rad": 0.22449164421357548,
+      "median_ms": 130.66788658034056,
+      "fp": 4,
+      "fn": 0,
+      "M4_wins_ties_losses": [
+        0,
+        5,
+        0
+      ]
+    }
+  },
+  "sampled_peak_MiB": 571.1953125,
+  "minimum_available_GiB": 44.73641586303711
+}

@@ -1,4 +1,4 @@
-"""Seven-revolute DH arm and full-pose SSMs from the reference's constants only."""
+"""Seven-revolute DH arm with reference and equal-link full-pose models."""
 
 import ast
 import itertools
@@ -220,3 +220,23 @@ def default_obstacles(start=START_CONFIGURATION, goal=None):
 
 
 OBSTACLES = default_obstacles()
+
+ROBOT_PARAMETER_SET = "reference"
+
+
+def select_robot(name):
+    """Choose a model before building a scene. Run different models in separate processes."""
+    global PARAMETERS, A, D, ALPHA, JOINT_RELIABILITIES, OBSTACLES, ROBOT_PARAMETER_SET
+    if name == "equal":
+        parameters = dict(a=[1.] * 7, d=[0.] * 7,
+                          alpha=np.deg2rad([90, -90, 90, -90, 90, -90, 0]).tolist(),
+                          reference_CA=None, reliabilities=[6 / 7] * 7)
+    elif name == "reference":
+        parameters = reference_parameters()
+    else:
+        raise ValueError("Expected reference or equal")
+    PARAMETERS = parameters
+    A, D, ALPHA = (np.asarray(parameters[key]) for key in ("a", "d", "alpha"))
+    JOINT_RELIABILITIES = np.asarray(parameters["reliabilities"])
+    ROBOT_PARAMETER_SET = name
+    OBSTACLES = default_obstacles()

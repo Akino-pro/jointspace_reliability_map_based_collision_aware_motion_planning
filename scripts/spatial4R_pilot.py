@@ -33,23 +33,25 @@ def inputs(folder):
     return cfg,path,ps,obs,np.array(cfg["start"]),np.array(cfg["goal"])
 
 
-def masks(ps,branches,obs):
+def masks(ps,branches,obs,*,model=arm,trace_step=None):
+    if trace_step is None:
+        trace_step = model.SSM_TRACE_STEP
     def free(q):
-        return arm.collision_free(q,obs)
-    kin,safe = [[[] for _ in range(4)] for _ in range(2)]
+        return model.collision_free(q,obs)
+    kin,safe = [[[] for _ in range(len(model.A))] for _ in range(2)]
     for branch in branches:
         for j,pair in enumerate(branch_bounding_box(branch)):
             kin[j].extend(projection_intervals(*pair))
         ids = np.flatnonzero([free(q) for q in branch])
         if not len(ids):
             continue
-        jumps = np.linalg.norm(np.diff(branch,axis=0),axis=1)>2*arm.SSM_TRACE_STEP
+        jumps = np.linalg.norm(np.diff(branch,axis=0),axis=1)>2*trace_step
         gaps = (np.diff(ids)!=1) | jumps[ids[:-1]]
         for run in np.split(ids,np.flatnonzero(gaps)+1):
             for j,col in enumerate(branch[run].T):
                 safe[j].append((col.min(),col.max()))
     reach = recovery_intervals(branches,ps,{},list(overlaps(ps)),clip=True,
-                               free=free,step=arm.SSM_TRACE_STEP)
+                               free=free,step=trace_step)
     return list(map(union,kin)),list(map(union,safe)),reach
 
 
