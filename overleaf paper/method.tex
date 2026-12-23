@@ -1,0 +1,129 @@
+\section{Joint-Space Reliability Maps}
+\label{sec:map}
+A workspace reliability map assigns a reliability value to each end-effector location for a given robot~\cite{11417392}. In the motion planning problem considered in this paper, the desired end-effector location is fixed. The reliability of reaching this location after a joint failure is evaluated at different configurations of the robot. The distribution of these reliability values over the joint space is referred to as the joint-space reliability map.
+
+Let $q\in Q\subset\mathbb{R}^n$ denote the joint configuration of an $n$-joint robot and $x=f(q)$ denote the end-effector position or pose. For a given goal $x_g$, the SSM $S_g$ and its collision-free portion $S_f$ are given by
+\begin{equation}
+ S_g=\{q\in Q:f(q)=x_g\},\qquad S_f=S_g\cap Q_f,
+\end{equation}
+where $Q_f$ denotes the collision-free joint space. The robots considered in this paper have one degree of redundancy. Therefore, at regular configurations, the SSM consists locally of a one-dimensional curve. Several branches may correspond to the same goal.
+
+Let $F(q)$ denote the set of joints whose individual failures can be tolerated at $q$. Let $p_j$ and $r_j=1-p_j$ denote the failure probability and reliability of joint $j$, respectively. Assuming independent joint failures, the probability that no joint fails is $a_0=\prod_{j=1}^n r_j$, and the probability that only joint $j$ fails is $a_j=p_j\prod_{k\ne j}r_k$. Since the degree of redundancy is one, only the cases in which at most one joint fails are considered. The probability of these cases is $Z=a_0+\sum_{j=1}^n a_j$. The reliability value assigned to a configuration with joint set $F$ is given by
+\begin{equation}\label{eq:score}
+ R(F)=
+ \begin{cases}
+ 0,&F=\varnothing,\\
+ (a_0+\sum_{j\in F}a_j)/Z,&F\ne\varnothing .
+ \end{cases}
+\end{equation}
+For $F\ne\varnothing$, \eqref{eq:score} gives the conditional probability that no joint fails or that the failed joint belongs to $F$, given at most one failure. If no joint failure can be tolerated, the planning method assigns a value of zero by convention, excluding the no-failure term. For example, for a planar 3R robot with $p_j=1/3$, the reliability values corresponding to zero, one, two, and three joints in $F$ are 0, 0.6, 0.8, and 1, respectively. These values differ from the fraction of successful trials when a failure is imposed in every trial.
+
+\section{Determination of the Tolerable Joint Failures}
+\label{sec:connectivity}
+\subsection{Post-Failure Reachability}
+When joint $j$ fails at configuration $q$, it is assumed to be immediately locked at $c=q_j$. All subsequent configurations belong to the hyperplane $H_j(c)=\{z:z_j=c\}$. The intersection of this hyperplane with $S_g$ gives all inverse kinematic solutions after the failure. If this intersection is empty, the goal is kinematically unreachable. If it intersects $S_f$, at least one post-failure goal configuration is collision-free.
+
+\input{interval_figure}
+
+To determine whether such a configuration can be reached, the collision-free joint space is approximated by a union $U=\bigcup_{i=1}^N P_i$ of bounded convex polytopes $P_i=\{q:A_iq\le b_i\}$. Let $\pi_j$ denote projection onto the $j$th joint axis and $\mathcal C_j(q)$ denote the connected component of $U\cap H_j(q_j)$ containing $q$. The sets of tolerable joint failures obtained by successively including the three conditions are
+\begin{align}
+ F_2(q)&=\{j:q_j\in\pi_j(S_g)\},\\
+ F_3(q)&=\{j:q_j\in\pi_j(S_f)\},\\
+ F_4(q)&=\{j:\mathcal C_j(q)\cap S_f\ne\varnothing\},
+\end{align}
+For exact sets, $F_4(q)\subseteq F_3(q)\subseteq F_2(q)$. The subscripts correspond to the three reliability-based methods compared in Section~\ref{sec:experiments}.
+
+In Fig.~\ref{fig:slice}, both $c_h$ and $c_l$ correspond to collision-free goal configurations in $P_C$. The robot can move from $P_A$ through $P_B$ to $P_C$ at $c_h$. At $c_l$, the slice does not intersect $P_B$. Therefore, joint $j$ belongs to $F_3$ in both cases and to $F_4$ only in the first case.
+
+\subsection{Connectivity of the Post-Failure Joint Space}
+Let $G_i^j$ denote the set of angles of joint $j$ on the collision-free portion of the SSM in $P_i$. Let $E_{ik}^j$ denote the range of angles at which the robot can move between intersecting regions $P_i$ and $P_k$. These sets are given by
+\begin{align}
+ G_i^j &= \pi_j(P_i\cap S_f),\\
+ E_{ik}^j &= \pi_j(P_i\cap P_k)
+ =\left[\min_{z\in P_i\cap P_k}z_j,\ \max_{z\in P_i\cap P_k}z_j\right].
+\end{align}
+Since $P_i\cap P_k$ is convex, its projection is a single interval whose endpoints can be computed by solving two linear programs. The intersection of the SSM with $P_i$ may consist of several disjoint segments. Therefore, all disjoint intervals in $G_i^j$ are retained.
+
+Let $I_i^{j,t}$ denote the set of angles at which a goal configuration can be reached from $P_i$ after locking joint $j$ and making at most $t$ transitions between regions. Initially, $I_i^{j,0}=G_i^j$. Denoting the neighbors of $P_i$ by $\mathcal N(i)$, these sets are updated according to
+\begin{equation}\label{eq:prop}
+ I_i^{j,t+1}=I_i^{j,t}\ \cup\
+ \bigcup_{k\in\mathcal N(i)}
+ \left(E_{ik}^j\cap I_k^{j,t}\right).
+\end{equation}
+Overlapping intervals are combined after each iteration. The computation terminates when all sets remain unchanged or after $N-1$ iterations. The resulting set is denoted by $I_i^j$.
+
+\textit{Proposition.} For the exact sets $G_i^j$, joint $j$ belongs to $F_4(q)$ at $q\in P_i$ if and only if $q_j\in I_i^j$.
+
+\textit{Proof.} For $c=q_j$, consider a graph whose vertices are the nonempty slices $P_k\cap H_j(c)$. Two slices intersect if and only if $c$ belongs to the corresponding edge interval. By induction on~\eqref{eq:prop}, $c\in I_i^{j,t}$ if and only if a slice containing a goal can be reached from the $i$th slice in at most $t$ transitions. A shortest such route has at most $N-1$ edges.
+
+Since each slice is convex, a path can be constructed by joining $q$, a point in each successive intersection, and the goal by straight segments. Conversely, distinct graph components correspond to disjoint compact sets separated by a positive distance. No continuous path in the covered slice can connect them. \hfill$\square$
+
+\begin{algorithm}[t]
+\caption{Recovery intervals for one joint $j$}
+\label{alg:interval}
+\begin{algorithmic}[1]
+\Require Convex regions $P_i$, safe SSM samples, overlap graph
+\State $E_{ik}^j\gets\pi_j(P_i\cap P_k)$ for every overlapping pair
+\State $I_i\gets$ union of projected safe runs clipped to $P_i$
+\For{$t=1,\ldots,N-1$}
+    \State $B\gets I$
+    \For{each directed neighbor pair $(i,k)$}
+        \State $B_i\gets B_i\cup(E_{ik}^j\cap I_k)$
+    \EndFor
+    \State Merge overlapping or touching intervals in each $B_i$
+    \State \textbf{if} $B=I$ \textbf{then break}
+    \State $I\gets B$
+\EndFor
+\State \Return $I$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computation of the Goal Intervals}
+The SSM is computed by successively moving along the null space of the task Jacobian and correcting the resulting end-effector error. To compute $F_2$, the joint angles along each branch are unwrapped before projection. A range crossing $\pm\pi$ is represented by two intervals. To compute $F_3$, only consecutive collision-free portions of the branch are projected. To compute $G_i^j$ for $F_4$, the intersection of each such portion with $P_i$ is approximated using adjacent samples $a$ and $b$. The segment within $P_i$ satisfies
+\begin{equation}
+ z(u)=a+u(b-a),\quad 0\le u\le1,\quad A_i z(u)\le b_i.
+\end{equation}
+The segment is projected onto each joint axis, and the resulting intervals are combined over all branches. This procedure accounts for a segment passing through $P_i$ even when both samples lie outside $P_i$.
+
+For $e$ intersecting pairs, Algorithm~\ref{alg:interval} requires $2ne$ linear programs to compute the interval endpoints for all joints. The intervals can then be propagated without solving additional optimization problems.
+
+The proposition assumes exact goal intervals. The computed intervals depend on the accuracy of the sampled SSM and the extent of the convex cover. A failure to find a connection in $U$ does not establish that a path in $Q_f$ is unavailable.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{lock_example.pdf}
+\caption{Planar 3R robot at $4/11$ of the pre-failure path length. (a) Configurations obtained using M3 and M4. (b) and (c) Collision-free regions after the third joint is locked for M3 and M4, respectively. Stars indicate collision-free goal configurations. The line in (c) shows the post-failure path.}
+\label{fig:example}
+\end{figure*}
+
+\section{Reliability-Aware Motion Planning}
+\label{sec:planning}
+\subsection{Partitioning the Collision-Free Joint Space}
+Within $P_i$, joint $j$ belongs to $F_4(q)$ if $q_j\in I_i^j$. Consequently, the membership of joint $j$ can change only at an endpoint of these intervals. Each endpoint defines a hyperplane perpendicular to the $j$th joint axis. Partitioning $P_i$ using these hyperplanes results in convex regions having a constant set of tolerable joint failures in their interiors. The same set may correspond to several disjoint regions.
+
+To compare the three reliability maps on the same graph, the endpoints obtained for $F_2$ and $F_3$ are also used in the partition. Each resulting full-dimensional region is represented by a vertex in a graph of convex sets (GCS)~\cite{gcs,motion}. Within the same original polytope, adjacent regions sharing a feasible face are connected. Regions from different polytopes are connected when their intersection has a nonempty interior. The original polytopes are retained for post-failure planning.
+
+\subsection{Pre-Failure Motion Planning}
+Let $q_s$ denote the specified initial configuration. For a path through $m$ regions $C_1,\ldots,C_m$, let $z_0=q_s$, $z_m\in S_f$, and $z_k\in C_k\cap C_{k+1}$ for $k=1,\ldots,m-1$. The objective function to be minimized is given by
+\begin{equation}\label{eq:cost}
+ J=\sum_{k=1}^m w_k\|z_k-z_{k-1}\|_2,
+\end{equation}
+where the weight $w_k$ for method M$d$ is defined as
+\begin{equation}
+ w_k=\begin{cases}
+ 1 & d=1,\\
+ 1-R(F_d(C_k))+\epsilon &d=2,3,4.
+ \end{cases}
+\end{equation}
+M1 minimizes the path length. M2, M3, and M4 use the reliability values computed from $F_2$, $F_3$, and $F_4$, respectively. The positive constant $\epsilon$ ensures that the path length contributes to the objective even in regions with a reliability of one. For these three methods, \eqref{eq:cost} can be rewritten as $J=L(1+\epsilon-\bar R)$, where $L$ is the pre-failure path length and $\bar R$ is the average reliability weighted by the length of each path segment.
+
+Since the goal configuration is unknown and the SSM is generally nonconvex, the pre-failure path is computed in two stages. In the first stage, the SSM is approximated by the convex hulls of groups of consecutive samples. Each group is subdivided until twice the maximum distance of its samples from the chord joining its endpoints is within a specified tolerance. Each hull is intersected with the convex regions. An intersection is retained as a candidate terminal set if it contains a collision-free goal sample from the corresponding group.
+
+The endpoint of the resulting path may lie inside a convex hull without satisfying $f(q)=x_g$. Therefore, this endpoint is projected onto the corresponding portion of the SSM subject to the constraints of the selected region. In the second stage, the projected configuration is fixed as the goal and the entire path from $q_s$ is recomputed. The sequence of regions selected in the two stages can differ. Both stages use convex relaxation and rounding, and global optimality is not guaranteed.
+
+\subsection{Post-Failure Motion Planning}
+When joint $j$ is locked at $c$, the dimension of the joint space is reduced by one. Let $u$ denote the vector of the remaining joint angles. Substituting $q_j=c$ into the inequalities defining $P_i$ gives
+\begin{equation}
+ A_{i,-j}u\le b_i-A_{i,j}c ,
+\end{equation}
+where $A_{i,j}$ is the $j$th column of $A_i$ and $A_{i,-j}$ contains the remaining columns. The collision-free inverse kinematic solutions in the connected component containing the failure configuration are identified. The post-failure path is then computed by minimizing the path length in the reduced joint space. The resulting goal configuration may differ from the goal configuration selected before the failure.

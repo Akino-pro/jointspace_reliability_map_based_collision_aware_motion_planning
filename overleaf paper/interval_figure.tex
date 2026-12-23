@@ -1,0 +1,29 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.71cm,font=\footnotesize]
+\definecolor{sea}{RGB}{0,106,116}
+\definecolor{warm}{RGB}{185,73,23}
+\draw[thick,gray] (0,0) -- (8.45,0) (0,0) -- (0,4.65);
+\node[above] at (0,4.65) {$q_j$};
+\node[below right] at (6.15,0) {active coordinate};
+\draw[thick,sea,fill=sea!11] (.4,.45) rectangle (3.3,4.32);
+\draw[thick,sea,fill=sea!19] (2.45,2.35) rectangle (5.8,3.96);
+\draw[thick,sea,fill=sea!11] (5.12,.35) rectangle (7.95,4.36);
+\node[sea] at (1,3.84) {$P_A$};
+\node[sea] at (4.08,3.57) {$P_B$};
+\node[sea] at (5.86,3.96) {$P_C$};
+\draw[very thick] (6.44,.55) .. controls (6.68,.8) and (6.8,1.0) .. (6.8,1.25) .. controls (6.8,1.8) and (6.6,2.5) .. (6.65,2.95) .. controls (6.7,3.5) and (6.9,3.9) .. (7.13,4.16);
+\node[right] at (7,2) {$S_g$};
+\draw[sea,very thick,->] (1.47,2.95)--(6.64,2.95);
+\draw[warm,thick,dashed] (1.47,1.25)--(6.8,1.25);
+\foreach \y/\c/\l in {2.95/sea/h,1.25/warm/l}{
+  \fill[\c] (1.47,\y) circle (2.3pt);
+  \node[left] at (0,\y) {$c_{\l}$};
+}
+\fill (6.65,2.95) circle (2.2pt);
+\fill (6.80,1.25) circle (2.2pt);
+\draw[warm,very thick] (4.05,1.03)--(4.49,1.47) (4.05,1.47)--(4.49,1.03);
+\end{tikzpicture}
+\caption{Connectivity of three convex regions after joint $j$ is locked at $c_h$ or $c_l$. The black curve represents the goal SSM.}
+\label{fig:slice}
+\end{figure}
