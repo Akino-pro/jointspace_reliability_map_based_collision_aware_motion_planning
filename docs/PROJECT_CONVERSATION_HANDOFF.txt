@@ -101,6 +101,46 @@ was 1.11 points, 95% interval [-1.89, 4.33]. Fixed-pool rescoring gave
 results/planar3r/epsilon_small/README.md. These 4,500 evaluations include
 the original 900 M4 locks. Do not add them all to the primary count.
 
+Ablation scope and loop argument for the paper
+
+Keep M1-M4 as the formal comparison. Defer M5. No formal M5 run was
+performed. M3 vs M4 tests the contribution of slice connectivity. All
+methods require collision-free nominal paths and validated recoveries.
+The reliability score R in [0,1] guides planning. Its arc average need
+not equal the observed success fraction under forced single-joint locks.
+
+In Methods, explain why maximizing mean reliability alone can reward
+loops. Let a path of length L > 0 have mean score A = integral R ds / L.
+Insert a feasible loop of length l > 0 and mean score B that returns to
+the same joint configuration. With a fixed map, the change in mean is
+
+    A_new - A = l (B - A) / (L + l).
+
+If B > A, the score rises although the loop makes no net progress.
+Repeated traversal can drive the mean toward B when repetition is
+allowed. Choosing the shortest path among equal maximizers cannot
+remove a strict improvement. A finite candidate set or a simple-path
+restriction changes the feasible alternatives.
+
+M4 minimizes J = integral (1 - R + epsilon) ds. The same loop adds
+
+    J_new - J = l (1 - B + epsilon) >= l epsilon > 0.
+
+In a static environment, if removing a loop preserves feasibility and
+the scores on the remaining path, a global minimizer cannot contain
+that loop. At epsilon = 0 a loop with B = 1 would cost zero. This
+argument neither rules out long detours nor guarantees that a finite
+GCS search returns a loop-free optimum.
+
+Use this as a design rationale. The epsilon sweep tests positive offsets
+within M4. Setting epsilon to zero still integrates risk over length.
+Neither the sweep nor the proof measures the benefit of M4 over a
+constrained mean-score planner. If reviewers request that comparison,
+see results/spatial4r/arc_pilot_03/README.md for the exploratory fixed-pool
+study. Keep normalized M4 scoring separate from counting recoverable
+joints. Freeze any future choices before replay and report the candidate
+restrictions explicitly.
+
 Compact checkout
 
 Run from the project root. No license is included in the experiment data.
