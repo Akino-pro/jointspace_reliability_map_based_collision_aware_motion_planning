@@ -1,72 +1,18 @@
-﻿%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%2345678901234567890123456789012345678901234567890123456789012345678901234567890
-%        1         2         3         4         5         6         7         8
-\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
-\usepackage{graphicx}
-\usepackage{subfigure}
-%\usepackage{subcaption}
-\usepackage{cite}
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{balance}
-\usepackage{array}
-\usepackage{makecell}
-\usepackage{arydshln}
-\usepackage{multirow}
-\usepackage{booktabs}
-\usepackage{algorithm}
-\usepackage{algorithmicx}
-\usepackage{algpseudocode}
+% Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice.
+% Use the original conference template when it is in the project.
+% A blank Overleaf project uses the standard IEEEtran conference class.
+\IfFileExists{./ieeeconf.cls}{%
+  \documentclass[letterpaper,10pt,conference]{ieeeconf}
+  \IEEEoverridecommandlockouts
+  \overrideIEEEmargins
+}{%
+  \documentclass[letterpaper,10pt,conference]{IEEEtran}
+  \IEEEoverridecommandlockouts
+}
+\usepackage{graphicx,cite,amsmath,amssymb,balance,booktabs}
+\usepackage{algorithm,algpseudocode}
 \usepackage[table]{xcolor}
-\usepackage{todonotes}
-\usepackage{comment}
-\usepackage{hyperref}
-
-\usepackage{colortbl}
-\usepackage{float}
-\usepackage{cleveref}
-\crefname{figure}{Fig.}{Figs.}
-\Crefname{figure}{Fig.}{Figs.}
-\crefname{subfigure}{Fig.}{Figs.}
-\Crefname{subfigure}{Fig.}{Figs.}
-\crefname{table}{Table}{Tables}
-\Crefname{table}{Table}{Tables}
-\crefname{equation}{Eq.}{Eqs.}
-\Crefname{equation}{Eq.}{Eqs.}
-\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-%\usepackage{subcaption} 
-
-%\usepackage{ulem}
-\graphicspath{{./figures/}} % this places all graphics in the figures subdirectory
-
-%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
-
-\IEEEoverridecommandlockouts                              % This command is only needed if 
-                                                          % you want to use the \thanks command
-
-\overrideIEEEmargins                                      % Needed to meet printer requirements.
-
-%In case you encounter the following error:
-%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
-%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
-%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
-%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
-%\pdfobjcompresslevel=0
-%\pdfminorversion=4
-
-% See the \addtolength command later in the file to balance the column lengths
-% on the last page of the document
-
-% The following packages can be found on http:\\www.ctan.org
-%\usepackage{graphics} % for pdf, bitmapped graphics files
-%\usepackage{epsfig} % for postscript graphics files
-%\usepackage{mathptmx} % assumes new font selection scheme installed
-%\usepackage{times} % assumes new font selection scheme installed
-%\usepackage{amsmath} % assumes amsmath package installed
-%\usepackage{amssymb}  % assumes amsmath package installed
-
+\usepackage[hidelinks]{hyperref}
 
 \title{\LARGE \bf
 Reliability-Aware Motion Planning for Redundant Manipulators under Joint-Locking Failures}
@@ -80,62 +26,313 @@ Reliability-Aware Motion Planning for Redundant Manipulators under Joint-Locking
 \thispagestyle{empty}
 \pagestyle{empty}
 
+
+% ===== Opening =====
 \begin{abstract}
-We study collision-free motion planning for task-redundant manipulators subject to a single locked-joint failure. The framework uses the goal self-motion manifold to construct a joint-space reliability map and intersects its cells with collision-free convex regions. The resulting regions support reliability-aware planning before a failure, while the original collision-free regions are reused for replanning in the locked-joint subspace. % TODO: Add the benchmark findings once the formal runs are complete.
+After a locked-joint failure, a redundant robot may have a collision-free configuration corresponding to the desired end-effector location but lack a collision-free path to this configuration. To account for this limitation, this paper develops a motion planning method based on a joint-space reliability map. For each convex region in the collision-free joint space, the ranges of locked-joint angles that allow the robot to complete the task are computed using the goal self-motion manifold and the intersections of adjacent regions. The resulting reliability map is used to plan the pre-failure path. The original convex regions are then used for post-failure motion planning. Compared with minimizing the pre-failure path length, the proposed method increased the average post-failure task completion rate from 40.56\% to 67.11\% for a planar 3R robot, from 28.63\% to 61.13\% for a spatial 4R robot, and from 80.68\% to 90.15\% for a spatial 7R robot. The corresponding increases in average pre-failure path length were 22.64\%, 50.00\%, and 23.82\%, respectively.
 \end{abstract}
 
 \section{Introduction}
-\label{sec:introduction}
-Locked-joint failure tolerance for redundant manipulators has been studied from a kinematic perspective~\cite{paredis1994kinematic}.
-% TODO: Motivate joint locking, introduce the problem, and state the contributions.
+Kinematic redundancy allows a robot to reach a desired end-effector location using different joint configurations. When one of the joints fails and is locked at its current angle, the remaining joints may still be able to move the end effector to the desired location. Therefore, the ability of the robot to complete its task after a failure depends on the configurations selected during the pre-failure motion~\cite{lewis1997fault}.
 
-\section{Background and Problem Formulation}
-\label{sec:background}
-% TODO: Define task redundancy, goal SSMs, the single-joint failure model, and the planning objectives.
+One approach to improving failure tolerance is to optimize the kinematic parameters of a robot by maximizing the size of its failure-tolerant workspace~\cite{paredis1994kinematic,hoover2014designing}. This workspace consists of the locations that remain reachable after an arbitrary admissible joint failure. Locations outside this workspace may still be reachable after some joint failures. Reliability maps characterize these differences by considering the individual joint failure probabilities~\cite{abdi2013reliability} and have been used to optimize task placement~\cite{11417392}.
+
+For a given robot with a specified initial configuration and goal, the probability of task completion can be improved by optimizing the pre-failure motion~\cite{xie2021maximizing}. Whether the goal remains kinematically reachable after a joint failure can be determined by comparing the locked-joint angle with the range of angles of this joint on the self-motion manifold (SSM) corresponding to the goal.
+
+In the presence of obstacles, at least one of the post-failure goal configurations must be collision-free. However, this condition alone is insufficient. Consider two configurations of a planar 3R robot having the same third joint angle. If the third joint is locked, the same set of goal configurations is available in both cases. An obstacle may separate the two initial configurations in the remaining two-dimensional joint space, allowing the robot to reach a collision-free goal configuration from only one of them.
+
+Jamisola \emph{et al.}~\cite{jamisola2006failure} investigated this problem by searching for a collision-free surface satisfying sufficient conditions for tolerating an arbitrary single locked-joint failure. When a path satisfying these conditions is unavailable, it is desirable to determine which joint failures can be tolerated at each configuration along a path. Evaluating this property by planning a separate post-failure path for each joint at each configuration would require repeated searches of the collision-free joint space.
+
+To address this problem, a joint-space reliability map is developed for a specified goal and obstacle environment. The main contributions of this work are as follows. First, a method is developed to determine the ranges of locked-joint angles for which a collision-free path to the goal SSM exists within a set of convex regions. Second, these ranges are used to partition the joint space into convex regions and determine the reliability associated with each region. Third, a two-stage motion planning method is developed to select a goal configuration and a pre-failure path using the computed reliability map. The effects of goal reachability, collision avoidance at the goal, and post-failure path connectivity on task completion are evaluated separately using planar 3R, spatial 4R, and spatial 7R robots.
+
+
+% ===== Method =====
+\section{Joint-Space Reliability Maps}
+\label{sec:map}
+A workspace reliability map assigns a reliability value to each end-effector location for a given robot~\cite{11417392}. In the motion planning problem considered in this paper, the desired end-effector location is fixed. The reliability of reaching this location after a joint failure is evaluated at different configurations of the robot. The distribution of these reliability values over the joint space is referred to as the joint-space reliability map.
+
+Let $q\in Q\subset\mathbb{R}^n$ denote the joint configuration of an $n$-joint robot and $x=f(q)$ denote the end-effector position or pose. For a given goal $x_g$, the SSM $S_g$ and its collision-free portion $S_f$ are given by
+\begin{equation}
+ S_g=\{q\in Q:f(q)=x_g\},\qquad S_f=S_g\cap Q_f,
+\end{equation}
+where $Q_f$ denotes the collision-free joint space. The robots considered in this paper have one degree of redundancy. Therefore, at regular configurations, the SSM consists locally of a one-dimensional curve. Several branches may correspond to the same goal.
+
+Let $F(q)$ denote the set of joints whose individual failures can be tolerated at $q$. Let $p_j$ and $r_j=1-p_j$ denote the failure probability and reliability of joint $j$, respectively. Assuming independent joint failures, the probability that no joint fails is $a_0=\prod_{j=1}^n r_j$, and the probability that only joint $j$ fails is $a_j=p_j\prod_{k\ne j}r_k$. Since the degree of redundancy is one, only the cases in which at most one joint fails are considered. The probability of these cases is $Z=a_0+\sum_{j=1}^n a_j$. The reliability value assigned to a configuration with joint set $F$ is given by
+\begin{equation}\label{eq:score}
+ R(F)=
+ \begin{cases}
+ 0,&F=\varnothing,\\
+ (a_0+\sum_{j\in F}a_j)/Z,&F\ne\varnothing .
+ \end{cases}
+\end{equation}
+For $F\ne\varnothing$, \eqref{eq:score} gives the conditional probability that no joint fails or that the failed joint belongs to $F$, given at most one failure. If no joint failure can be tolerated, the planning method assigns a value of zero by convention, excluding the no-failure term. For example, for a planar 3R robot with $p_j=1/3$, the reliability values corresponding to zero, one, two, and three joints in $F$ are 0, 0.6, 0.8, and 1, respectively. These values differ from the fraction of successful trials when a failure is imposed in every trial.
+
+\section{Determination of the Tolerable Joint Failures}
+\label{sec:connectivity}
+\subsection{Post-Failure Reachability}
+When joint $j$ fails at configuration $q$, it is assumed to be immediately locked at $c=q_j$. All subsequent configurations belong to the hyperplane $H_j(c)=\{z:z_j=c\}$. The intersection of this hyperplane with $S_g$ gives all inverse kinematic solutions after the failure. If this intersection is empty, the goal is kinematically unreachable. If it intersects $S_f$, at least one post-failure goal configuration is collision-free.
+
+
+% ===== Interval Figure =====
+\begin{figure}[t]
+\centering
+\includegraphics[width=.97\columnwidth]{figure/recovery_intervals.pdf}
+\caption{Connectivity of three convex regions after joint $j$ is locked at $c_h$ or $c_l$. The black curve represents the goal SSM.}
+\label{fig:slice}
+\end{figure}
+
+
+To determine whether such a configuration can be reached, the collision-free joint space is approximated by a union $U=\bigcup_{i=1}^N P_i$ of bounded convex polytopes $P_i=\{q:A_iq\le b_i\}$. Let $\pi_j$ denote projection onto the $j$th joint axis and $\mathcal C_j(q)$ denote the connected component of $U\cap H_j(q_j)$ containing $q$. The sets of tolerable joint failures obtained by successively including the three conditions are
+\begin{align}
+ F_2(q)&=\{j:q_j\in\pi_j(S_g)\},\\
+ F_3(q)&=\{j:q_j\in\pi_j(S_f)\},\\
+ F_4(q)&=\{j:\mathcal C_j(q)\cap S_f\ne\varnothing\},
+\end{align}
+For exact sets, $F_4(q)\subseteq F_3(q)\subseteq F_2(q)$. The subscripts correspond to the three reliability-based methods compared in Section~\ref{sec:experiments}.
+
+In Fig.~\ref{fig:slice}, both $c_h$ and $c_l$ correspond to collision-free goal configurations in $P_C$. The robot can move from $P_A$ through $P_B$ to $P_C$ at $c_h$. At $c_l$, the slice does not intersect $P_B$. Therefore, joint $j$ belongs to $F_3$ in both cases and to $F_4$ only in the first case.
+
+\subsection{Connectivity of the Post-Failure Joint Space}
+Let $G_i^j$ denote the set of angles of joint $j$ on the collision-free portion of the SSM in $P_i$. Let $E_{ik}^j$ denote the range of angles at which the robot can move between intersecting regions $P_i$ and $P_k$. These sets are given by
+\begin{align}
+ G_i^j &= \pi_j(P_i\cap S_f),\\
+ E_{ik}^j &= \pi_j(P_i\cap P_k)
+ =\left[\min_{z\in P_i\cap P_k}z_j,\ \max_{z\in P_i\cap P_k}z_j\right].
+\end{align}
+Since $P_i\cap P_k$ is convex, its projection is a single interval whose endpoints can be computed by solving two linear programs. The intersection of the SSM with $P_i$ may consist of several disjoint segments. Therefore, all disjoint intervals in $G_i^j$ are retained.
+
+Let $I_i^{j,t}$ denote the set of angles at which a goal configuration can be reached from $P_i$ after locking joint $j$ and making at most $t$ transitions between regions. Initially, $I_i^{j,0}=G_i^j$. Denoting the neighbors of $P_i$ by $\mathcal N(i)$, these sets are updated according to
+\begin{equation}\label{eq:prop}
+ I_i^{j,t+1}=I_i^{j,t}\ \cup\
+ \bigcup_{k\in\mathcal N(i)}
+ \left(E_{ik}^j\cap I_k^{j,t}\right).
+\end{equation}
+Overlapping intervals are combined after each iteration. The computation terminates when all sets remain unchanged or after $N-1$ iterations. The resulting set is denoted by $I_i^j$.
+
+\textit{Proposition.} For the exact sets $G_i^j$, joint $j$ belongs to $F_4(q)$ at $q\in P_i$ if and only if $q_j\in I_i^j$.
+
+\textit{Proof.} For $c=q_j$, consider a graph whose vertices are the nonempty slices $P_k\cap H_j(c)$. Two slices intersect if and only if $c$ belongs to the corresponding edge interval. By induction on~\eqref{eq:prop}, $c\in I_i^{j,t}$ if and only if a slice containing a goal can be reached from the $i$th slice in at most $t$ transitions. A shortest such route has at most $N-1$ edges.
+
+Since each slice is convex, a path can be constructed by joining $q$, a point in each successive intersection, and the goal by straight segments. Conversely, distinct graph components correspond to disjoint compact sets separated by a positive distance. No continuous path in the covered slice can connect them. \hfill$\square$
+
+\begin{algorithm}[t]
+\caption{Recovery intervals for one joint $j$}
+\label{alg:interval}
+\begin{algorithmic}[1]
+\Require Convex regions $P_i$, safe SSM samples, overlap graph
+\State $E_{ik}^j\gets\pi_j(P_i\cap P_k)$ for every overlapping pair
+\State $I_i\gets$ union of projected safe runs clipped to $P_i$
+\For{$t=1,\ldots,N-1$}
+    \State $B\gets I$
+    \For{each directed neighbor pair $(i,k)$}
+        \State $B_i\gets B_i\cup(E_{ik}^j\cap I_k)$
+    \EndFor
+    \State Merge overlapping or touching intervals in each $B_i$
+    \State \textbf{if} $B=I$ \textbf{then break}
+    \State $I\gets B$
+\EndFor
+\State \Return $I$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computation of the Goal Intervals}
+The SSM is computed by successively moving along the null space of the task Jacobian and correcting the resulting end-effector error. To compute $F_2$, the joint angles along each branch are unwrapped before projection. A range crossing $\pm\pi$ is represented by two intervals. To compute $F_3$, only consecutive collision-free portions of the branch are projected. To compute $G_i^j$ for $F_4$, the intersection of each such portion with $P_i$ is approximated using adjacent samples $a$ and $b$. The segment within $P_i$ satisfies
+\begin{equation}
+ z(u)=a+u(b-a),\quad 0\le u\le1,\quad A_i z(u)\le b_i.
+\end{equation}
+The segment is projected onto each joint axis, and the resulting intervals are combined over all branches. This procedure accounts for a segment passing through $P_i$ even when both samples lie outside $P_i$.
+
+For $e$ intersecting pairs, Algorithm~\ref{alg:interval} requires $2ne$ linear programs to compute the interval endpoints for all joints. The intervals can then be propagated without solving additional optimization problems.
+
+The proposition assumes exact goal intervals. The computed intervals depend on the accuracy of the sampled SSM and the extent of the convex cover. A failure to find a connection in $U$ does not establish that a path in $Q_f$ is unavailable.
+
+\begin{figure*}[t]
+\centering
+% Planar task circle_direct_1101000, lock of J3 at 4/11.
+\includegraphics[width=.96\textwidth]{figure/lock_example.pdf}
+\caption{Planar 3R robot at $4/11$ of the pre-failure path length. (a) Configurations obtained using M3 and M4. (b) and (c) Collision-free regions after the third joint is locked for M3 and M4, respectively. Stars indicate collision-free goal configurations. The line in (c) shows the post-failure path.}
+\label{fig:example}
+\end{figure*}
 
 \section{Reliability-Aware Motion Planning}
-\label{sec:method}
-\subsection{Joint-Space Reliability Map}
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{goal_ssm_to_reliability_map.pdf}
-    \caption{Goal SSM and its bounding box for the planar 3R example, with a reliability map at \(q_3=0\). The black curve on the map is the SSM projection.}
-    \label{fig:reliability-map}
-\end{figure}
-% TODO: Explain the bounding-box partition and reliability calculation.
+\label{sec:planning}
+\subsection{Partitioning the Collision-Free Joint Space}
+Within $P_i$, joint $j$ belongs to $F_4(q)$ if $q_j\in I_i^j$. Consequently, the membership of joint $j$ can change only at an endpoint of these intervals. Each endpoint defines a hyperplane perpendicular to the $j$th joint axis. Partitioning $P_i$ using these hyperplanes results in convex regions having a constant set of tolerable joint failures in their interiors. The same set may correspond to several disjoint regions.
 
-\subsection{Intersection with Collision-Free Regions}
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{planar3r_intersection_detail.pdf}
-    \caption{Intersection of the collision-free regions and reliability cells in the planar 3R example. Each nonempty intersection inherits the reliability of its map cell.}
-    \label{fig:intersection}
-\end{figure*}
-% TODO: Define the intersection and connectivity graph.
+To compare the three reliability maps on the same graph, the endpoints obtained for $F_2$ and $F_3$ are also used in the partition. Each resulting full-dimensional region is represented by a vertex in a graph of convex sets (GCS)~\cite{gcs,motion}. Within the same original polytope, adjacent regions sharing a feasible face are connected. Regions from different polytopes are connected when their intersection has a nonempty interior. The original polytopes are retained for post-failure planning.
 
-\subsection{Pre-Failure Trajectory Optimization}
-% TODO: Define the reliability-weighted GCS objective and terminal constraints.
+\subsection{Pre-Failure Motion Planning}
+Let $q_s$ denote the specified initial configuration. For a path through $m$ regions $C_1,\ldots,C_m$, let $z_0=q_s$, $z_m\in S_f$, and $z_k\in C_k\cap C_{k+1}$ for $k=1,\ldots,m-1$. The objective function to be minimized is given by
+\begin{equation}\label{eq:cost}
+ J=\sum_{k=1}^m w_k\|z_k-z_{k-1}\|_2,
+\end{equation}
+where the weight $w_k$ for method M$d$ is defined as
+\begin{equation}
+ w_k=\begin{cases}
+ 1 & d=1,\\
+ 1-R(F_d(C_k))+\epsilon &d=2,3,4.
+ \end{cases}
+\end{equation}
+M1 minimizes the path length. M2, M3, and M4 use the reliability values computed from $F_2$, $F_3$, and $F_4$, respectively. The positive constant $\epsilon$ ensures that the path length contributes to the objective even in regions with a reliability of one. For these three methods, \eqref{eq:cost} can be rewritten as $J=L(1+\epsilon-\bar R)$, where $L$ is the pre-failure path length and $\bar R$ is the average reliability weighted by the length of each path segment.
 
-\subsection{Post-Failure Replanning}
-% TODO: Describe slicing at the locked angle and optimizing in the active joint coordinates.
+Since the goal configuration is unknown and the SSM is generally nonconvex, the pre-failure path is computed in two stages. In the first stage, the SSM is approximated by the convex hulls of groups of consecutive samples. Each group is subdivided until twice the maximum distance of its samples from the chord joining its endpoints is within a specified tolerance. Each hull is intersected with the convex regions. An intersection is retained as a candidate terminal set if it contains a collision-free goal sample from the corresponding group.
 
-\section{Experiments and Results}
+The endpoint of the resulting path may lie inside a convex hull without satisfying $f(q)=x_g$. Therefore, this endpoint is projected onto the corresponding portion of the SSM subject to the constraints of the selected region. In the second stage, the projected configuration is fixed as the goal and the entire path from $q_s$ is recomputed. The sequence of regions selected in the two stages can differ. Both stages use convex relaxation and rounding, and global optimality is not guaranteed.
+
+\subsection{Post-Failure Motion Planning}
+When joint $j$ is locked at $c$, the dimension of the joint space is reduced by one. Let $u$ denote the vector of the remaining joint angles. Substituting $q_j=c$ into the inequalities defining $P_i$ gives
+\begin{equation}
+ A_{i,-j}u\le b_i-A_{i,j}c ,
+\end{equation}
+where $A_{i,j}$ is the $j$th column of $A_i$ and $A_{i,-j}$ contains the remaining columns. The collision-free inverse kinematic solutions in the connected component containing the failure configuration are identified. The post-failure path is then computed by minimizing the path length in the reduced joint space. The resulting goal configuration may differ from the goal configuration selected before the failure.
+
+
+% ===== Experiments =====
+\section{Results}
 \label{sec:experiments}
-\subsection{Robots, Tasks, and Obstacle Scenarios}
-% TODO: Add the 3R, 4R, and 7R models and the paired scene matrix.
-\subsection{Baseline and Evaluation Metrics}
-% TODO: Specify length-only GCS, nominal and recovery success, arc-length-weighted reliability, and path length.
-\subsection{Results}
-% TODO: Add the formal 30-pair results per robot after the benchmark is run.
+The proposed method was evaluated using a planar 3R robot, a spatial 4R robot, and a spatial 7R robot. The tasks consisted of positioning the end effector in a plane, positioning it in three-dimensional space, and specifying both its position and orientation, respectively. All link lengths were one. The Denavit--Hartenberg twist angles in degrees were $(90,-60,-90,0)$ for the 4R robot and $(90,-90,90,-90,90,-90,0)$ for the 7R robot. All link offsets were zero except for a unit fourth offset on the 4R robot.
+
+\subsection{Evaluation of Post-Failure Task Completion}
+For each task, the four methods described in Section~\ref{sec:planning} were applied to the same initial configuration, goal, and set of convex regions computed using IRIS-NP~\cite{werner}. Each joint failure probability was set to $1/n$, and $\epsilon$ was set to 0.01. An arc length spacing of 0.044 rad and a geometric tolerance of 0.025 rad were used to construct the goal convex hulls. Each GCS call for pre-failure planning allowed 100 rounded paths and 150 rounding trials. Both stages used random seed 0 for the 3R and 7R robots. For the 4R robot, the four combinations of seeds 0 and 1 for the two stages were evaluated. Identical first-stage solutions were reused, and the path with the lowest objective value for each method was selected before introducing failures.
+
+For a pre-failure path of length $L$, each joint was locked separately at ten locations corresponding to arc lengths $kL/11$, $k=1,\ldots,10$. The post-failure task completion rate was computed as the number of successful recoveries divided by $10n$ for each task. A recovery was considered successful if the computed collision-free path reached the specified goal with the failed joint fixed. Only recoveries using the original IRIS regions were included. No supplemental grid search was included in these rates.
+
+\begin{table}[t]
+\centering
+\caption{Single-lock recovery and mean joint-space length. $L$ is nominal length. $L_r$ uses only events recovered by all four methods. Both are in radians.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Arm & Method & Recovered & Rate (\%) & $L$ & $L_r$\\
+\midrule
+3R & M1 & 365/900 & 40.56 & 5.553 & 2.292\\
+   & M2 & 444/900 & 49.33 & 6.860 & 2.368\\
+   & M3 & 444/900 & 49.33 & 7.253 & 2.484\\
+   & M4 & 604/900 & \textbf{67.11} & 6.810 & 2.420\\
+\midrule
+4R & M1 & 229/800 & 28.63 & 1.025 & 1.179\\
+   & M2 & 300/800 & 37.50 & 1.394 & 1.162\\
+   & M3 & 324/800 & 40.50 & 1.583 & 1.112\\
+   & M4 & 489/800 & \textbf{61.13} & 1.537 & 1.114\\
+\midrule
+7R & M1 & 1073/1330 & 80.68 & 0.377 & 0.380\\
+   & M2 & 1106/1330 & 83.16 & 0.430 & 0.432\\
+   & M3 & 1106/1330 & 83.16 & 0.440 & 0.440\\
+   & M4 & 1199/1330 & \textbf{90.15} & 0.467 & 0.446\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+% Paired bootstrap estimates from results/comparison/paired.csv.
+% Each row gives y, color, estimate, lower and upper 95 percent limits.
+\includegraphics[width=.97\textwidth]{figure/comparison.pdf}
+\caption{Paired comparisons on tasks with four valid nominal paths. Recovery differences are in percentage points. Length changes are percentages relative to the corresponding baseline mean. Positive recovery differences favor M4, whereas positive length changes indicate longer paths. Intervals resample whole tasks.}
+\label{fig:comparison}
+\end{figure*}
+
+For the 3R robot, the post-failure inverse kinematic solutions were computed analytically. A straight path to the nearest collision-free solution was used if it was covered by the convex regions and passed validation. Otherwise, 200 rounded paths and 300 rounding trials were allowed. For the spatial robots, 24 initial configurations were used for numerical inverse kinematics, and 100 rounded paths and 150 trials were allowed. Failure of the numerical search does not imply that the goal is unreachable.
+
+\subsection{Planar 3R Robot Results}
+Thirty tasks with different initial configurations and goals were selected from 46 candidates. Circular and rectangular obstacles were used in 15 tasks each. Fifteen candidates exceeded 1,000 vertices or 5,000 directed edges, and one failed the collision check. Twelve convex regions were computed for each selected task.
+
+To evaluate the accuracy of the reliability maps independently of the planned paths, 32 configurations were sampled uniformly within the cover and 32 were sampled along interpolations from the initial configuration to inverse kinematic solutions for each task. Each joint was locked separately, resulting in 5,760 cases. The results were compared with a grid search in the remaining two joint coordinates using a $301\times301$ grid followed, when necessary, by a $501\times501$ grid. The percentages of agreement for M2, M3, and M4 were 87.55\%, 88.19\%, and 93.72\%, respectively. Of the 360 cases in which the grid search found a path and M4 did not predict one, 48 lacked a covered goal and 312 lacked a connection within the cover. In the two cases in which only M4 predicted a path, subsequent validation confirmed that a path existed.
+
+Fig.~\ref{fig:example} shows the 3R robot when the third joint was locked at $4/11$ of each path. For M3, the joint was locked at $-1.234$ rad, and the only collision-free goal configuration belonged to a different connected component. For M4, the joint was locked at $-0.553$ rad, and one of the two collision-free goal configurations could be reached along a path of length 3.66 rad.
+
+As shown in Table~\ref{tab:time} separates convex region generation and validation, map and graph preparation, and pre-failure planning. Post-failure times include unsuccessful attempts. Differences in graph sizes, pruning, workloads, and numbers of optimization runs preclude attributing timing differences to the number of joints alone.
+
+\subsection{Spatial 4R Robot Results}
+A spherical obstacle was placed near the goal SSM. To evaluate the effect of connectivity, tasks were selected for which M3 and M4 assigned different numbers of tolerable joint failures along sampled paths. In each of two sets of 64 paths with 40 samples per path, the two numbers had to differ at a minimum of 10\% of all samples and at 5\% or more of the samples on at least 25\% of the paths. The graph was limited to 300 vertices and 1,800 directed edges, and the three reliability maps were required to yield distinct weight vectors. The first 20 of the 22 qualifying tasks among 180 candidates were used.
+
+The average task completion rate increased from 28.63\% for M1 to 37.50\% for M2 and 40.50\% for M3. By considering connectivity, M4 further increased this rate to 61.13\%. The largest improvement over M3 occurred for failures of the third joint, for which the number of successful recoveries increased from 45 to 126 out of 200. However, the average pre-failure path length increased by 50.00\% relative to M1. For seven of the 20 tasks, the increase exceeded 50\%.
+
+\subsection{Spatial 7R Robot Results}
+For the 7R robot, a sphere was placed near a configuration corresponding to an extremum of a joint angle on the goal SSM while maintaining a collision-free reference path. The initial convex regions were restricted for pre-failure planning to the box bounded by the initial and reference goal configurations and enlarged by 0.002 rad along each axis. Additional regions were used to compute the map and plan post-failure paths. The SSM tracing step for the map was 0.0025 rad. The graph was pruned for all methods using region centers, a detour factor of 1.2, and 100 sampling attempts per target and objective.
+
+Twenty of 21 tasks satisfied the graph size, goal reachability, and weight separation criteria. For one of these tasks, M1 failed to generate a pre-failure path after a second attempt. The remaining 19 tasks were used for comparison. M4 achieved a higher task completion rate than M1 for all 19 tasks. The average rate increased from 80.68\% to 90.15\%. When all 20 tasks were considered, M2, M3, and M4 resulted in 1,166, 1,166, and 1,263 successful recoveries out of 1,400, respectively.
+
+\begin{table}[t]
+\centering
+\caption{M4 computation times. Mean preparation and planning times in seconds and post-failure times in milliseconds.}
+\label{tab:time}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Cover & Setup & Query & Lock median & Lock P95\\
+\midrule
+3R & 21.72 & 13.39 & 8.644 & 11.53 & 103.35\\
+4R & 78.43 & 4.78 & 59.930 & 54.05 & 116.25\\
+7R & 115.82 & 5.55 & 0.688 & 149.84 & 204.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Change in successful locks by joint, M4 minus M3. The denominator is the number of trials per joint.}
+\label{tab:joint}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arm & Trials & J1 & J2 & J3 & J4 & J5 & J6 & J7\\
+\midrule
+3R & 300 & $-23$ & $+78$ & $+105$ & -- & -- & -- & --\\
+4R & 200 & $+3$ & $+47$ & $+81$ & $+34$ & -- & -- & --\\
+7R & 190 & $+17$ & $+5$ & $+28$ & $+1$ & $+17$ & $+19$ & $+6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison of the Four Methods}
+Fig.~\ref{fig:comparison} summarizes the results of 12,120 single-joint failure trials for the 69 tasks with valid pre-failure paths for all four methods. The 95\% percentile intervals were computed using 20,000 bootstrap samples of tasks for each robot, retaining all methods and failure cases of each sampled task together. The intervals were computed separately without adjustment for multiple comparisons. Compared with M3, M4 increased the average task completion rate by 17.78, 20.63, and 6.99 percentage points for the 3R, 4R, and 7R robots, respectively. The corresponding intervals were $[12.33,23.00]$, $[13.50,28.13]$, and $[4.59,9.55]$ percentage points.
+
+For comparison of post-failure path lengths, only the cases in which all four methods completed the task for the same joint and relative path location were considered. The actual failure configurations could differ. This resulted in 174, 163, and 1,048 cases for the three robots, respectively. Compared with M1, the average post-failure path length for M4 changed by $+5.59\%$, $-5.49\%$, and $+17.41\%$. Only the interval for the 7R robot excluded zero.
+
+Table~\ref{tab:time} gives the average times required to generate and check the convex regions, prepare the reliability maps and graph, and compute the pre-failure path using M4. The median post-failure planning times were 11.53, 54.05, and 149.84 ms, respectively, including unsuccessful attempts. The timing differences reflect the task-dependent graph sizes, pruning, computational loads, and number of optimization runs. Consequently, the effect of the number of joints alone cannot be determined from these times.
+
+
+\subsection{Effect of the Weighting Parameter}
+To evaluate the effect of $\epsilon$ in the objective function, the 30 planar tasks were repeated using the same convex regions and goals. For $\epsilon=10^{-2},10^{-3},10^{-4},10^{-5}$, and $10^{-6}$, M4 resulted in 604, 597, 596, 606, and 614 successful recoveries out of 900, respectively. Compared with $\epsilon=0.01$, the smallest value improved the results for ten tasks, gave identical results for eight, and reduced the task completion rate for twelve. The 95\% interval for the average increase of 1.11 percentage points was $[-1.89,4.33]$. Therefore, decreasing $\epsilon$ did not consistently improve task completion.
+
+
+% ===== Physical Experiments =====
+\subsection{Physical Experiments}
+\label{sec:physical-experiments}
+
+% Replace the draft blocks with the experimental description, photos and data.
+% Describe the robot, task, obstacles, and how the locked joint was enforced.
+% Distinguish a simulated lock in the controller from a mechanical lock.
+% Report the trial count, success criteria, failures and measured recovery times.
+\begingroup
+\newcommand{\reservedspace}[2]{%
+  \par\smallskip\noindent
+  \colorbox{black!4}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \centering\footnotesize\color{black!60}#2}}\par\smallskip}
+\reservedspace{0.20\textheight}{Experimental setup and procedure}
+\reservedspace{0.37\textheight}{Photographs of the robot before and after joint locking}
+\reservedspace{0.30\textheight}{Measured results and comparison with simulation}
+\endgroup
+\newpage % Draft only. Remove this break when replacing the placeholders.
+
+
+\section{Discussion}
+\ifdefined\overrideIEEEmargins\balance\fi
+Although M4 achieved the highest average task completion rate for each robot, the improvement varied among joints. As shown in Table~\ref{tab:joint}, for the first joint of the planar 3R robot, M4 resulted in 143 successful recoveries compared with 166 for M3. The additional 78 and 105 successful recoveries for the second and third joints more than compensated for this reduction under the assumed equal failure probabilities.
+
+The spatial tasks were selected to distinguish the reliability maps before planning. The magnitude of the improvement for independently selected tasks remains to be determined. Furthermore, these simulations assume a static environment, immediate locking, and one degree of redundancy. Robots with higher degrees of redundancy require the computation of higher-dimensional SSMs.
 
 \section{Conclusions}
-\label{sec:conclusions}
-% TODO: Summarize supported findings and current limitations.
+This paper developed a motion planning method for redundant robots subject to a single locked-joint failure. The ranges of joint angles for which the goal can be reached through connected collision-free regions were used to compute a joint-space reliability map. Compared with minimizing the pre-failure path length, the proposed method increased the average post-failure task completion rate by 26.56, 32.50, and 9.47 percentage points for the planar 3R, spatial 4R, and spatial 7R robots, respectively. The largest increase was obtained for the 4R robot, for which the average pre-failure path length also increased by 50.00\%. An important consideration for applications with limited travel is how much of this improvement can be retained when an upper bound is imposed on the pre-failure path length.
 
-% The template bibliography is available in references.bib. Add citations as sections are drafted.
+
+% ===== References =====
+\ifdefined\overrideIEEEmargins\else\newpage\fi
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
-
-
-

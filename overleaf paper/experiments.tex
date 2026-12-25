@@ -1,0 +1,120 @@
+\section{Results}
+\label{sec:experiments}
+The proposed method was evaluated using a planar 3R robot, a spatial 4R robot, and a spatial 7R robot. The tasks consisted of positioning the end effector in a plane, positioning it in three-dimensional space, and specifying both its position and orientation, respectively. All link lengths were one. The Denavit--Hartenberg twist angles in degrees were $(90,-60,-90,0)$ for the 4R robot and $(90,-90,90,-90,90,-90,0)$ for the 7R robot. All link offsets were zero except for a unit fourth offset on the 4R robot.
+
+\subsection{Evaluation of Post-Failure Task Completion}
+For each task, the four methods described in Section~\ref{sec:planning} were applied to the same initial configuration, goal, and set of convex regions computed using IRIS-NP~\cite{werner}. Each joint failure probability was set to $1/n$, and $\epsilon$ was set to 0.01. An arc length spacing of 0.044 rad and a geometric tolerance of 0.025 rad were used to construct the goal convex hulls. Each GCS call for pre-failure planning allowed 100 rounded paths and 150 rounding trials. Both stages used random seed 0 for the 3R and 7R robots. For the 4R robot, the four combinations of seeds 0 and 1 for the two stages were evaluated. Identical first-stage solutions were reused, and the path with the lowest objective value for each method was selected before introducing failures.
+
+For a pre-failure path of length $L$, each joint was locked separately at ten locations corresponding to arc lengths $kL/11$, $k=1,\ldots,10$. The post-failure task completion rate was computed as the number of successful recoveries divided by $10n$ for each task. A recovery was considered successful if the computed collision-free path reached the specified goal with the failed joint fixed. Only recoveries using the original IRIS regions were included. No supplemental grid search was included in these rates.
+
+\begin{table}[t]
+\centering
+\caption{Single-lock recovery and mean joint-space length. $L$ is nominal length. $L_r$ uses only events recovered by all four methods. Both are in radians.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Arm & Method & Recovered & Rate (\%) & $L$ & $L_r$\\
+\midrule
+3R & M1 & 365/900 & 40.56 & 5.553 & 2.292\\
+   & M2 & 444/900 & 49.33 & 6.860 & 2.368\\
+   & M3 & 444/900 & 49.33 & 7.253 & 2.484\\
+   & M4 & 604/900 & \textbf{67.11} & 6.810 & 2.420\\
+\midrule
+4R & M1 & 229/800 & 28.63 & 1.025 & 1.179\\
+   & M2 & 300/800 & 37.50 & 1.394 & 1.162\\
+   & M3 & 324/800 & 40.50 & 1.583 & 1.112\\
+   & M4 & 489/800 & \textbf{61.13} & 1.537 & 1.114\\
+\midrule
+7R & M1 & 1073/1330 & 80.68 & 0.377 & 0.380\\
+   & M2 & 1106/1330 & 83.16 & 0.430 & 0.432\\
+   & M3 & 1106/1330 & 83.16 & 0.440 & 0.440\\
+   & M4 & 1199/1330 & \textbf{90.15} & 0.467 & 0.446\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{comparison.pdf}
+\caption{Paired comparisons on tasks with four valid nominal paths. Recovery differences are in percentage points. Length changes are percentages relative to the corresponding baseline mean. Positive recovery differences favor M4, whereas positive length changes indicate longer paths. Intervals resample whole tasks.}
+\label{fig:comparison}
+\end{figure*}
+
+For the 3R robot, the post-failure inverse kinematic solutions were computed analytically. A straight path to the nearest collision-free solution was used if it was covered by the convex regions and passed validation. Otherwise, 200 rounded paths and 300 rounding trials were allowed. For the spatial robots, 24 initial configurations were used for numerical inverse kinematics, and 100 rounded paths and 150 trials were allowed. Failure of the numerical search does not imply that the goal is unreachable.
+
+\subsection{Planar 3R Robot Results}
+Thirty tasks with different initial configurations and goals were selected from 46 candidates. Circular and rectangular obstacles were used in 15 tasks each. Fifteen candidates exceeded 1,000 vertices or 5,000 directed edges, and one failed the collision check. Twelve convex regions were computed for each selected task.
+
+To evaluate the accuracy of the reliability maps independently of the planned paths, 32 configurations were sampled uniformly within the cover and 32 were sampled along interpolations from the initial configuration to inverse kinematic solutions for each task. Each joint was locked separately, resulting in 5,760 cases. The results were compared with a grid search in the remaining two joint coordinates using a $301\times301$ grid followed, when necessary, by a $501\times501$ grid. The percentages of agreement for M2, M3, and M4 were 87.55\%, 88.19\%, and 93.72\%, respectively. Of the 360 cases in which the grid search found a path and M4 did not predict one, 48 lacked a covered goal and 312 lacked a connection within the cover. In the two cases in which only M4 predicted a path, subsequent validation confirmed that a path existed.
+
+Fig.~\ref{fig:example} shows the 3R robot when the third joint was locked at $4/11$ of each path. For M3, the joint was locked at $-1.234$ rad, and the only collision-free goal configuration belonged to a different connected component. For M4, the joint was locked at $-0.553$ rad, and one of the two collision-free goal configurations could be reached along a path of length 3.66 rad.
+
+As shown in Table~\ref{tab:time} separates convex region generation and validation, map and graph preparation, and pre-failure planning. Post-failure times include unsuccessful attempts. Differences in graph sizes, pruning, workloads, and numbers of optimization runs preclude attributing timing differences to the number of joints alone.
+
+\subsection{Spatial 4R Robot Results}
+A spherical obstacle was placed near the goal SSM. To evaluate the effect of connectivity, tasks were selected for which M3 and M4 assigned different numbers of tolerable joint failures along sampled paths. In each of two sets of 64 paths with 40 samples per path, the two numbers had to differ at a minimum of 10\% of all samples and at 5\% or more of the samples on at least 25\% of the paths. The graph was limited to 300 vertices and 1,800 directed edges, and the three reliability maps were required to yield distinct weight vectors. The first 20 of the 22 qualifying tasks among 180 candidates were used.
+
+The average task completion rate increased from 28.63\% for M1 to 37.50\% for M2 and 40.50\% for M3. By considering connectivity, M4 further increased this rate to 61.13\%. The largest improvement over M3 occurred for failures of the third joint, for which the number of successful recoveries increased from 45 to 126 out of 200. However, the average pre-failure path length increased by 50.00\% relative to M1. For seven of the 20 tasks, the increase exceeded 50\%.
+
+\subsection{Spatial 7R Robot Results}
+For the 7R robot, a sphere was placed near a configuration corresponding to an extremum of a joint angle on the goal SSM while maintaining a collision-free reference path. The initial convex regions were restricted for pre-failure planning to the box bounded by the initial and reference goal configurations and enlarged by 0.002 rad along each axis. Additional regions were used to compute the map and plan post-failure paths. The SSM tracing step for the map was 0.0025 rad. The graph was pruned for all methods using region centers, a detour factor of 1.2, and 100 sampling attempts per target and objective.
+
+Twenty of 21 tasks satisfied the graph size, goal reachability, and weight separation criteria. For one of these tasks, M1 failed to generate a pre-failure path after a second attempt. The remaining 19 tasks were used for comparison. M4 achieved a higher task completion rate than M1 for all 19 tasks. The average rate increased from 80.68\% to 90.15\%. When all 20 tasks were considered, M2, M3, and M4 resulted in 1,166, 1,166, and 1,263 successful recoveries out of 1,400, respectively.
+
+\begin{table}[t]
+\centering
+\caption{M4 computation times. Mean preparation and planning times in seconds and post-failure times in milliseconds.}
+\label{tab:time}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Cover & Setup & Query & Lock median & Lock P95\\
+\midrule
+3R & 21.72 & 13.39 & 8.644 & 11.53 & 103.35\\
+4R & 78.43 & 4.78 & 59.930 & 54.05 & 116.25\\
+7R & 115.82 & 5.55 & 0.688 & 149.84 & 204.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Change in successful locks by joint, M4 minus M3. The denominator is the number of trials per joint.}
+\label{tab:joint}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Arm & Trials & J1 & J2 & J3 & J4 & J5 & J6 & J7\\
+\midrule
+3R & 300 & $-23$ & $+78$ & $+105$ & -- & -- & -- & --\\
+4R & 200 & $+3$ & $+47$ & $+81$ & $+34$ & -- & -- & --\\
+7R & 190 & $+17$ & $+5$ & $+28$ & $+1$ & $+17$ & $+19$ & $+6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison of the Four Methods}
+Fig.~\ref{fig:comparison} summarizes the results of 12,120 single-joint failure trials for the 69 tasks with valid pre-failure paths for all four methods. The 95\% percentile intervals were computed using 20,000 bootstrap samples of tasks for each robot, retaining all methods and failure cases of each sampled task together. The intervals were computed separately without adjustment for multiple comparisons. Compared with M3, M4 increased the average task completion rate by 17.78, 20.63, and 6.99 percentage points for the 3R, 4R, and 7R robots, respectively. The corresponding intervals were $[12.33,23.00]$, $[13.50,28.13]$, and $[4.59,9.55]$ percentage points.
+
+For comparison of post-failure path lengths, only the cases in which all four methods completed the task for the same joint and relative path location were considered. The actual failure configurations could differ. This resulted in 174, 163, and 1,048 cases for the three robots, respectively. Compared with M1, the average post-failure path length for M4 changed by $+5.59\%$, $-5.49\%$, and $+17.41\%$. Only the interval for the 7R robot excluded zero.
+
+Table~\ref{tab:time} gives the average times required to generate and check the convex regions, prepare the reliability maps and graph, and compute the pre-failure path using M4. The median post-failure planning times were 11.53, 54.05, and 149.84 ms, respectively, including unsuccessful attempts. The timing differences reflect the task-dependent graph sizes, pruning, computational loads, and number of optimization runs. Consequently, the effect of the number of joints alone cannot be determined from these times.
+
+
+\subsection{Effect of the Weighting Parameter}
+To evaluate the effect of $\epsilon$ in the objective function, the 30 planar tasks were repeated using the same convex regions and goals. For $\epsilon=10^{-2},10^{-3},10^{-4},10^{-5}$, and $10^{-6}$, M4 resulted in 604, 597, 596, 606, and 614 successful recoveries out of 900, respectively. Compared with $\epsilon=0.01$, the smallest value improved the results for ten tasks, gave identical results for eight, and reduced the task completion rate for twelve. The 95\% interval for the average increase of 1.11 percentage points was $[-1.89,4.33]$. Therefore, decreasing $\epsilon$ did not consistently improve task completion.
+
+\input{physical_experiments}
+
+\section{Discussion}
+\balance
+Although M4 achieved the highest average task completion rate for each robot, the improvement varied among joints. As shown in Table~\ref{tab:joint}, for the first joint of the planar 3R robot, M4 resulted in 143 successful recoveries compared with 166 for M3. The additional 78 and 105 successful recoveries for the second and third joints more than compensated for this reduction under the assumed equal failure probabilities.
+
+The spatial tasks were selected to distinguish the reliability maps before planning. The magnitude of the improvement for independently selected tasks remains to be determined. Furthermore, these simulations assume a static environment, immediate locking, and one degree of redundancy. Robots with higher degrees of redundancy require the computation of higher-dimensional SSMs.
+
+\section{Conclusions}
+This paper developed a motion planning method for redundant robots subject to a single locked-joint failure. The ranges of joint angles for which the goal can be reached through connected collision-free regions were used to compute a joint-space reliability map. Compared with minimizing the pre-failure path length, the proposed method increased the average post-failure task completion rate by 26.56, 32.50, and 9.47 percentage points for the planar 3R, spatial 4R, and spatial 7R robots, respectively. The largest increase was obtained for the 4R robot, for which the average pre-failure path length also increased by 50.00\%. An important consideration for applications with limited travel is how much of this improvement can be retained when an upper bound is imposed on the pre-failure path length.
