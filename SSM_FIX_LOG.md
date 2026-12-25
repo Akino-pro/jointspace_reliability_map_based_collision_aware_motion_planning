@@ -1,6 +1,31 @@
 ﻿# SSM 计算修复记录
 
-2026-12-19
+## 2026-12-25 — Standalone spatial workspace projections
+
+The affected functions were `find_intersection_points` in both
+`scripts/spatial_4r_reliability_maps_proposed_method.py` and
+`scripts/spatial_7r_FTW_estimation_ssm.py`, plus `find_ip_7th_joint` in the latter.
+For consecutive feasible angles +179.99° and −179.99°, all three previously
+returned 360° because raw extrema were snapped to ±π. The corrected projection
+spans 0.02° in two pieces and excludes 0°. This could inflate nominal coverage
+and affect downstream workspace reliability or FTW estimates.
+
+The reference scripts now unwrap each feasible run independently, split
+periodic bounds, and normalize shifted beta/alpha intervals even when both
+ends fall outside the principal chart. Adjacent angular steps must be below π.
+For the 7R J7 limits [16°, 193°], both copies of the example arc give the
+same roll interval [−164.01°, 13.01°]. Importing either script skips the sweep.
+
+The joint-space planners already use periodic projections. Their spatial
+model loaders read parameters from the reference files without executing these
+workspace functions. No planner rerun is indicated by this defect. Regenerate
+any standalone maps or estimates produced by the affected routines before reuse.
+No archived results were overwritten and no full workspace sweep was run.
+
+Verification with `python -m unittest discover -s tests -p 'test_*ssm*projection.py'`
+passed 13 tests, including five new reference-script regressions.
+
+## 2026-12-19
 
 ## 影响范围
 

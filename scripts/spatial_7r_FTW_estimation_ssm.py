@@ -6,7 +6,13 @@ from scipy.linalg import null_space
 from roboticstoolbox import DHRobot, RevoluteDH
 from spatialmath import SE3
 from scipy.spatial.transform import Rotation as R
-from helper_functions import fibonacci_sphere_angles, union_ranges, compute_reliability, compute_reliability_by_f_list, generate_grid_centers
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.ssm_geometry import feasible_joint_projection, periodic_bounds, projection_intervals
+from scripts.helper_functions import fibonacci_sphere_angles, union_ranges, compute_reliability, compute_reliability_by_f_list, generate_grid_centers
 
 
 
@@ -216,77 +222,14 @@ def stepwise_ssm(theta, n_j, Tep, previous_n_j, robot):
 
     return theta_next, new_n_j, n_j
 def find_intersection_points(ssm_theta_list, C_dot_A):
-    counter = 0
-    ip_ranges = []
-    isin_list = []
-    for theta_index in range(len(ssm_theta_list)):
-        theta = ssm_theta_list[theta_index]
-        theta_flatten = theta.flatten()
-        if all(any(r[0] <= v <= r[1] for r in ranges) for v, ranges in zip(theta_flatten, C_dot_A)):
-            isin_list.append(theta_index)
-            tof = True
-            counter += 1
-    ip_index_ranges = []
-    if len(isin_list) != 0: ip_index_ranges = find_ranges(isin_list)
+    arcs = union_ranges(feasible_joint_projection(ssm_theta_list, C_dot_A, 0))
+    return arcs
 
-    for index_range in ip_index_ranges:
-        local_min_theta1 = 100
-        local_max_theta1 = -100
-        for i in range(index_range[0], index_range[1] + 1):
-            if ssm_theta_list[i][0][0] < local_min_theta1:
-                local_min_theta1 = ssm_theta_list[i][0][0]
-            if ssm_theta_list[i][0][0] > local_max_theta1:
-                local_max_theta1 = ssm_theta_list[i][0][0]
-        if np.abs(local_min_theta1 + np.pi) <= 1e-2: local_min_theta1 = -np.pi
-        if np.abs(local_min_theta1 - np.pi) <= 1e-2: local_min_theta1 = np.pi
-        if np.abs(local_max_theta1 + np.pi) <= 1e-2: local_max_theta1 = -np.pi
-        if np.abs(local_max_theta1 - np.pi) <= 1e-2: local_max_theta1 = np.pi
-        ip_ranges.append([local_min_theta1, local_max_theta1])
-        # print([local_min_theta1, local_max_theta1])
-    return union_ranges(ip_ranges)
+
 def find_ip_7th_joint(ssm_theta_list, C_dot_A_7th):
-    counter = 0
-    ip_ranges = []
-    isin_list = []
-    for theta_index in range(len(ssm_theta_list)):
-        theta_flatten = ssm_theta_list[theta_index].flatten()
-        if all(any(r[0] <= v <= r[1] for r in ranges) for v, ranges in zip(theta_flatten, C_dot_A_7th)):
-            isin_list.append(theta_index)
-            tof = True
-            counter += 1
-    ip_index_ranges = []
-    if len(isin_list) != 0: ip_index_ranges = find_ranges(isin_list)
+    return union_ranges(feasible_joint_projection(ssm_theta_list, C_dot_A_7th, 6))
 
-    for index_range in ip_index_ranges:
-        local_min_theta7 = 100
-        local_max_theta7 = -100
-        for i in range(index_range[0], index_range[1] + 1):
-            if ssm_theta_list[i][6][0] < local_min_theta7:
-                local_min_theta7 = ssm_theta_list[i][6][0]
-            if ssm_theta_list[i][6][0] > local_max_theta7:
-                local_max_theta7 = ssm_theta_list[i][6][0]
-        if np.abs(local_min_theta7 + np.pi) <= 1e-2: local_min_theta7 = -np.pi
-        if np.abs(local_min_theta7 - np.pi) <= 1e-2: local_min_theta7 = np.pi
-        if np.abs(local_max_theta7 + np.pi) <= 1e-2: local_max_theta7 = -np.pi
-        if np.abs(local_max_theta7 - np.pi) <= 1e-2: local_max_theta7 = np.pi
-        ip_ranges.append([local_min_theta7, local_max_theta7])
-        # print([local_min_theta1, local_max_theta1])
-    return union_ranges(ip_ranges)
-def find_ranges(nums):
-    # Sort the input list
-    nums = sorted(set(nums))
-    ranges = []
-    start = nums[0]
 
-    for i_fr in range(1, len(nums)):
-        # If the current number is not consecutive
-        if nums[i_fr] != nums[i_fr - 1] + 1:
-            ranges.append([start, nums[i_fr - 1]])
-            start = nums[i_fr]
-
-    # Append the last range
-    ranges.append([start, nums[-1]])
-    return ranges
 def extend_ranges(union_ranges):
     extended_ranges = []
     has_negative_pi_range = None
@@ -552,30 +495,12 @@ def compute_beta_range(r, target_x, robot, C_dot_A, CA):
             beta0_lm = CA[0][0] - intersection_range[1]
             beta0_um = CA[0][1] - intersection_range[0]
             # print(beta0_lm, beta0_um)
-            if beta0_um - beta0_lm >= 2 * np.pi:
-                beta0_ranges.append([-np.pi, np.pi])
-            elif beta0_lm < -np.pi:
-                beta0_ranges.append([beta0_lm + 2 * np.pi, np.pi])
-                beta0_ranges.append([-np.pi, beta0_um])
-            elif beta0_um > np.pi:
-                beta0_ranges.append([-np.pi, beta0_um - 2 * np.pi])
-                beta0_ranges.append([beta0_lm, np.pi])
-            else:
-                beta0_ranges.append([beta0_lm, beta0_um])
+            beta0_ranges.extend(projection_intervals(*periodic_bounds(beta0_lm, beta0_um)))
 
         for intersection_range in iprs7:
             alpha0_lm = CA[6][0] - intersection_range[1]
             alpha0_um = CA[6][1] - intersection_range[0]
-            if alpha0_um - alpha0_lm >= 2 * np.pi:
-                alpha0_ranges.append([-np.pi, np.pi])
-            elif alpha0_lm < -np.pi:
-                alpha0_ranges.append([alpha0_lm + 2 * np.pi, np.pi])
-                alpha0_ranges.append([-np.pi, alpha0_um])
-            elif alpha0_um > np.pi:
-                alpha0_ranges.append([-np.pi, alpha0_um - 2 * np.pi])
-                alpha0_ranges.append([alpha0_lm, np.pi])
-            else:
-                alpha0_ranges.append([alpha0_lm, alpha0_um])
+            alpha0_ranges.extend(projection_intervals(*periodic_bounds(alpha0_lm, alpha0_um)))
         if ssm_found_tf:  ssm_found += 1; find_count = 0
 
         for cp_range in cp_ranges[0]:
@@ -965,5 +890,5 @@ def ssm_estimation(grid_sample_num, d, alpha, l, CA):
 
 
 
-ap = ssm_estimation(positional_samples, d, alpha, l, CA)
-
+if __name__ == "__main__":
+    ap = ssm_estimation(positional_samples, d, alpha, l, CA)

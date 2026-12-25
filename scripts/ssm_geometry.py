@@ -65,3 +65,27 @@ def is_duplicate_ssm_start(q, branches, tolerance=SSM_DUPLICATE_TOLERANCE):
         if np.min(distances) <= tolerance:
             return True
     return False
+
+
+def feasible_joint_projection(samples, ranges_by_joint, axis):
+    """Project each consecutive feasible run without crossing excluded samples.
+
+    Joint limits are split into principal intervals. As in branch_bounding_box,
+    consecutive samples must be less than pi apart on the continuous branch.
+    """
+    if not len(samples):
+        return []
+    q = np.asarray(samples, dtype=float).reshape(len(samples), len(ranges_by_joint))
+    valid = np.ones(len(q), dtype=bool)
+    for j, intervals in enumerate(ranges_by_joint):
+        inside = np.zeros(len(q), dtype=bool)
+        for lo, hi in intervals:
+            inside |= (lo <= q[:, j]) & (q[:, j] <= hi)
+        valid &= inside
+
+    edges = np.flatnonzero(np.diff(np.r_[False, valid, False]))
+    pieces = []
+    for start, stop in edges.reshape(-1, 2):
+        angles = np.unwrap(q[start:stop, axis])
+        pieces.extend(projection_intervals(*periodic_bounds(angles.min(), angles.max())))
+    return pieces

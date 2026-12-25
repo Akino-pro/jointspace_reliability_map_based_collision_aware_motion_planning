@@ -7,6 +7,12 @@ from roboticstoolbox import DHRobot, RevoluteDH
 import matplotlib.pyplot as plt
 from spatialmath import SE3
 
+if not __package__:
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.ssm_geometry import feasible_joint_projection, periodic_bounds, projection_intervals
 from scripts.helper_functions import normalize_and_map_colors, sorted_indices, union_ranges, \
     update_or_add_square_2d, update_beta_bar_multicolor, key3, set_sparse_xyz_labels, \
     set_axes_equal,generate_grid_centers, generate_square_grid, draw_rotated_grid, generate_2D_square_grid
@@ -70,8 +76,9 @@ def reliability_computation(r1, r2, r3, r4):
 
 
 cr_list = reliability_computation(r1, r2, r3, r4)
-print(cr_list)
-print(sorted_indices(cr_list))
+if __name__ == "__main__":
+    print(cr_list)
+    print(sorted_indices(cr_list))
 
 def convert_to_C_dot_A(CA):
     """
@@ -257,50 +264,10 @@ def stepwise_ssm(theta, n_j, x_target, previous_n_j, robot):
 
     return theta_next, new_n_j, n_j
 def find_intersection_points(ssm_theta_list, C_dot_A):
-    tof = False
-    counter = 0
-    ip_ranges = []
-    isin_list = []
-    for theta_index in range(len(ssm_theta_list)):
-        theta = ssm_theta_list[theta_index]
-        theta_flatten = theta.flatten()
-        if all(any(r[0] <= v <= r[1] for r in ranges) for v, ranges in zip(theta_flatten, C_dot_A)):
-            isin_list.append(theta_index)
-            tof = True
-            counter += 1
-    ip_index_ranges = []
-    if len(isin_list) != 0: ip_index_ranges = find_ranges(isin_list)
+    arcs = union_ranges(feasible_joint_projection(ssm_theta_list, C_dot_A, 0))
+    return arcs, bool(arcs)
 
-    for index_range in ip_index_ranges:
-        local_min_theta1 = 100
-        local_max_theta1 = -100
-        for i in range(index_range[0], index_range[1] + 1):
-            if ssm_theta_list[i][0][0] < local_min_theta1:
-                local_min_theta1 = ssm_theta_list[i][0][0]
-            if ssm_theta_list[i][0][0] > local_max_theta1:
-                local_max_theta1 = ssm_theta_list[i][0][0]
-        if np.abs(local_min_theta1 + np.pi) <= 1e-2: local_min_theta1 = -np.pi
-        if np.abs(local_min_theta1 - np.pi) <= 1e-2: local_min_theta1 = np.pi
-        if np.abs(local_max_theta1 + np.pi) <= 1e-2: local_max_theta1 = -np.pi
-        if np.abs(local_max_theta1 - np.pi) <= 1e-2: local_max_theta1 = np.pi
-        ip_ranges.append([local_min_theta1, local_max_theta1])
-        # print([local_min_theta1, local_max_theta1])
-    return union_ranges(ip_ranges), tof
-def find_ranges(nums):
-    # Sort the input list
-    nums = sorted(set(nums))
-    ranges = []
-    start = nums[0]
 
-    for i_fr in range(1, len(nums)):
-        # If the current number is not consecutive
-        if nums[i_fr] != nums[i_fr - 1] + 1:
-            ranges.append([start, nums[i_fr - 1]])
-            start = nums[i_fr]
-
-    # Append the last range
-    ranges.append([start, nums[-1]])
-    return ranges
 def extend_ranges(unioned_ranges):
     extended_ranges = []
     has_negative_pi_range = None
@@ -496,16 +463,7 @@ def compute_beta_range(x, y, z, robot, C_dot_A, CA):
             beta0_lm = CA[0][0] - intersection_range[1]
             beta0_um = CA[0][1] - intersection_range[0]
             # print(beta0_lm, beta0_um)
-            if beta0_um - beta0_lm >= 2 * np.pi:
-                beta0_ranges.append([-np.pi, np.pi])
-            elif beta0_lm < -np.pi:
-                beta0_ranges.append([beta0_lm + 2 * np.pi, np.pi])
-                beta0_ranges.append([-np.pi, beta0_um])
-            elif beta0_um > np.pi:
-                beta0_ranges.append([-np.pi, beta0_um - 2 * np.pi])
-                beta0_ranges.append([beta0_lm, np.pi])
-            else:
-                beta0_ranges.append([beta0_lm, beta0_um])
+            beta0_ranges.extend(projection_intervals(*periodic_bounds(beta0_lm, beta0_um)))
         if ssm_found_tf:  ssm_found += 1; find_count = 0
         for cp_range in cp_ranges[0]:
             if cp_range[0] > -np.inf: theta1_ranges.append(cp_range)
@@ -720,16 +678,7 @@ def compute_reliable_beta_range(x, y, z, robot, C_dot_A, CA, all_reliable_beta_r
             beta0_lm = CA[0][0] - intersection_range[1]
             beta0_um = CA[0][1] - intersection_range[0]
             # print(beta0_lm, beta0_um)
-            if beta0_um - beta0_lm >= 2 * np.pi:
-                beta0_ranges.append([-np.pi, np.pi])
-            elif beta0_lm < -np.pi:
-                beta0_ranges.append([beta0_lm + 2 * np.pi, np.pi])
-                beta0_ranges.append([-np.pi, beta0_um])
-            elif beta0_um > np.pi:
-                beta0_ranges.append([-np.pi, beta0_um - 2 * np.pi])
-                beta0_ranges.append([beta0_lm, np.pi])
-            else:
-                beta0_ranges.append([beta0_lm, beta0_um])
+            beta0_ranges.extend(projection_intervals(*periodic_bounds(beta0_lm, beta0_um)))
         if ssm_found_tf:  ssm_found += 1; find_count = 0
         for cp_range in cp_ranges[0]:
             if cp_range[0] > -np.inf: theta1_ranges.append(cp_range)
@@ -1239,7 +1188,6 @@ def ssm_estimation(grid_sample_num, d, alpha, l, CA):
     return "succeed"
 
 #main function
-ap = ssm_estimation(proposed_sample_num, d, alpha, l, CA)
-print(ap)
-
-
+if __name__ == "__main__":
+    ap = ssm_estimation(proposed_sample_num, d, alpha, l, CA)
+    print(ap)
